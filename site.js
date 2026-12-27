@@ -1,6 +1,10 @@
 // Lógica pura: dados, sorteio, cronograma e notas. Usada no navegador e nos testes.
 const MATERIAS=[];
 function D(id,nome,bloco,peso,temas){MATERIAS.push({id,nome,bloco,peso,temas:temas.map((t,i)=>({...t,k:id+'-'+i,mat:id,q:t.q.map((q,j)=>({k:id+'-'+i+'-'+j,mat:id,tema:id+'-'+i,enun:q[0],alts:q[1],exp:q[2]}))}))})}
+const qs=(k,l,j0)=>l.map((q,j)=>({k:k+'-'+(j0+j),mat:k.split('-')[0],tema:k,enun:q[0],alts:q[1],exp:q[2]}));
+// Aula completa de um tema já criado; as questões entram no fim para não mudar as chaves salvas.
+function aula(k,texto,l=[]){const t=tema(k);if(!t)throw Error('Tema inexistente: '+k);t.a=texto;t.q.push(...qs(k,l,t.q.length))}
+function novoTema(id,t){const m=mat(id),k=id+'-'+m.temas.length;m.temas.push({...t,k,mat:id,q:qs(k,t.q,0)})}
 const mat=id=>MATERIAS.find(m=>m.id===id);
 const temas=()=>MATERIAS.flatMap(m=>m.temas);
 const tema=k=>temas().find(t=>t.k===k);
@@ -54,7 +58,7 @@ function corrigir(ks,resp){
   ks.forEach((k,i)=>{const q=questao(k),m=r.mats[q.mat]=r.mats[q.mat]||{ac:0,n:0};m.n++;if(resp[i]===0){m.ac++;r.ac++}});
   r.nota=Math.round(r.ac/r.n*1e4)/100;return r;
 }
-if(typeof module!=='undefined'){global.D=D;module.exports={MATERIAS,temas,questoes,questao,ordemAlts,planejar,montarSimulado,corrigir,trilha,mais,entre,data}}
+if(typeof module!=='undefined'){Object.assign(global,{D,aula,novoTema});module.exports={MATERIAS,temas,questoes,questao,ordemAlts,planejar,montarSimulado,corrigir,trilha,mais,entre,data}}
 
 ;
 // Formato da questão: [enunciado, [CORRETA, errada, errada, errada, errada], explicação]
@@ -709,7 +713,7 @@ q:[
 c:[['Quarto poder da Constituição de 1824','Poder Moderador, do imperador'],['Período Regencial','1831 a 1840'],['Golpe da Maioridade','1840: antecipa a maioridade de D. Pedro II'],['Ato Adicional','1834: cria assembleias provinciais']],
 q:[
 ['A Constituição de 1824 caracterizou-se',['pela outorga e pelo Poder Moderador.','pela promulgação por assembleia eleita.','pelo voto universal masculino.','pela separação entre Igreja e Estado.','pela adoção da república federativa.'],'Foi imposta por D. Pedro I, com quatro poderes, voto censitário e catolicismo oficial.'],
-['O Golpe da Maioridade, em 1840,',['antecipou a coroação de D. Pedro II e encerrou as Regências.','provocou a abdicação de D. Pedro I.','instituiu o Ato Adicional.','proclamou a República.','aboliu o Poder Moderador.'],'D. Pedro II assumiu aos 14 anos, como tentativa de conter as revoltas regenciais.'],
+['O Golpe da Maioridade, em 1840,',['antecipou a coroação de D. Pedro II e encerrou as Regências.','provocou a abdicação de D. Pedro I e deu início às Regências.','instituiu o Ato Adicional.','proclamou a República.','aboliu o Poder Moderador.'],'D. Pedro II assumiu aos 14 anos, como tentativa de conter as revoltas regenciais.'],
 ['Pertencem ao Período Regencial as seguintes revoltas:',['Cabanagem, Farroupilha e Sabinada.','Canudos, Contestado e Chibata.','Inconfidência Mineira e Conjuração Baiana.','Confederação do Equador e Cisplatina.','Revolta da Armada e Coluna Prestes.'],'As demais são da República, da Colônia ou do Primeiro Reinado.']]},
 {t:'Primeira República (1889 a 1930)',r:`
 **República da Espada (1889–1894)**
@@ -731,7 +735,7 @@ q:[
 > Voto **aberto** é a base do cabresto. O voto secreto só chega em **1932**.`,
 c:[['Política dos governadores','Campos Sales: troca de apoio entre presidente e oligarquias estaduais.'],['Coluna Prestes','1925 a 1927, movimento tenentista pelo interior.'],['Voto na Constituição de 1891','Aberto, masculino, alfabetizados maiores de 21']],
 q:[
-['A "política dos governadores", consolidada por Campos Sales, baseava-se',['no apoio recíproco entre o governo federal e as oligarquias estaduais.','na eleição direta com voto secreto.','no controle militar sobre os estados.','na centralização total do poder na União.','na participação das mulheres nas eleições.'],'O presidente apoiava as oligarquias, que garantiam um Congresso favorável.'],
+['A "política dos governadores", consolidada por Campos Sales, baseava-se',['no apoio recíproco entre o governo federal e as oligarquias estaduais.','na eleição direta com voto secreto.','no controle militar direto do Exército sobre os governos estaduais.','na centralização total do poder na União.','na participação das mulheres nas eleições.'],'O presidente apoiava as oligarquias, que garantiam um Congresso favorável.'],
 ['A Coluna Prestes (1925–1927)',['percorreu o interior do país criticando as oligarquias.','foi uma revolta de marinheiros contra castigos físicos.','defendia o retorno da monarquia.','resultou na posse imediata de Luís Carlos Prestes.','limitou-se à cidade do Rio de Janeiro.'],'Movimento tenentista contra o governo de Artur Bernardes. A revolta contra castigos foi a da Chibata (1910).'],
 ['O coronelismo, na Primeira República, sustentava-se em grande parte',['no voto aberto e na dependência econômica dos eleitores.','no voto secreto e na Justiça Eleitoral.','no poder dos sindicatos urbanos.','na estrutura do Exército nacional.','no sufrágio universal.'],'Sem voto secreto, o coronel fiscalizava e controlava o eleitor.']]},
 {t:'Revolução de 1930 e Era Vargas (1930 a 1945)',r:`
@@ -754,7 +758,7 @@ c:[['Plano Cohen','Falso plano comunista usado para justificar o Estado Novo em 
 q:[
 ['O Estado Novo (1937–1945) caracterizou-se por',['centralização do poder, censura e Constituição outorgada.','eleições diretas regulares e pluripartidarismo.','autonomia ampla dos estados.','parlamentarismo e liberdade de imprensa.','fim da legislação trabalhista.'],'Vargas fechou o Congresso, extinguiu partidos e governou com a "Polaca".'],
 ['O Código Eleitoral de 1932 inovou ao instituir',['o voto secreto e o voto feminino.','o voto dos analfabetos.','a eleição indireta para presidente.','a reeleição ilimitada.','o voto censitário.'],'Também criou a Justiça Eleitoral. O voto dos analfabetos só veio em 1985.'],
-['Contribuiu para a Revolução de 1930',['a ruptura do acordo entre as oligarquias paulista e mineira.','a promulgação da CLT.','a divulgação do Plano Cohen.','a entrada do Brasil na Segunda Guerra.','a criação da Petrobras.'],'Washington Luís apoiou outro paulista e Minas aliou-se ao Rio Grande do Sul e à Paraíba.']]},
+['Contribuiu para a Revolução de 1930',['a ruptura do acordo entre as oligarquias paulista e mineira.','a promulgação da CLT.','a divulgação do Plano Cohen, que denunciava um levante.','a entrada do Brasil na Segunda Guerra.','a criação da Petrobras.'],'Washington Luís apoiou outro paulista e Minas aliou-se ao Rio Grande do Sul e à Paraíba.']]},
 {t:'Presidentes do Brasil de 1964 à atualidade',r:`
 **Ditadura militar (1964–1985)**
 
@@ -783,7 +787,7 @@ q:[
 > **Tancredo Neves** foi eleito indiretamente em 1985 e morreu sem tomar posse.`,
 c:[['AI-5: ano e presidente','1968, Costa e Silva'],['Lei da Anistia','1979, Figueiredo'],['Plano Real: presidente','Itamar Franco (1994)'],['Primeiro presidente eleito pelo voto direto após 1964','Fernando Collor (1989)']],
 q:[
-['O Ato Institucional nº 5, de 1968,',['permitiu o fechamento do Congresso e suspendeu o habeas corpus para crimes políticos.','restabeleceu as eleições diretas para presidente.','concedeu anistia aos perseguidos políticos.','criou o pluripartidarismo.','convocou a Assembleia Constituinte.'],'Foi o ato mais duro do regime, editado no governo Costa e Silva.'],
+['O Ato Institucional nº 5, de 1968,',['permitiu o fechamento do Congresso e suspendeu o habeas corpus para crimes políticos.','restabeleceu as eleições diretas para presidente.','concedeu anistia aos perseguidos políticos e restabeleceu a liberdade de imprensa.','criou o pluripartidarismo.','convocou a Assembleia Constituinte.'],'Foi o ato mais duro do regime, editado no governo Costa e Silva.'],
 ['A abertura política "lenta, gradual e segura" foi proposta no governo de',['Ernesto Geisel.','Emílio Médici.','Castelo Branco.','Costa e Silva.','José Sarney.'],'Geisel iniciou a distensão e Figueiredo a concluiu, com anistia e retorno do pluripartidarismo.'],
 ['O Plano Real foi lançado durante o governo de',['Itamar Franco.','Fernando Collor.','Fernando Henrique Cardoso.','José Sarney.','Luiz Inácio Lula da Silva.'],'Entrou em vigor em 1994. FHC era o ministro da Fazenda, não o presidente.'],
 ['A Constituição Federal em vigor foi promulgada durante o governo',['Sarney.','Figueiredo.','Collor.','Itamar Franco.','Tancredo Neves.'],'5 de outubro de 1988, a "Constituição Cidadã". Tancredo não chegou a tomar posse.']]},
@@ -835,7 +839,7 @@ q:[
 ['A Conjuração Baiana (1798) distinguiu-se da Inconfidência Mineira por',['ter base popular e defender o fim da escravidão.','reunir apenas grandes proprietários.','defender a permanência do pacto colonial.','ter obtido a independência da capitania.','propor uma monarquia constitucional.'],'Alfaiates, soldados e negros tiveram papel central e pregavam igualdade racial.'],
 ['A Revolta dos Malês, ocorrida em Salvador em 1835, foi organizada principalmente por',['africanos muçulmanos, escravizados e libertos.','sertanejos seguidores de um líder religioso.','oficiais descontentes com o recrutamento.','comerciantes portugueses.','indígenas aldeados do Recôncavo.'],'"Malê" designava os africanos de fé islâmica. Muitos eram alfabetizados em árabe.'],
 ['A Sabinada (1837–1838) tinha como particularidade',['proclamar uma república até a maioridade de D. Pedro II.','defender a volta do domínio português.','lutar pela libertação imediata de todos os escravizados.','propor a anexação da Bahia aos Estados Unidos.','ter ocorrido após a Proclamação da República.'],'A separação era provisória, o que mostra a crítica às Regências, não ao imperador.'],
-['Sobre a Guerra de Canudos, é correto afirmar que',['o arraial resistiu a três expedições antes de ser destruído.','ocorreu durante o Segundo Reinado.','foi liderada por Francisco Sabino.','terminou com acordo de paz e anistia.','teve lugar no Recôncavo Baiano.'],'Canudos fica no sertão. O conflito foi de 1896 a 1897, já na República.']]}
+['Sobre a Guerra de Canudos, é correto afirmar que',['o arraial resistiu a três expedições antes de ser destruído.','ocorreu durante o Segundo Reinado.','foi liderada por Francisco Sabino, médico de Salvador.','terminou com acordo de paz e anistia.','teve lugar no Recôncavo Baiano.'],'Canudos fica no sertão. O conflito foi de 1896 a 1897, já na República.']]}
 ]);
 
 ;
@@ -863,7 +867,7 @@ O relevo é **antigo, desgastado pela erosão** e de altitudes modestas. O Brasi
 c:[['Quem incluiu depressões na classificação?','Jurandyr Ross'],['Planície: erosão ou sedimentação?','Sedimentação'],['Pico mais alto da Bahia','Pico do Barbado, na Chapada Diamantina']],
 q:[
 ['A classificação do relevo brasileiro que inclui planaltos, planícies e depressões foi proposta por',['Jurandyr Ross.','Aroldo de Azevedo.','Aziz Ab\'Sáber.','Milton Santos.','Josué de Castro.'],'Ross usou os dados do Radambrasil. Os anteriores trabalhavam com planaltos e planícies.'],
-['As altitudes modestas do relevo brasileiro explicam-se',['pela antiguidade das estruturas e pelo longo desgaste erosivo.','pela formação recente de dobramentos.','pela proximidade do limite entre placas.','pela intensa atividade vulcânica atual.','pela ausência de agentes externos.'],'O território está no interior da placa e não tem dobramentos modernos, como os Andes.'],
+['As altitudes modestas do relevo brasileiro explicam-se',['pela antiguidade das estruturas e pelo longo desgaste erosivo.','pela formação recente de dobramentos, como os dos Andes.','pela proximidade do limite entre placas.','pela intensa atividade vulcânica atual.','pela ausência de agentes externos.'],'O território está no interior da placa e não tem dobramentos modernos, como os Andes.'],
 ['Nas planícies predomina o processo de',['deposição de sedimentos.','erosão intensa.','vulcanismo.','dobramento.','falhamento.'],'Nas planícies a sedimentação supera a erosão. Nos planaltos ocorre o contrário.']]},
 {t:'Urbanização e população',r:`
 **Urbanização** é o crescimento da população urbana **maior** que o da rural. No Brasil acelerou a partir de 1950, com a industrialização e o **êxodo rural**. A população urbana passou a rural na década de 1960, registro do Censo de 1970.
@@ -1026,7 +1030,7 @@ q:[
 ['Para Milton Santos, a globalização como "perversidade" refere-se',['aos seus efeitos reais, como desemprego, pobreza e exclusão.','à imagem de um mundo sem fronteiras difundida pela mídia.','a um futuro mais humano construído de baixo para cima.','ao fim definitivo dos Estados nacionais.','à igualdade de acesso às tecnologias.'],'A fábula é o discurso; a perversidade, a realidade; a possibilidade, o projeto de outra globalização.'],
 ['Uma consequência cultural frequentemente associada à globalização é',['a tendência à padronização de hábitos de consumo.','o isolamento completo das culturas locais.','o desaparecimento imediato de todas as línguas nacionais.','a proibição de intercâmbios culturais.','a redução do alcance da indústria do entretenimento.'],'Há padronização, mas também reafirmação das identidades locais.'],
 ['A fragmentação da produção em diferentes países pelas empresas multinacionais busca, sobretudo,',['reduzir custos e aproveitar vantagens locais.','fortalecer sindicatos nacionais.','eliminar o comércio exterior.','igualar salários entre os países.','evitar o uso de novas tecnologias.'],'Mão de obra, impostos e logística orientam a escolha dos locais.'],
-['O Mercosul e o BRICS diferenciam-se porque',['o primeiro é bloco de integração regional e o segundo, um agrupamento de cooperação.','ambos são uniões monetárias.','o segundo tem moeda única em circulação.','o primeiro reúne apenas países europeus.','o Brasil participa apenas do BRICS.'],'O Mercosul tem união aduaneira, ainda imperfeita. O BRICS articula países emergentes sem tarifa comum.']]},
+['O Mercosul e o BRICS diferenciam-se porque',['o primeiro é bloco de integração regional e o segundo, um agrupamento de cooperação.','ambos são uniões monetárias, com banco central e moeda comuns.','o segundo tem moeda única em circulação.','o primeiro reúne apenas países europeus.','o Brasil participa apenas do BRICS.'],'O Mercosul tem união aduaneira, ainda imperfeita. O BRICS articula países emergentes sem tarifa comum.']]},
 {t:'Multiculturalidade, pluralidade e diversidade cultural',r:`
 | Conceito | Ideia central |
 |---|---|
@@ -1081,7 +1085,7 @@ q:[
 ['O princípio da neutralidade de rede, previsto no Marco Civil da Internet, determina',['o tratamento igualitário dos pacotes de dados.','o anonimato absoluto dos usuários.','o acesso gratuito a todos os conteúdos.','a proibição de publicidade digital.','a censura prévia de publicações.'],'O provedor não pode privilegiar ou degradar o tráfego conforme conteúdo, origem ou serviço, salvo exceções legais.'],
 ['Segundo a LGPD, é considerado dado pessoal sensível',['a convicção religiosa.','o número do CEP.','o nome do titular.','o endereço de e-mail.','a placa do veículo.'],'São sensíveis, entre outros, origem racial, religião, opinião política, saúde, vida sexual, dados genéticos e biométricos.'],
 ['O uso de reconhecimento facial na segurança pública é alvo de críticas principalmente devido',['ao risco de erros e vieses, inclusive raciais, e à privacidade.','à impossibilidade técnica de uso em cidades.','à proibição constitucional do uso de câmeras.','à falta de qualquer utilidade investigativa.','ao baixo volume de dados coletados.'],'Estudos apontam mais falsos positivos em pessoas negras, além de dúvidas sobre a proteção dos dados.'],
-['A chamada "uberização" do trabalho refere-se',['à prestação de serviços por plataformas digitais, sem vínculo formal.','à ampliação da estabilidade no emprego.','ao retorno do trabalho artesanal.','ao fim do setor de serviços.','à estatização dos transportes.'],'Há flexibilidade, mas também transferência de riscos e custos ao trabalhador.'],
+['A chamada "uberização" do trabalho refere-se',['à prestação de serviços por plataformas digitais, sem vínculo formal.','à ampliação da estabilidade no emprego para trabalhadores de aplicativos.','ao retorno do trabalho artesanal.','ao fim do setor de serviços.','à estatização dos transportes.'],'Há flexibilidade, mas também transferência de riscos e custos ao trabalhador.'],
 ['Os algoritmos das redes sociais podem favorecer a polarização porque',['priorizam conteúdos alinhados às preferências do usuário.','exibem todos os conteúdos em ordem alfabética.','bloqueiam qualquer tema político.','impedem o compartilhamento de notícias.','garantem a checagem prévia de cada postagem.'],'É o efeito de bolha: o usuário vê menos opiniões diferentes das suas.']]}
 ]);
 
@@ -1369,7 +1373,7 @@ q:[
 c:[['Crimes imprescritíveis na CF','Racismo e ação de grupos armados contra a ordem constitucional'],['Entrar em casa com ordem judicial','Só durante o dia'],['Reunião em local público exige autorização?','Não, só prévio aviso'],['Jornada semanal após a EC 141/2026','40 horas (art. 7º, XIII), com regras de transição']],
 q:[
 ['Sem consentimento do morador, a entrada na casa por determinação judicial é permitida',['apenas durante o dia.','a qualquer hora.','apenas à noite.','somente em caso de desastre.','apenas com presença do Ministério Público.'],'Art. 5º, XI. Flagrante, desastre e socorro autorizam a entrada a qualquer hora.'],
-['De acordo com a Constituição Federal, são imprescritíveis',['o racismo e a ação de grupos armados contra a ordem constitucional.','a tortura e o tráfico de drogas.','o terrorismo e os crimes hediondos.','o homicídio e o latrocínio.','o racismo e a tortura.'],'Art. 5º, XLII e XLIV. Tortura, tráfico, terrorismo e hediondos são inafiançáveis e insuscetíveis de graça ou anistia.'],
+['De acordo com a Constituição Federal, são imprescritíveis',['o racismo e a ação de grupos armados contra a ordem constitucional.','a tortura, o tráfico de drogas e os crimes definidos como hediondos.','o terrorismo e os crimes hediondos.','o homicídio e o latrocínio.','o racismo e a tortura.'],'Art. 5º, XLII e XLIV. Tortura, tráfico, terrorismo e hediondos são inafiançáveis e insuscetíveis de graça ou anistia.'],
 ['O direito de reunião pacífica, sem armas, em local aberto ao público',['independe de autorização, exigido apenas prévio aviso.','depende de autorização da Polícia Militar.','depende de autorização judicial.','é vedado em vias de grande circulação.','exige pagamento de taxa.'],'Art. 5º, XVI. Também não pode frustrar reunião já convocada para o mesmo local.'],
 ['A regra de que ninguém será preso senão em flagrante ou por ordem judicial admite exceção nos casos de',['transgressão militar ou crime propriamente militar.','crime hediondo.','contravenção penal.','crime contra a administração pública.','desacato a policial.'],'Art. 5º, LXI, parte final, definidos em lei.'],
 ['Para proteger a liberdade de locomoção ameaçada por ilegalidade, cabe',['habeas corpus.','habeas data.','mandado de injunção.','ação popular.','mandado de segurança.'],'Art. 5º, LXVIII. O mandado de segurança é residual: direito líquido e certo não amparado por HC ou HD.']]},
@@ -1424,7 +1428,7 @@ c:[['LIMPE','Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência'],
 q:[
 ['Ao militar são proibidas, segundo a Constituição Federal,',['a sindicalização e a greve.','a candidatura a cargo eletivo e a greve.','a sindicalização e a promoção por merecimento.','a acumulação de qualquer cargo e a candidatura.','a propriedade de imóveis e a greve.'],'Art. 142, § 3º, IV, aplicável aos militares estaduais pelo art. 42, § 1º. O militar alistável é elegível.'],
 ['As patentes dos oficiais das Polícias Militares são conferidas',['pelos Governadores dos Estados.','pelo Presidente da República.','pelo Comandante-Geral.','pelo Ministro da Defesa.','pela Assembleia Legislativa.'],'Art. 42, § 1º, da CF.'],
-['A responsabilidade civil do Estado pelos danos que seus agentes, nessa qualidade, causarem a terceiros é',['objetiva, assegurado o regresso contra o agente em caso de dolo ou culpa.','subjetiva, dependente sempre de prova de culpa.','inexistente quando o agente for policial.','objetiva, sem possibilidade de regresso.','exclusiva do agente público.'],'Art. 37, § 6º.'],
+['A responsabilidade civil do Estado pelos danos que seus agentes, nessa qualidade, causarem a terceiros é',['objetiva, assegurado o regresso contra o agente em caso de dolo ou culpa.','subjetiva, dependente sempre de prova de culpa do agente pela vítima.','inexistente quando o agente for policial.','objetiva, sem possibilidade de regresso.','exclusiva do agente público.'],'Art. 37, § 6º.'],
 ['São princípios expressos no caput do art. 37 da Constituição:',['legalidade, impessoalidade, moralidade, publicidade e eficiência.','legalidade, igualdade, moralidade, publicidade e economia.','lealdade, impessoalidade, moralidade, probidade e eficiência.','legalidade, impessoalidade, motivação, publicidade e eficácia.','legitimidade, isonomia, moralidade, publicidade e eficiência.'],'É o LIMPE. Eficiência entrou com a EC 19/1998.']]},
 {t:'Segurança Pública (art. 144)',r:`
 **Atenção: o art. 144 mudou em dezembro de 2026 (EC 142/2026).** Material anterior está desatualizado.
@@ -1484,8 +1488,8 @@ Compete à **PM da Bahia** (art. 148), entre outras:
 c:[['Quem confere a graduação do praça na Bahia?','O Comandante-Geral da corporação'],['Quem comanda a PMBA?','Oficial da ativa do último posto, nomeado pelo Governador'],['Pena que exclui o militar estadual (CE, art. 46, § 5º)','Privativa de liberdade superior a 2 anos, transitada em julgado']],
 q:[
 ['Segundo a Constituição do Estado da Bahia, a graduação dos praças da Polícia Militar é conferida pelo',['Comandante-Geral da Polícia Militar.','Governador do Estado.','Secretário da Segurança Pública.','Presidente da Assembleia Legislativa.','Tribunal de Justiça.'],'Art. 46, § 2º. O Governador confere os postos e as patentes dos oficiais.'],
-['De acordo com a Constituição baiana, compete à Polícia Militar, entre outras atividades,',['a instrução e orientação das guardas municipais, onde houver.','a apuração das infrações penais comuns.','a administração do sistema penal.','a prevenção e o combate a incêndios.','a emissão de carteiras de identidade.'],'Art. 148, III. O combate a incêndio é do Corpo de Bombeiros Militar, separado da PM em 2014.'],
-['A Polícia Militar da Bahia será comandada por',['oficial da ativa, do último posto do Quadro de Oficiais, nomeado pelo Governador.','delegado de carreira nomeado pelo Governador.','oficial da reserva eleito pela tropa.','civil indicado pelo Secretário da Segurança.','oficial do Exército indicado pela União.'],'Art. 148, parágrafo único.']]}
+['De acordo com a Constituição baiana, compete à Polícia Militar, entre outras atividades,',['a instrução e orientação das guardas municipais, onde houver.','a apuração das infrações penais comuns, exceto as militares.','a administração do sistema penal.','a prevenção e o combate a incêndios.','a emissão de carteiras de identidade.'],'Art. 148, III. O combate a incêndio é do Corpo de Bombeiros Militar, separado da PM em 2014.'],
+['A Polícia Militar da Bahia será comandada por',['oficial da ativa, do último posto do Quadro de Oficiais, nomeado pelo Governador.','delegado de carreira, bacharel em Direito, nomeado pelo Governador.','oficial da reserva eleito pela tropa.','civil indicado pelo Secretário da Segurança.','oficial do Exército indicado pela União.'],'Art. 148, parágrafo único.']]}
 ]);
 
 ;
@@ -1514,8 +1518,8 @@ D('dh','Direitos Humanos','especifico',5,[
 > **Asilo (art. 14):** não pode ser invocado em perseguição por **crime de direito comum**.`,
 c:[['Data da DUDH','10 de dezembro de 1948'],['A DUDH é tratado?','Não: é resolução da Assembleia Geral da ONU'],['Quantos artigos tem a DUDH?','30']],
 q:[
-['A Declaração Universal dos Direitos Humanos, de 1948,',['foi proclamada pela Assembleia Geral da ONU e reúne direitos civis, políticos, econômicos, sociais e culturais.','trata exclusivamente de direitos trabalhistas.','é um tratado que só vale para os países europeus.','admite a escravidão em caso de guerra.','foi editada pela Organização dos Estados Americanos.'],'Reúne as duas dimensões de direitos em 30 artigos e tem natureza de declaração.'],
-['Segundo a DUDH, o direito de asilo',['não pode ser invocado em caso de perseguição por crime de direito comum.','pode ser invocado por qualquer criminoso.','é restrito a cidadãos europeus.','depende de pagamento ao país de acolhida.','não está previsto.'],'Art. 14: vale para vítimas de perseguição, não para crimes comuns ou atos contrários aos fins da ONU.'],
+['A Declaração Universal dos Direitos Humanos, de 1948,',['foi proclamada pela Assembleia Geral da ONU e reúne direitos civis, políticos, econômicos, sociais e culturais.','é um tratado que trata exclusivamente de direitos civis e políticos, sem mencionar trabalho ou educação.','é um tratado que só vale para os países europeus.','admite a escravidão em caso de guerra.','foi editada pela Organização dos Estados Americanos.'],'Reúne as duas dimensões de direitos em 30 artigos e tem natureza de declaração.'],
+['Segundo a DUDH, o direito de asilo',['não pode ser invocado em caso de perseguição por crime de direito comum.','pode ser invocado mesmo por autor de crime comum, sem exceção.','é restrito a cidadãos europeus.','depende de pagamento ao país de acolhida.','não está previsto.'],'Art. 14: vale para vítimas de perseguição, não para crimes comuns ou atos contrários aos fins da ONU.'],
 ['A ideia de que os direitos civis e os direitos sociais formam um todo, sem hierarquia, corresponde à característica da',['indivisibilidade.','alienabilidade.','prescritibilidade.','territorialidade.','disponibilidade.'],'Não se garante plenamente uns sem os outros.'],
 ['De acordo com a DUDH, ninguém será submetido à tortura nem a tratamento cruel, desumano ou degradante. Essa proibição',['não prevê exceção.','é afastada em caso de guerra.','é afastada para obter confissão.','não se aplica a presos condenados.','vale apenas para nacionais.'],'Art. 5º, sem ressalvas.']]},
 {t:'Pacto de São José da Costa Rica (1969)',r:`
@@ -1572,8 +1576,8 @@ c:[['Como se realizam os direitos do PIDESC?','De forma progressiva, até o máx
 q:[
 ['Os direitos do Pacto Internacional dos Direitos Econômicos, Sociais e Culturais devem ser implementados pelos Estados de forma',['progressiva, até o máximo de seus recursos disponíveis.','facultativa, sem qualquer obrigação.','restrita aos nacionais do sexo masculino.','condicionada à existência de guerra.','exclusivamente privada.'],'Art. 2º, item 1, do Pacto.'],
 ['Segundo o PIDESC, a educação primária deverá ser',['obrigatória e acessível gratuitamente a todos.','facultativa e paga.','restrita às áreas urbanas.','oferecida apenas pela rede privada.','obrigatória somente para meninos.'],'Art. 13, item 2, "a".'],
-['Quanto ao direito de greve e sindicalização, o PIDESC',['admite que a lei imponha restrições a membros das forças armadas e da polícia.','proíbe a greve a todos os trabalhadores.','proíbe qualquer restrição aos militares.','não trata do assunto.','condiciona a greve à autorização da ONU.'],'Art. 8º, item 2. É compatível com a vedação da Constituição brasileira aos militares.'],
-['É direito previsto no PIDESC',['o de toda pessoa a um nível de vida adequado, incluindo alimentação, vestimenta e moradia.','o de não ser preso por dívida.','o de votar e ser votado.','o de habeas corpus.','o de duplo grau de jurisdição.'],'Art. 11. Os demais são direitos civis e políticos.']]},
+['Quanto ao direito de greve e sindicalização, o PIDESC',['admite que a lei imponha restrições a membros das forças armadas e da polícia.','proíbe a greve a todos os servidores públicos, inclusive os civis.','proíbe qualquer restrição aos militares.','não trata do assunto.','condiciona a greve à autorização da ONU.'],'Art. 8º, item 2. É compatível com a vedação da Constituição brasileira aos militares.'],
+['É direito previsto no PIDESC',['o de toda pessoa a um nível de vida adequado, incluindo alimentação, vestimenta e moradia.','o de não ser preso por dívida, salvo a de obrigação alimentar.','o de votar e ser votado.','o de habeas corpus.','o de duplo grau de jurisdição.'],'Art. 11. Os demais são direitos civis e políticos.']]},
 {t:'Declaração de Pequim (1995)',r:`
 Resultado da **Quarta Conferência Mundial sobre as Mulheres**, em Pequim, **1995**. Vem com uma **Plataforma de Ação**. É compromisso político, **não** tratado.
 
@@ -1805,7 +1809,7 @@ D('pen','Direito Penal','especifico',5,[
 c:[['Pena da tentativa','A do crime consumado, reduzida de 1/3 a 2/3'],['Arrependimento posterior: requisitos','Sem violência ou grave ameaça, reparação voluntária até o recebimento da denúncia'],['Crime impossível','Ineficácia absoluta do meio ou impropriedade absoluta do objeto'],['Elementos da culpabilidade','Imputabilidade, potencial consciência da ilicitude, exigibilidade de conduta diversa']],
 q:[
 ['João dispara contra Pedro, erra e, podendo continuar, decide parar e vai embora. Pedro não se fere. Trata-se de',['desistência voluntária.','tentativa de homicídio punível.','arrependimento posterior.','crime impossível.','arrependimento eficaz.'],'Art. 15 do CP. Ele podia prosseguir e não quis; responde só pelos atos já praticados.'],
-['O arrependimento posterior, previsto no art. 16 do Código Penal, exige',['reparação do dano ou restituição da coisa até o recebimento da denúncia, em crime sem violência ou grave ameaça à pessoa.','reparação do dano até a sentença, em qualquer crime.','confissão perante o juiz.','que o crime não tenha se consumado.','perdão expresso da vítima.'],'A pena é reduzida de um a dois terços.'],
+['O arrependimento posterior, previsto no art. 16 do Código Penal, exige',['reparação do dano ou restituição da coisa até o recebimento da denúncia, em crime sem violência ou grave ameaça à pessoa.','reparação do dano ou restituição da coisa até a sentença, em qualquer crime, inclusive com violência ou grave ameaça.','confissão perante o juiz.','que o crime não tenha se consumado.','perdão expresso da vítima.'],'A pena é reduzida de um a dois terços.'],
 ['Quem, querendo matar, dispara contra pessoa que já estava morta incorre em',['crime impossível.','homicídio consumado.','homicídio tentado.','desistência voluntária.','arrependimento eficaz.'],'Art. 17: o objeto é absolutamente impróprio.'],
 ['Diz-se tentado o crime quando, iniciada a execução,',['não se consuma por circunstâncias alheias à vontade do agente.','o agente desiste voluntariamente de prosseguir.','o agente impede a produção do resultado.','o resultado ocorre de forma culposa.','o meio empregado é absolutamente ineficaz.'],'Art. 14, II, do CP.']]},
 {t:'Excludentes de ilicitude e de culpabilidade; contravenção',r:`
@@ -1867,8 +1871,8 @@ c:[['Pena do feminicídio hoje','Reclusão de 20 a 40 anos (art. 121-A)'],['Vica
 q:[
 ['Com a Lei nº 14.994/2024, o feminicídio passou a ser',['crime autônomo, previsto no art. 121-A do Código Penal.','circunstância atenuante genérica.','qualificadora do crime de lesão corporal.','contravenção penal.','causa de diminuição de pena.'],'Antes era qualificadora do homicídio (art. 121, § 2º, VI). A pena passou a ser de 20 a 40 anos.'],
 ['A lesão corporal da qual resulta perda ou inutilização de membro é classificada pela doutrina como',['gravíssima.','leve.','grave.','culposa.','privilegiada.'],'Art. 129, § 2º, III. A debilidade permanente de membro é lesão grave (§ 1º).'],
-['Comete homicídio privilegiado quem mata',['sob o domínio de violenta emoção, logo em seguida a injusta provocação da vítima.','mediante paga ou promessa de recompensa.','por motivo fútil.','com emprego de veneno.','para assegurar a impunidade de outro crime.'],'Art. 121, § 1º. As demais são qualificadoras.'],
-['Sobre o crime de rixa, é correto afirmar que',['não responde por ele quem ingressa apenas para separar os contendores.','exige a presença de duas pessoas.','só existe se houver morte.','é sempre culposo.','exige uso de arma.'],'Art. 137 do CP: "salvo para separar os contendores".']]},
+['Comete homicídio privilegiado quem mata',['sob o domínio de violenta emoção, logo em seguida a injusta provocação da vítima.','mediante paga ou promessa de recompensa.','por motivo fútil, sem dar à vítima chance de defesa.','com emprego de veneno.','para assegurar a impunidade de outro crime.'],'Art. 121, § 1º. As demais são qualificadoras.'],
+['Sobre o crime de rixa, é correto afirmar que',['não responde por ele quem ingressa apenas para separar os contendores.','exige a participação de pelo menos duas pessoas em lados opostos.','só existe se houver morte.','é sempre culposo.','exige uso de arma.'],'Art. 137 do CP: "salvo para separar os contendores".']]},
 {t:'Crimes contra a liberdade pessoal',r:`
 | Crime | Conduta | Detalhes |
 |---|---|---|
@@ -1967,7 +1971,7 @@ q:[
 ['Policial que solicita dinheiro para deixar de lavrar uma ocorrência pratica',['corrupção passiva.','corrupção ativa.','concussão.','prevaricação.','peculato.'],'Art. 317 do CP: "solicitar". Se exigisse, seria concussão. Conforme as circunstâncias, pode haver crime militar.'],
 ['O particular que oferece vantagem indevida a policial para não ser multado comete',['corrupção ativa, ainda que a oferta seja recusada.','corrupção ativa, somente se a oferta for aceita.','corrupção passiva.','concussão.','apenas ilícito administrativo.'],'Art. 333: crime formal, consumado com a oferta.'],
 ['Praticar ato libidinoso contra alguém, sem sua anuência e sem violência ou grave ameaça, para satisfazer a própria lascívia, configura',['importunação sexual.','estupro.','assédio sexual.','ato obsceno.','constrangimento ilegal.'],'Art. 215-A, comum em transporte público. O assédio exige relação de superioridade no trabalho.'],
-['Sobre a Lei nº 9.455/1997, é correto afirmar que',['quem se omite diante da tortura, tendo o dever de evitá-la ou apurá-la, também é punido.','só agentes públicos podem praticar tortura.','a pena é reduzida quando praticada por agente público.','o crime é afiançável.','a tortura psicológica não é punida.'],'Art. 1º, § 2º. A lei alcança sofrimento físico ou mental, e o agente público tem pena aumentada.']]}
+['Sobre a Lei nº 9.455/1997, é correto afirmar que',['quem se omite diante da tortura, tendo o dever de evitá-la ou apurá-la, também é punido.','só agentes públicos podem praticar tortura, em qualquer das modalidades da lei.','a pena é reduzida quando praticada por agente público.','o crime é afiançável.','a tortura psicológica não é punida.'],'Art. 1º, § 2º. A lei alcança sofrimento físico ou mental, e o agente público tem pena aumentada.']]}
 ]);
 
 ;
@@ -1996,7 +2000,7 @@ D('igu','Igualdade Racial e de Gênero','especifico',5,[
 c:[['CE da Bahia, art. 289','Publicidade estadual com mais de duas pessoas deve incluir uma negra'],['CE da Bahia, art. 290','20 de novembro: Dia da Consciência Negra'],['Igualdade material','Tratar desiguais de modo a reduzir a desigualdade; base das ações afirmativas']],
 q:[
 ['Segundo a Constituição do Estado da Bahia, sempre que for veiculada publicidade estadual com mais de duas pessoas,',['será assegurada a inclusão de uma pessoa da raça negra.','será vedada a presença de crianças.','deverá haver igual número de homens e mulheres.','será necessária autorização legislativa.','deverá ser incluído um servidor público.'],'Art. 289 da Constituição da Bahia.'],
-['A Constituição baiana determina a inclusão de disciplina que valorize a participação do negro na formação histórica brasileira',['na rede estadual de ensino e nos cursos de formação do servidor civil e militar.','apenas nas universidades federais.','somente nos cursos de História.','exclusivamente nas escolas particulares.','apenas no curso de formação de oficiais.'],'Art. 288 da Constituição da Bahia.'],
+['A Constituição baiana determina a inclusão de disciplina que valorize a participação do negro na formação histórica brasileira',['na rede estadual de ensino e nos cursos de formação do servidor civil e militar.','apenas nas universidades federais e nos cursos de licenciatura em História.','somente nos cursos de História.','exclusivamente nas escolas particulares.','apenas no curso de formação de oficiais.'],'Art. 288 da Constituição da Bahia.'],
 ['As ações afirmativas têm por fundamento principal a igualdade',['material.','meramente formal.','tributária.','processual.','contratual.'],'Compensam desigualdades concretas. O STF julgou constitucionais as cotas raciais.']]},
 {t:'Estatuto da Igualdade Racial (Lei 12.288/2010)',r:`
 **Objetivo (art. 1º):** garantir à população negra a **igualdade de oportunidades**, a defesa dos direitos étnicos e o combate à discriminação.
@@ -2051,7 +2055,7 @@ q:[
 c:[['Injúria racial está em qual lei?','Lei 7.716/1989, art. 2º-A, desde a Lei 14.532/2023'],['Pena da injúria racial','Reclusão de 2 a 5 anos e multa'],['Lei Caó (7.437/1985)','Contravenção: preconceito de raça, cor, sexo ou estado civil'],['Racismo recreativo','Aumento de 1/3 até metade (art. 20-A)']],
 q:[
 ['Após a Lei nº 14.532/2023, a injúria em razão de raça, cor, etnia ou procedência nacional',['passou a ser tipificada na Lei nº 7.716/1989.','deixou de ser crime.','tornou-se contravenção penal.','permanece no art. 140 do Código Penal, com pena menor.','passou a depender de queixa-crime.'],'Art. 2º-A da Lei 7.716, com reclusão de 2 a 5 anos e multa. A do art. 140, § 3º, ficou para religião, idade e deficiência.'],
-['Sobre os efeitos da condenação previstos na Lei nº 7.716/1989, a perda do cargo pelo servidor público',['não é automática e deve ser motivadamente declarada na sentença.','é automática em qualquer caso.','é vedada pela Constituição.','depende de lei estadual.','só atinge ocupantes de cargo em comissão.'],'Arts. 16 e 18 da Lei 7.716/1989.'],
+['Sobre os efeitos da condenação previstos na Lei nº 7.716/1989, a perda do cargo pelo servidor público',['não é automática e deve ser motivadamente declarada na sentença.','é automática, sem necessidade de menção na sentença.','é vedada pela Constituição.','depende de lei estadual.','só atinge ocupantes de cargo em comissão.'],'Arts. 16 e 18 da Lei 7.716/1989.'],
 ['A Lei nº 7.437/1985, conhecida como Lei Caó, incluiu entre as contravenções penais atos resultantes de preconceito de raça, cor,',['sexo ou estado civil.','religião ou opinião política.','idade ou deficiência.','origem ou profissão.','renda ou escolaridade.'],'A lei deu nova redação à antiga Lei Afonso Arinos.'],
 ['Os crimes da Lei nº 7.716/1989 têm a pena aumentada quando ocorrem em contexto de descontração, diversão ou recreação. Essa previsão combate o chamado racismo',['recreativo.','ambiental.','institucional.','religioso.','reverso.'],'Art. 20-A, incluído pela Lei 14.532/2023: aumento de um terço até a metade.']]},
 {t:'Lei Maria da Penha (Lei 11.340/2006)',r:`
@@ -2167,7 +2171,7 @@ c:[['Diferença entre motim e revolta','Na revolta os agentes estão armados'],[
 q:[
 ['O que diferencia a revolta do motim, no Código Penal Militar, é',['o fato de os agentes estarem armados.','a participação de civis.','a ocorrência de morte.','a presença de um oficial.','a duração superior a 24 horas.'],'Art. 149, parágrafo único.'],
 ['Militares que combinam entre si a prática de motim, sem iniciá-lo, cometem',['conspiração.','revolta.','aliciação.','reunião ilícita.','insubordinação.'],'Art. 152: "concertarem-se militares para a prática do crime previsto no art. 149".'],
-['No crime de conspiração, é isento de pena aquele que',['denuncia o ajuste de que participou, antes da execução e quando ainda era possível evitar as consequências.','confessa após a execução do motim.','é primário e de bom comportamento.','ocupa graduação inferior à dos demais.','repara o dano até a sentença.'],'Art. 152, parágrafo único, do CPM.']]},
+['No crime de conspiração, é isento de pena aquele que',['denuncia o ajuste de que participou, antes da execução e quando ainda era possível evitar as consequências.','confessa espontaneamente a participação, ainda que depois da execução do motim.','é primário e de bom comportamento.','ocupa graduação inferior à dos demais.','repara o dano até a sentença.'],'Art. 152, parágrafo único, do CPM.']]},
 {t:'Violência, desrespeito, insubordinação e reunião ilícita',r:`
 | Crime | Artigo | Conduta | Pena |
 |---|---|---|---|
@@ -2220,7 +2224,7 @@ c:[['Prazo da deserção','Mais de 8 dias (art. 187)'],['Apresentação voluntá
 q:[
 ['Consuma-se a deserção, prevista no art. 187 do CPM, quando o militar se ausenta, sem licença, por mais de',['oito dias.','vinte e quatro horas.','três dias.','quinze dias.','trinta dias.'],'Após 24 horas o PM é considerado ausente pelo Estatuto; a deserção exige mais de oito dias.'],
 ['O militar que deixa o local de serviço antes de terminá-lo, sem ordem superior, comete',['abandono de posto.','deserção.','descumprimento de missão.','recusa de obediência.','reunião ilícita.'],'Art. 195. Não há prazo mínimo de ausência.'],
-['O militar que se apresenta embriagado para prestar serviço',['comete crime militar, ainda que não tenha bebido durante o serviço.','só comete crime se beber durante o serviço.','pratica apenas transgressão disciplinar.','comete contravenção penal comum.','é isento de pena se confessar.'],'Art. 202: "embriagar-se o militar, quando em serviço, ou apresentar-se embriagado para prestá-lo".']]},
+['O militar que se apresenta embriagado para prestar serviço',['comete crime militar, ainda que não tenha bebido durante o serviço.','só comete crime se a bebida for ingerida durante o serviço.','pratica apenas transgressão disciplinar.','comete contravenção penal comum.','é isento de pena se confessar.'],'Art. 202: "embriagar-se o militar, quando em serviço, ou apresentar-se embriagado para prestá-lo".']]},
 {t:'Crimes contra a Administração Militar e o dever funcional',r:`
 | Crime | Artigo | Conduta | Pena |
 |---|---|---|---|
@@ -2254,7 +2258,4125 @@ q:[
 ]);
 
 ;
+// Aulas completas. A(tema, texto, questões extras). Questões novas entram sempre no fim, para não mexer no progresso salvo.
+aula('port-0',String.raw`
+## Como a banca monta a questão
+Primeiro vem um texto longo, quase sempre crônica ou artigo. Depois, de 6 a 8 perguntas sobre ele. Metade é de leitura e metade usa frases do texto para cobrar gramática. Quem lê bem ganha tempo nas duas partes.
+
+## Passo a passo
+1. Leia os enunciados e marque o que cada um pede.
+2. Leia o texto inteiro uma vez, sem parar em palavra difícil.
+3. Volte ao trecho citado e leia também a frase de antes e a de depois.
+4. Responda com suas palavras **antes** de olhar as alternativas.
+5. Elimine o que exagera, inverte ou fala de algo que não está ali.
+
+## Fala do personagem não é opinião do autor
+Em crônica, quem fala importa. Se o chefe de uma repartição diz que o cidadão só pensa em si, a acusação é **do chefe**. O autor pode estar ironizando esse chefe. Pergunte sempre: **quem disse isso, para quem e em que tom?**
+
+**Ironia** é dizer uma coisa para dar a entender o contrário. Pistas: exagero, elogio fora de hora, contraste entre o discurso e o que acontece.
+
+## Expressões que mudam o rumo do texto
+
+| Expressão | O que faz |
+|---|---|
+| isto é, ou seja, a saber | Explica ou **corrige** o que foi dito antes |
+| ou melhor, aliás, digo, minto | **Retifica**: troca a primeira afirmação por outra |
+| por exemplo, tal como | Exemplifica |
+| em suma, enfim, portanto | Conclui |
+| inclusive, até, até mesmo | Acrescenta com força |
+| ao passo que, enquanto | Contrasta |
+
+*O guarda ajudou, **ou melhor**, tentou ajudar.* A segunda parte corrige a primeira. A prova pode pedir qual trecho traz uma **retificação**.
+
+## A quem a palavra se refere
+**Anáfora** retoma algo já dito: *Ana chegou. **Ela** trouxe o laudo.* **Catáfora** anuncia o que vem: *Quero **isto**: silêncio.*
+
+Para achar o referente, troque o pronome pelo candidato e releia. *Falei com o colega do sargento **que** foi promovido* pode ser o colega ou o sargento: isso é **ambiguidade**.
+
+## Vocabulário no contexto
+Não procure o sinônimo do dicionário. Procure o que cabe **naquela frase**. Troque a palavra pela alternativa: se o sentido e o tom continuam, é ela.
+
+> "Infere-se" não autoriza inventar. Se você precisou de uma informação que só está na sua cabeça, a alternativa está errada.
+`,[
+['Em "O sistema caiu, ou melhor, ficou lento durante toda a tarde", a expressão "ou melhor" serve para',['retificar a informação anterior.','indicar a causa da lentidão.','concluir um raciocínio.','apresentar um exemplo.','expressar uma condição.'],'"Ou melhor" corrige o que acabou de ser dito: o sistema não caiu, apenas ficou lento.'],
+['Leia: "O diretor elogiou a pontualidade do rapaz, que chegara com duas horas de atraso." O elogio, nesse contexto, é',['irônico, pois contraria o fato narrado.','sincero, pois confirma o fato narrado.','técnico, pois usa termo jurídico.','neutro, pois não revela opinião.','condicional, pois depende de um fato futuro.'],'Elogiar a pontualidade de quem chegou atrasado cria contraste entre fala e fato, marca da ironia.']]);
+
+aula('port-1',String.raw`
+## Tipo e gênero não competem
+Todo texto tem um **tipo** (como é construído) e um **gênero** (para que serve na vida real). Um boletim de ocorrência é gênero; dentro dele predomina a narração, com trechos descritivos.
+
+## Como reconhecer cada tipo
+**Narrativo.** Procure sequência de fatos e verbos no passado: *entrou, correu, caiu*. Elementos: narrador, personagem, tempo, espaço, conflito.
+- **1ª pessoa:** o narrador participa.
+- **3ª pessoa:** conta de fora. Se sabe até o pensamento dos personagens, é **onisciente**.
+
+**Descritivo.** É um retrato, sem avanço no tempo. Muito adjetivo, verbos de estado, pretérito imperfeito: *era alto, usava boné, tinha uma cicatriz*.
+
+**Expositivo.** Informa e define. *A dengue é uma doença viral transmitida por mosquito.* Não tenta convencer.
+
+**Argumentativo.** Há uma **tese** e razões para sustentá-la. Pistas: *é preciso, deve-se, portanto*. É o tipo da **sua redação**.
+
+**Injuntivo.** Manda, orienta, ensina a fazer: *lave, aguarde, não ultrapasse*.
+
+## Gêneros que já apareceram ou podem aparecer
+
+| Gênero | Marcas |
+|---|---|
+| Crônica | Cena do cotidiano, humor ou lirismo, texto curto, final com reflexão |
+| Notícia | Lide: o quê, quem, quando, onde, como, por quê |
+| Reportagem | Mais longa e investigada do que a notícia |
+| Editorial | Opinião do jornal, sem assinatura |
+| Artigo de opinião | Opinião assinada |
+| Charge | Crítica a um fato **do momento** |
+| Cartum | Humor sobre situação **atemporal** |
+| Tirinha | Narrativa curta em quadros |
+| Fábula | Animais e moral |
+
+## Discurso direto, indireto e indireto livre
+- **Direto:** a fala exata, com travessão ou aspas. *— Volte amanhã — disse o servidor.*
+- **Indireto:** o narrador conta a fala. *O servidor disse que voltasse no dia seguinte.*
+- **Indireto livre:** a fala ou o pensamento se mistura à narração. *Ele olhou o relógio. Ia perder o ônibus de novo.*
+
+Na passagem do direto para o indireto, os tempos mudam: *"Estou cansado"* vira *disse que **estava** cansado*; *amanhã* vira *no dia seguinte*; *aqui* vira *ali*.
+
+> Charge depende do noticiário. Se você não conhece o fato, a piada não funciona. No cartum, funciona sempre.
+`,[
+['Ao passar para o discurso indireto a frase "O soldado afirmou: — Estou pronto", obtém-se',['O soldado afirmou que estava pronto.','O soldado afirmou que está estando pronto.','O soldado afirmou que estivesse pronto.','O soldado afirmou: que estou pronto.','O soldado afirmara estar pronto amanhã.'],'O presente do discurso direto passa ao pretérito imperfeito no indireto: "estou" vira "estava".'],
+['O texto "Em caso de incêndio, não use o elevador e siga pela escada" é predominantemente',['injuntivo.','narrativo.','descritivo.','argumentativo.','lírico.'],'Os verbos orientam o comportamento do leitor, traço do texto injuntivo.']]);
+
+aula('port-2',String.raw`
+## Letras que confundem
+
+| Use | Quando | Exemplos |
+|---|---|---|
+| **s** | Depois de ditongo | coisa, pausa, lousa |
+| **s** | Sufixos -ês, -esa, -oso, -isa | português, baronesa, cheiroso, poetisa |
+| **z** | Sufixos -ez, -eza de adjetivo | rapidez, beleza, nobreza |
+| **x** | Depois de ditongo e de "en" | caixa, peixe, enxada, enxugar |
+| **ch** | Exceções ligadas à palavra de origem | encher (cheio), encharcar (charco) |
+| **j** | Palavras de origem indígena ou africana e verbos em -jar | pajé, jiló, viajem (verbo) |
+| **g** | Substantivos em -agem, -igem, -ugem | viagem, origem, ferrugem |
+
+**Viagem** (substantivo) e **viajem** (verbo): *A **viagem** foi boa. Que eles **viajem** bem.*
+
+## Verbos em -isar e -izar
+Se a palavra de origem já tem **s** na última sílaba, mantém: *análise, analisar; aviso, avisar*. Se não tem, usa **-izar**: *atual, atualizar; civil, civilizar*.
+
+## Hífen: a lógica
+Pense em duas forças. **Letras iguais se afastam** (hífen): *micro-ondas, inter-regional*. **Letras diferentes se juntam**: *autoestima, hiperativo*.
+- Prefixo **sub** antes de **r** ou **b**: *sub-região, sub-base*.
+- **co-** e **re-** se juntam mesmo com vogal igual: *cooperar, coordenar, reeleição*.
+- **bem** costuma ter hífen: *bem-vindo, bem-estar*. **mal** só antes de vogal, h ou l: *mal-estar, mal-humorado*; mas *malfeito*.
+- Não têm mais hífen: *dia a dia, fim de semana, pé de moleque*. Mantêm: *guarda-chuva, segunda-feira, bem-te-vi*.
+
+## Porquês com teste
+1. Cabe "por qual motivo"? **Por que**: *Não sei **por que** faltou.*
+2. Está colado ao ponto final ou de interrogação? **Por quê**: *Faltou **por quê**?*
+3. Cabe "pois"? **Porque**: *Faltou **porque** adoeceu.*
+4. Tem "o" ou "um" antes? **Porquê**: *Explique **o porquê**.*
+
+## Outros pares
+- **Senão** (caso contrário; defeito) e **se não** (caso não): *Corra, **senão** perde. **Se não** chover, treino.*
+- **Acerca de** (sobre), **há cerca de** (tempo passado), **a cerca de** (distância).
+- **Ao encontro de** (a favor) e **de encontro a** (contra).
+- **Em vez de** (no lugar de) e **ao invés de** (ao contrário de).
+- **Afim** (semelhante) e **a fim de** (para).
+- **Demais** (muito, os outros) e **de mais** (a mais).
+
+> "A decisão veio **de encontro ao** que eu queria" significa que ela **contrariou** você.
+`,[
+['Assinale a alternativa em que o emprego do "porquê" está correto.',['Ninguém explicou por que a rua foi fechada.','Ninguém explicou porque a rua foi fechada?','Queria saber o por que da multa.','Ele saiu cedo por quê estava doente.','Você não veio porque?'],'Cabe "por qual motivo": "por que" separado e sem acento. Nas demais, seria "por que", "o porquê", "porque" e "por quê".'],
+['Está correta a grafia de todas as palavras em',['autoescola, sub-região, reeleição.','auto-escola, subregião, re-eleição.','autoescola, subregião, reeleição.','auto-escola, sub-região, reeleição.','autoescola, sub-região, re-eleição.'],'Vogais diferentes se juntam; "sub" leva hífen antes de r; "re" se junta mesmo com vogal igual.']]);
+
+aula('port-3',String.raw`
+## Primeiro ache a sílaba tônica
+A regra depende só de duas coisas: **onde** está a sílaba forte e **como** a palavra termina.
+- **Oxítona:** última sílaba. *ca-**FÉ***
+- **Paroxítona:** penúltima. ***LÁ**-pis*
+- **Proparoxítona:** antepenúltima. ***MÉ**-di-co*
+
+## O atalho
+Oxítonas terminadas em **a, e, o, em, ens** têm acento. As paroxítonas com esse mesmo final **não** têm: *casa, mesa, livro, jovem, jovens, hifens*.
+
+Por isso **hífen** tem acento e **hifens** não. O mesmo com **item** e **itens**, que nunca têm.
+
+## Por que cada palavra é acentuada
+A prova costuma perguntar qual palavra segue **a mesma regra** de outra. Treine dizendo a regra em voz alta:
+
+| Palavra | Regra |
+|---|---|
+| público, trânsito, bélico | Proparoxítona |
+| polícia, série, relatório | Paroxítona terminada em ditongo |
+| órgão, órfã | Paroxítona terminada em ão, ã |
+| fácil, possível | Paroxítona terminada em l |
+| júri, táxi | Paroxítona terminada em i |
+| você, avó, refém | Oxítona terminada em e, o, em |
+| saída, ruído, egoísta | Hiato: i ou u tônico |
+| três, pó, vê | Monossílabo tônico |
+| troféu, herói, anéis | Ditongo aberto em oxítona |
+
+*Inquérito* é proparoxítona: a sílaba forte é a antepenúltima.
+
+## Hiato, com cuidado
+O **i** ou **u** recebe acento quando é tônico, está sozinho na sílaba (ou com s) e vem depois de vogal: *sa-**í**-da, ba-**ú**, fa-**ís**-ca*.
+
+Não recebe se:
+- vem seguido de **nh**: *rainha, moinho*;
+- forma sílaba com outra letra: *ra-**iz**, ju-**iz**, ca-**ir***; mas *ju-**í**-zes*;
+- vem depois de ditongo em paroxítona: *feiura, baiuca*. Em oxítona, continua: *Piauí*.
+
+## Acento que diferencia
+- **pôr** (verbo) e **por** (preposição).
+- **pôde** (ontem) e **pode** (hoje).
+- **têm, vêm** (plural) e **tem, vem** (singular).
+- **mantém, detém, intervém** no singular; **mantêm, detêm, intervêm** no plural.
+- **Fôrma** aceita acento opcional.
+
+> Vê com atenção: *eles **veem*** (de ver, dois "e", sem acento) e *eles **vêm*** (de vir, com acento).
+`,[
+['As palavras "saída" e "egoísta" recebem acento pela mesma regra que justifica o acento de',['ruído.','polícia.','médico.','herói.','fácil.'],'Todas têm "i" tônico em hiato, sozinho na sílaba ou acompanhado de s.'],
+['Está corretamente acentuada a frase:',['Os agentes têm provas e o delegado mantém o sigilo.','Os agentes tem provas e o delegado mantêm o sigilo.','Os agentes têm provas e o delegado mantêm o sigilo.','Os agentes tém provas e o delegado mantem o sigilo.','Os agentes têem provas e o delegado mantém o sigilo.'],'Plural "eles têm"; singular "ele mantém".']]);
+
+aula('port-4',String.raw`
+## Como identificar a classe na frase
+A classe depende do **papel** que a palavra exerce ali. Faça estas perguntas:
+
+| Classe | Teste |
+|---|---|
+| Substantivo | Aceita artigo: *o correr* |
+| Adjetivo | Caracteriza substantivo e concorda com ele |
+| Advérbio | Modifica verbo, adjetivo ou outro advérbio e **não varia** |
+| Pronome | Substitui ou acompanha o nome |
+| Preposição | Liga termos: *de, a, em, com, por, sob, sobre* |
+| Conjunção | Liga orações ou termos iguais |
+
+## Variável ou invariável
+A prova de 2023 pediu a palavra **invariável** numa lista. Teste: tente pôr no plural e no feminino. *Única, muita, pronto, meu* mudam. *Aliás, sempre, hoje, para, embora* não mudam.
+
+**Muito, pouco, bastante, meio** são o ponto crítico:
+- *Muit**as** viaturas* (acompanha nome: varia).
+- *Viaturas **muito** antigas* (intensifica adjetivo: não varia).
+
+## Pronomes
+**Pessoais retos** (eu, tu, ele) fazem o sujeito. **Oblíquos** (me, te, o, lhe) completam o verbo.
+- **o, a, os, as** substituem objeto **direto**: *Prendeu-**o***.
+- **lhe** substitui objeto **indireto**: *Entregou-**lhe** o documento*.
+- *para **eu** fazer* (sujeito de fazer); *para **mim*** (sem verbo depois).
+
+**Demonstrativos**
+- **este:** perto de quem fala, ou o que ainda será dito.
+- **esse:** perto de quem ouve, ou o que já foi dito.
+- **aquele:** longe dos dois.
+
+**Relativos** retomam um nome anterior:
+
+| Pronome | Uso |
+|---|---|
+| que | Pessoa ou coisa: *o agente **que** chegou* |
+| quem | Só pessoa, com preposição: *a testemunha a **quem** ouvi* |
+| cujo | Posse, sem artigo depois: *o carro **cuja** placa sumiu* |
+| onde | Só lugar físico: *a rua **onde** moro* |
+| o qual | Desfaz ambiguidade |
+
+Para achar o que o "que" retoma, substitua: *funcionário **que** prometeu* = **o funcionário** prometeu.
+
+## Verbos: tempos e modos
+- **Indicativo:** certeza. *Estudo, estudei, estudava, estudarei.*
+- **Subjuntivo:** hipótese. *Que eu estude, se eu estudasse, quando eu estudar.*
+- **Imperativo:** ordem. *Estude!*
+- **Pretérito perfeito** (*fiz*): ação encerrada. **Imperfeito** (*fazia*): hábito ou ação em curso. **Mais-que-perfeito** (*fizera*): passado do passado.
+
+**Verbos traiçoeiros:** *se eu **vir*** (ver), *se eu **vier*** (vir), *se ele **mantiver***, *quando ele **puser***, *ele **interveio***, *ele **reouve***.
+
+## Vozes do verbo: já caiu
+| Voz | Exemplo |
+|---|---|
+| Ativa | O sargento **escalou** os soldados |
+| **Passiva analítica** (ser + particípio) | Os soldados **foram escalados** pelo sargento |
+| **Passiva sintética** (verbo + se) | **Escalaram-se** os soldados |
+| Reflexiva | O soldado **feriu-se** |
+
+Só vai para a passiva o verbo que tem **objeto direto**. O objeto direto da ativa vira **sujeito** da passiva. O tempo verbal é mantido: *escalou* → *foram escalados*; *escalará* → *serão escalados*.
+
+> Nem todo "se" é passivo. *Precisa-**se** de voluntários* tem preposição: sujeito indeterminado, verbo no singular.
+`,[
+['Observa-se voz passiva em:',['Os candidatos foram convocados ontem.','Os candidatos chegaram cedo.','Os candidatos estavam ansiosos.','Os candidatos vão estudar mais.','Os candidatos tinham treinado bastante.'],'"Foram convocados": verbo ser + particípio, com sujeito que recebe a ação. "Tinham treinado" é tempo composto da voz ativa.'],
+['Em "O perito examinou o local que o morador indicou", o pronome "que" retoma',['local.','perito.','morador.','examinou.','indicou.'],'O morador indicou o quê? O local. O pronome relativo retoma o nome anterior.'],
+['Assinale a frase em que a palavra destacada é invariável no contexto.',['As ruas estavam **bastante** escuras.','Havia **bastantes** ruas escuras.','**Muitas** ruas foram interditadas.','Restaram **poucas** vagas.','A equipe chegou **inteira**.'],'"Bastante" modifica o adjetivo "escuras", funciona como advérbio e não varia.']]);
+
+aula('port-5',String.raw`
+## O que está acontecendo de verdade
+Crase não é acento, é **fusão**: um **a** pedido pelo verbo ou nome + um **a** que acompanha a palavra feminina. Precisa dos **dois**.
+
+*Referiu-se* pede **a**. *A lei* aceita **a**. Logo: *Referiu-se **à** lei.*
+*Referiu-se* pede **a**. *Leis* (no plural, sem artigo): *Referiu-se **a** leis antigas.*
+
+## Dois testes, sempre
+1. **Troque por masculino.** *Graças **à** equipe* → *graças **ao** time*. Virou "ao", tem crase.
+2. **Troque por "para a".** *Foi **à** praia* → *foi **para a** praia*.
+
+Exemplo completo, no estilo das lacunas que a FCC cobra:
+- *Anos após **a** criação do posto*: "após" já é preposição e não pede outro "a". Troca: *após **o** surgimento*. Sem crase.
+- *Graças **à** nova rota*: *graças **ao** novo caminho*. Com crase.
+- *O bairro chegou **à** condição de polo*: *chegou **ao** posto*. Com crase.
+
+## Casos obrigatórios
+- Hora exata: *às 14h, à meia-noite*. Mas *desde **as** 14h, após **as** 14h, entre **as** 8h e as 10h*, porque já existe outra preposição.
+- Locuções femininas: *à noite, às vezes, à toa, à medida que, à procura de, em frente à*.
+- *À moda de*, mesmo escondido: *bife **à** milanesa, gol **à** Pelé*.
+
+## Casos proibidos
+- Antes de **verbo**: *começou **a** chover*.
+- Antes de **masculino**: *andar **a** cavalo*.
+- Antes de pronome que recusa artigo: *a ela, a você, a esta, a qualquer, a toda, a quem, a cuja*.
+- Antes de **casa** (o próprio lar) e **terra** (chão firme), sem especificação: *voltei **a** casa*. Com especificação, volta: *voltei **à** casa dos meus pais*.
+- Antes de numeral que não seja hora: *daqui **a** duas semanas*.
+- **A** no singular antes de plural: *a pessoas, a mulheres*.
+
+## Com aquele, aquela, aquilo
+Troque por *a este*. Se couber, há crase: *Refiro-me **àquele** caso* (*a este caso*).
+
+## Com pronome relativo
+*A cidade **à qual** me refiro* → *o lugar **ao qual** me refiro*. Tem crase. *A cidade **a que** me refiro*: sem crase, porque "que" não tem artigo.
+
+> "Às vezes" (de vez em quando) tem crase. "Fez **as vezes** de comandante" (fez o papel) não tem.
+`,[
+['Preencha: "Após ___ reforma, o quartel passou ___ atender ___ comunidade vizinha."',['a – a – à','à – a – à','a – à – a','à – à – à','a – a – às'],'Após já é preposição (após o conserto); antes de verbo não há crase; atender admite preposição: atender ao público, à comunidade.'],
+['O acento da crase é obrigatório em:',['Refiro-me àquela ocorrência de ontem.','Começou à chover cedo.','Entreguei o relatório à ele.','O posto fica à duas quadras.','Falou à todas as equipes.'],'Refiro-me a + aquela = àquela. As demais trazem verbo, pronome pessoal, numeral e pronome indefinido.']]);
+
+aula('port-6',String.raw`
+## Ache o verbo primeiro
+Toda análise começa pelo verbo. Depois pergunte **quem?** ou **o que?** antes dele: a resposta é o **sujeito**.
+
+*Chegaram atrasadas as viaturas.* O que chegou? **As viaturas.** O sujeito está **depois** do verbo, e a banca adora isso.
+
+*Estava encerrada a reunião.* O que estava encerrado? **A reunião**: sujeito posposto, não objeto.
+
+## Tipos de sujeito
+
+| Tipo | Exemplo |
+|---|---|
+| Simples | **O cabo** saiu |
+| Composto | **O cabo e o soldado** saíram |
+| Oculto | Saímos cedo (**nós**) |
+| Indeterminado | Roubar**am** a loja; precisa-**se** de ajuda |
+| Inexistente | **Choveu**; **há** vagas; **faz** calor |
+
+Em *Não haverá prova amanhã*, "prova" é **objeto direto** de haver. A oração não tem sujeito.
+
+## Os outros termos
+
+| Termo | Pergunta ou marca | Exemplo |
+|---|---|---|
+| Objeto direto | verbo + o quê? quem? | Prendeu **o suspeito** |
+| Objeto indireto | verbo + de quê? a quem? | Obedeceu **à ordem** |
+| Predicativo do sujeito | qualidade por verbo de ligação | A rua está **vazia** |
+| Agente da passiva | "por" + quem faz | Foi preso **pela equipe** |
+| Adjunto adverbial | tempo, lugar, modo, causa | Saiu **à noite** |
+| Aposto | explica o nome | Rui Barbosa, **o jurista** |
+| **Vocativo** | chama alguém | **Soldado**, apresente-se |
+
+## Sujeito, objeto, predicativo: exemplo
+*Na esquina, dois homens discutiam o preço.*
+- *Na esquina*: adjunto adverbial de lugar.
+- *dois homens*: sujeito.
+- *o preço*: objeto direto.
+
+## Período composto por coordenação
+Orações independentes. Podem ser aditivas (*e, nem*), adversativas (*mas, porém*), alternativas (*ou, ora... ora*), conclusivas (*logo, portanto*) e explicativas (*pois, porque*).
+
+## Período composto por subordinação
+Uma oração depende da outra.
+
+**Adverbiais mais cobradas**
+
+| Ideia | Conectivo | Exemplo |
+|---|---|---|
+| Causa | porque, já que, **por + infinitivo** | Faltou **por estar doente** |
+| Consequência | tão... que, de modo que | Correu **tanto que caiu** |
+| Concessão | embora, mesmo que, **apesar de** | **Embora cansado**, seguiu |
+| Condição | se, caso, desde que | **Se chover**, cancele |
+| Finalidade | para que, **para + infinitivo** | Estudou **para passar** |
+| Proporção | à medida que | Melhora **à medida que treina** |
+| Conformidade | conforme, segundo | Agiu **conforme a lei** |
+
+**Orações reduzidas** não têm conjunção e usam infinitivo, gerúndio ou particípio. Desenvolva para descobrir o sentido: *por ter estudado* = *porque estudou* (**causa**).
+
+**Causa ou consequência?** Pergunte o que veio primeiro. *Foi multado **por dirigir sem cinto***: dirigir veio antes; é causa.
+
+> Causa vem **antes** no tempo. Consequência vem **depois**.
+`,[
+['Em "Ficaram abertas, durante toda a noite, as portas do depósito", o sujeito é',['as portas do depósito.','toda a noite.','abertas.','indeterminado.','inexistente.'],'O que ficou aberto? As portas do depósito. O sujeito está depois do verbo.'],
+['Em "A cidade parou por falta de energia ter atingido o centro", o trecho iniciado por "por" exprime',['causa.','finalidade.','concessão.','condição.','comparação.'],'Equivale a "porque a falta de energia atingiu o centro". A falta de energia veio antes e provocou a parada.'],
+['O termo destacado é sujeito em:',['Faltaram **dois candidatos** na segunda chamada.','Houve **dois acidentes** na rodovia.','O fiscal chamou **dois candidatos**.','Ele precisava de **dois minutos**.','São João é **uma festa popular**.'],'O que faltou? Dois candidatos. Com "haver" no sentido de existir, a oração não tem sujeito.']]);
+
+aula('port-7',String.raw`
+## A regra que resolve metade das questões
+A ordem natural é **sujeito + verbo + complemento + adjunto**. Entre esses blocos, na ordem natural, **não há vírgula**. Vírgula aparece quando algo é **deslocado**, **intercalado** ou **omitido**.
+
+- Ordem natural: *A equipe concluiu a ronda às seis.*
+- Deslocado: *Às seis, a equipe concluiu a ronda.*
+- Intercalado: *A equipe, às seis, concluiu a ronda.*
+
+## Vocativo, aposto e outros isolados
+**Vocativo** é o chamamento. Vem sempre isolado por vírgula, esteja onde estiver:
+- ***Comandante**, a tropa está pronta.*
+- *A tropa, **comandante**, está pronta.*
+- *A tropa está pronta, **comandante**.*
+
+Compare: *Vamos comer, gente.* (convite) e *Vamos comer gente.* (canibalismo). A vírgula muda tudo.
+
+Não confunda com:
+- **Aposto:** *Salvador, **capital baiana**, é antiga.* (explica)
+- **Interjeição:** ***Ah**, que calor!* (emoção)
+- **Expressão de desculpa ou ressalva:** *Mas, **perdão**, eu cheguei antes.*
+- **Adjunto deslocado:** ***Na hora do jogo**, todos param.*
+
+A FCC coloca os cinco lado a lado e pede só o vocativo. Teste: é **a pessoa com quem se fala**?
+
+## Vírgula antes de "e"
+Normalmente não se usa. Usa-se quando:
+- os sujeitos são diferentes: *O sinal abriu, **e** o motorista avançou*;
+- o "e" se repete: *E chora, e grita, e reclama*;
+- o "e" vale "mas": *Estudou, **e** não passou*.
+
+## Vírgula com conjunções
+- Antes de *mas, porém, contudo, logo, portanto*: sim.
+- Conjunção deslocada fica entre vírgulas: *Ele, **porém**, recusou.*
+- Oração adverbial antes da principal: vírgula. *Quando amanheceu, saímos.* Depois da principal, costuma ser opcional.
+
+## Outros sinais
+- **Dois-pontos:** anuncia lista, fala, explicação. *Faltou o principal: treino.*
+- **Ponto e vírgula:** pausa maior; separa itens de lei e orações longas.
+- **Reticências:** hesitação, interrupção, ironia.
+- **Travessão duplo** e **parênteses** isolam um comentário e podem substituir as duas vírgulas.
+- **Aspas:** citação, palavra em sentido diferente, gíria, estrangeirismo.
+
+> Antes de marcar "pode retirar a vírgula sem mudar o sentido", confira se ela isola uma oração com "que". Quase sempre o sentido muda.
+`,[
+['A vírgula isola um vocativo em:',['Preste atenção, recruta, ao sinal.','Ontem, o recruta treinou.','O recruta, cansado, dormiu.','Bom, vamos começar.','Treinou, comeu e dormiu.'],'"Recruta" é a pessoa com quem se fala. As outras trazem adjunto, predicativo, interjeição e enumeração.'],
+['Está correta a pontuação em:',['Os moradores da rua, assustados, chamaram a polícia.','Os moradores da rua assustados, chamaram a polícia.','Os moradores, da rua assustados chamaram a polícia.','Os moradores da rua, assustados chamaram a polícia.','Os moradores da rua assustados chamaram, a polícia.'],'O termo intercalado fica entre duas vírgulas, sem separar sujeito e verbo com uma só.']]);
+
+aula('port-8',String.raw`
+## Método para a concordância verbal
+1. Ache o verbo. 2. Ache o sujeito, mesmo que esteja depois. 3. Corte o que fica no meio e leia só o núcleo.
+
+*A **lista** de candidatos aprovados **foi** publicada.* O núcleo é *lista*, não *candidatos*.
+
+## Sujeito composto
+- Antes do verbo: plural. *O cabo e o soldado **saíram**.*
+- Depois do verbo: plural ou concorda com o mais próximo. ***Saiu** o cabo e o soldado* ou ***Saíram***.
+- Com **ou**: singular se um exclui o outro. *Pedro ou João **será** o comandante.* Plural se vale para os dois.
+- **Nem um nem outro**: singular, de preferência.
+
+## Haver, fazer, existir
+- **Haver** (existir, ocorrer, tempo): impessoal. ***Havia** dez vagas. **Houve** acidentes.*
+- O auxiliar também fica no singular: ***Deve haver** vagas. **Vai fazer** dois anos.*
+- **Existir, ocorrer, acontecer, faltar, bastar, sobrar** têm sujeito e variam: ***Existem** vagas. **Faltam** dois dias. **Devem existir** provas.*
+
+## Verbo com "se"
+- Com objeto direto, é passiva: concorda. ***Alugam-se** salas* (salas são alugadas).
+- Com preposição, é sujeito indeterminado: singular. ***Trata-se** de casos graves.*
+
+## Expressões de quantidade
+- **Mais de um**: singular. *Mais de um soldado **faltou**.*
+- **Cerca de, mais de dois**: concorda com o número. *Cerca de vinte **vieram**.*
+- **Um dos que**: plural, de preferência. *Foi um dos que **ajudaram**.*
+- **Porcentagem**: concorda com o número ou com o nome. *30% da turma **faltou/faltaram**. 30% dos alunos **faltaram**.*
+- **Horas**: *É uma hora. **São** duas horas. **Deram** três horas no relógio.*
+
+## Concordância nominal
+
+| Caso | Exemplo |
+|---|---|
+| Adjetivo depois de vários nomes | *camisa e boné **pretos*** ou ***preto*** |
+| Adjetivo antes | concorda com o mais próximo: ***nova** camisa e boné* |
+| Mesmo, próprio, só (= sozinho) | variam: *elas **mesmas**, elas **sós*** |
+| Só (= somente) | não varia: ***só** elas foram* |
+| É necessário, é bom, é proibido | variam só com artigo: *água é bom*; ***a** água é bo**a*** |
+| Em anexo | não varia: *seguem **em anexo** as fotos* |
+| Possível | *o mais claras **possível**; as mais claras **possíveis*** |
+| Meio-dia e meia | sempre *meia* (hora) |
+
+> Silepse é concordar com a ideia: *Os brasileiros **somos** otimistas*. É recurso de estilo, não erro.
+`,[
+['A concordância está correta em:',['Devem existir outras testemunhas do caso.','Devem haver outras testemunhas do caso.','Existe outras testemunhas do caso.','Houveram outras testemunhas do caso.','Fazem dois anos do caso.'],'"Existir" tem sujeito e varia, com o auxiliar. "Haver" (existir) e "fazer" (tempo) são impessoais.'],
+['Assinale a frase correta quanto à concordância.',['Mais de um candidato pediu recurso.','Mais de um candidato pediram recurso.','Aluga-se três salas no centro.','Tratam-se de casos urgentes.','Seguem anexo as fotografias.'],'"Mais de um" pede singular. O correto nas demais: alugam-se, trata-se, anexas.']]);
+
+aula('port-9',String.raw`
+## O que é regência
+É a relação entre um verbo ou nome e o seu complemento, com ou sem **preposição**. A fala do dia a dia erra muito aqui, e a prova cobra a norma-padrão.
+
+## Verbos que a fala muda
+
+| No dia a dia | Norma-padrão |
+|---|---|
+| Assisti o jogo | Assisti **ao** jogo |
+| Cheguei em casa | Cheguei **a** casa |
+| Fui no quartel | Fui **ao** quartel |
+| Obedeça o sinal | Obedeça **ao** sinal |
+| Namoro com Ana | Namoro **Ana** |
+| Moro à rua X | Moro **na** rua X |
+| Paguei o médico | Paguei **ao** médico |
+| Isso implica em multa | Isso implica **multa** |
+| Prefiro mais sair do que ficar | Prefiro sair **a** ficar |
+
+## Pagar, perdoar, agradecer
+**Coisa** sem preposição, **pessoa** com **a**: *Paguei **a conta** **ao** garçom. Perdoei **a dívida** **ao** amigo.*
+
+## Informar, avisar, comunicar
+Dois complementos, um direto e outro indireto:
+- *Informei **o comandante** **do** fato.*
+- *Informei **ao comandante** **o** fato.*
+- Errado: *Informei **ao** comandante **do** fato* (dois indiretos).
+
+## Verbos com dois sentidos
+
+| Verbo | Sentido 1 | Sentido 2 |
+|---|---|---|
+| Proceder | fazer: proceder **a** (*procedeu à revista*) | ter fundamento: sem complemento |
+| Querer | desejar: *quero férias* | estimar: *quero **a** meus pais* |
+| Custar | ser difícil: *custou-**me** entender* | ter preço: *custa dez reais* |
+| Chamar | convocar: *chamou o soldado* | dar nome: *chamou-**lhe** herói* ou *chamou-o herói* |
+
+## Regência nominal
+*Apto **a** ou **para**; ansioso **por** ou **para**; compatível **com**; favorável **a**; alheio **a**; imune **a**; residente **em**; passível **de**; obediência **a**; respeito **a** ou **por**; atentado **contra** ou **a**.*
+
+## Regência com pronome relativo
+Descubra a preposição do verbo e ponha antes do pronome:
+- Gostar **de**: *o filme **de que** gostei*.
+- Confiar **em**: *o colega **em quem** confio*.
+- Assistir **a**: *a palestra **a que** assisti*.
+- Morar **em**: *a cidade **onde** moro*; ir **a**: *a cidade **aonde** vou*.
+- Posse: *o soldado **a cujo** relato me referi*.
+
+> Dois verbos com regências diferentes não dividem o mesmo complemento: *entrei e saí da sala* deve ser *entrei **na** sala e saí **dela***.
+`,[
+['Respeita a norma-padrão a frase:',['Este é o regulamento a que todos devem obedecer.','Este é o regulamento que todos devem obedecer.','Este é o regulamento de que todos devem obedecer.','Este é o regulamento em que todos devem obedecer.','Este é o regulamento cujo todos devem obedecer.'],'Obedecer pede a preposição "a", que passa para antes do pronome relativo.'],
+['Assinale a alternativa correta quanto à regência.',['Informei o capitão da mudança de horário.','Informei ao capitão da mudança de horário.','Informei o capitão a mudança de horário.','Assisti o treinamento inteiro.','O atraso implicou em desconto.'],'Informar pede um objeto direto e um indireto: informar alguém de algo, ou algo a alguém.']]);
+
+aula('port-10',String.raw`
+## Questão de vocabulário: como resolver
+A pergunta costuma ser: "o termo pode ser substituído, sem prejuízo do sentido, por". O caminho:
+1. Volte à frase inteira.
+2. Veja com o que a palavra **combina ou contrasta**. *O momento não é de X, é de **união*** indica que X é o oposto de união.
+3. Troque por cada alternativa e releia.
+
+## Palavras cultas que aparecem em provas
+
+| Palavra | Sentido |
+|---|---|
+| dissensão | desavença, divergência |
+| lapso | descuido, falha; intervalo de tempo |
+| idôneo | adequado, honesto |
+| intrínseco | que faz parte da essência |
+| prolixo | que fala demais |
+| conciso | breve, direto |
+| efêmero | passageiro |
+| perene | que dura muito |
+| incólume | sem ferimento |
+| obsoleto | ultrapassado |
+| profícuo | proveitoso |
+| parcimônia | economia, moderação |
+| mitigar | suavizar |
+| corroborar | confirmar |
+| refutar | contestar com argumentos |
+| impelir | empurrar, incitar |
+| coibir | impedir, reprimir |
+| arbitrário | sem base na lei ou na razão |
+| ínfimo | muito pequeno |
+| abismal | enorme, profundo |
+| precípuo | principal |
+| anuência | consentimento |
+
+## Mais parônimos e homônimos
+- **absolver** (inocentar) e **absorver** (sugar)
+- **comprimento** (extensão) e **cumprimento** (saudação; ato de cumprir)
+- **emergir** (vir à tona) e **imergir** (mergulhar)
+- **emigrar** (sair do país) e **imigrar** (entrar)
+- **delatar** (denunciar) e **dilatar** (alargar)
+- **cassar** (anular) e **caçar** (perseguir)
+- **concerto** (musical) e **conserto** (reparo)
+- **censo** (contagem) e **senso** (juízo)
+- **proscrever** (proibir) e **prescrever** (receitar; perder o prazo)
+- **tráfego** (trânsito) e **tráfico** (comércio ilegal)
+- **vultoso** (de grande volume) e **vultuoso** (inchado)
+
+## Figuras de linguagem mais úteis
+
+| Figura | Exemplo |
+|---|---|
+| Metáfora | *A cidade é um formigueiro* |
+| Comparação | *A cidade é **como** um formigueiro* |
+| Metonímia | *Li **Jorge Amado*** (a obra pelo autor) |
+| Hipérbole | *Já avisei mil vezes* |
+| Eufemismo | *Ele partiu* (morreu) |
+| Personificação | *O vento reclamava* |
+| Antítese | *Rir e chorar no mesmo dia* |
+| Paradoxo | *Silêncio ensurdecedor* |
+
+## Prefixos ajudam a adivinhar
+**in-/i-** (negação: ilegal), **ante-** (antes: anteontem), **anti-** (contra: antiaéreo), **hiper-** (excesso), **hipo-** (falta), **inter-** (entre), **intra-** (dentro), **retro-** (para trás).
+
+> **Ratificar** é confirmar; **retificar** é corrigir. Pense em "reto": retificar deixa reto.
+`,[
+['Em "O pai tentou evitar novas dissensões entre os irmãos", a palavra destacada pelo contexto significa',['desavenças.','despesas.','viagens.','lembranças.','dúvidas.'],'Dissensão é divergência, conflito. O contexto indica algo que se quer evitar entre pessoas.'],
+['Completa corretamente a frase "O juiz decidiu ___ o mandato do prefeito e ___ os demais réus":',['cassar – absolver','caçar – absolver','cassar – absorver','caçar – absorver','cassar – dissolver'],'Cassar é anular; absolver é inocentar.']]);
+
+;
+aula('mat-0',String.raw`
+## Reconhecer o conjunto
+
+| Número | Conjunto mais específico |
+|---|---|
+| 7 | Natural |
+| −3 | Inteiro |
+| 0,25 ou 2/5 | Racional |
+| 1,333... | Racional (dízima periódica) |
+| √5, π | Irracional |
+| 2 + 3i | Complexo |
+
+√9 é **natural** (vale 3). Antes de chamar uma raiz de irracional, simplifique.
+
+## Dízima em fração, com exemplo
+**Simples:** 0,555... = 5/9. Cada algarismo do período vira um 9.
+**Composta:** 0,1666... = (16 − 1)/90 = 15/90 = **1/6**. Um 9 para cada algarismo do período e um 0 para cada algarismo que não se repete.
+
+## Conjuntos com diagrama
+**Exemplo.** Em um pelotão de 50 pessoas, 30 praticam corrida, 25 natação e 12 as duas. Quantas não praticam nada?
+1. Quem faz alguma: 30 + 25 − 12 = 43.
+2. Nenhuma: 50 − 43 = **7**.
+
+**Com três conjuntos**, comece pelo centro (os três) e vá para fora.
+
+## Complexos resolvidos
+Some parte real com real e imaginária com imaginária: (2 + 3i) + (4 − i) = **6 + 2i**.
+
+Multiplicação, lembrando que i² = −1:
+(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 3 + 5i + 2 = **5 + 5i**.
+
+Divisão: multiplique em cima e embaixo pelo **conjugado** do denominador.
+(3 + i)/(1 − i) = (3 + i)(1 + i)/(1 + 1) = (3 + 3i + i − 1)/2 = (2 + 4i)/2 = **1 + 2i**.
+
+**Módulo de 3 + 4i:** √(9 + 16) = 5.
+
+## Porcentagem, razão e regra de três
+O edital não traz esse nome, mas os problemas usam.
+- 15% de 240 = 0,15 · 240 = **36**.
+- Aumento de 20%: multiplique por 1,20. Desconto de 20%: por 0,80.
+- Aumento de 10% seguido de desconto de 10%: 1,1 · 0,9 = 0,99, ou seja, **perda de 1%**.
+- **Direta:** as duas crescem juntas. **Inversa:** uma cresce, a outra diminui (mais soldados, menos dias).
+
+> x² + 16 = 0 não tem raiz real, mas tem raízes complexas: x = 4i e x = −4i. A soma delas é zero.
+`,[
+['As raízes da equação x² + 9 = 0, no conjunto dos números complexos, são',['3i e −3i.','3 e −3.','9i e −9i.','apenas 3i.','inexistentes.'],'x² = −9, logo x = ±√(−9) = ±3i.'],
+['Em um grupo de 60 candidatos, 35 estudam Direito, 28 estudam Matemática e 10 estudam as duas. Quantos não estudam nenhuma das duas?',['7','3','10','17','25'],'35 + 28 − 10 = 53 estudam alguma. 60 − 53 = 7.']]);
+
+aula('mat-1',String.raw`
+## Reconhecer a sequência
+Subtraia vizinhos. Diferença constante: **PA**. Divida vizinhos. Quociente constante: **PG**.
+- 4, 7, 10, 13: PA de razão 3.
+- 5, 10, 20, 40: PG de razão 2.
+- 3, −6, 12, −24: PG de razão −2 (os sinais alternam).
+
+## PA: termo geral
+**Exemplo.** Qual o 20º termo de 4, 7, 10...?
+a₂₀ = 4 + 19 · 3 = **61**.
+
+**Quantos termos** tem 5, 9, ..., 85? 85 = 5 + (n − 1) · 4 → 80 = 4(n − 1) → n = **21**.
+
+## PA: soma
+**Exemplo.** Um atleta corre 2 km no 1º dia e aumenta 1 km por dia. Quanto correu em 10 dias?
+- a₁₀ = 2 + 9 = 11.
+- S₁₀ = (2 + 11) · 10/2 = **65 km**.
+
+## Figuras com palitos: o tipo que caiu
+A questão mostra figuras que crescem e pede o total de uma figura distante. O segredo é descobrir **quanto se acrescenta em cada passo**.
+
+**Caso 1: acréscimo sempre igual.** Triângulos em fila, cada um dividindo um lado com o anterior: 3, 5, 7, 9... A figura n tem 2n + 1 palitos. Na 20ª, 41.
+
+**Caso 2: o acréscimo também cresce.** Figura 1 com 3 palitos; a 2ª ganha uma fila com 2 triângulos novos (+6); a 3ª, uma fila com 3 (+9). Total: 3, 9, 18, 30... É 3 vezes a soma 1 + 2 + ... + n:
+
+**T(n) = 3 · n(n + 1)/2**. Na 4ª figura: 3 · 4 · 5/2 = **30**.
+
+**Caso 3: a pergunta é o total de todas as figuras.** Se a figura 1 tem 4 palitos e cada nova tem 3 a mais, montar **da 1 até a 10** gasta a soma: a₁₀ = 4 + 27 = 31 e S = (4 + 31) · 10/2 = **175**. Na prova de 2023, o gabarito só fecha com esta leitura. Confira sempre se pedem **uma** figura ou **todas**.
+
+Escreva os três primeiros totais, ache a regra e **teste** a regra na figura 3 antes de usar.
+
+## PG
+**Exemplo.** 2, 6, 18... Qual o 6º termo? 2 · 3⁵ = 2 · 243 = **486**.
+
+**Soma infinita:** 8 + 4 + 2 + 1 + ... = 8/(1 − 1/2) = **16**.
+
+**Três termos desconhecidos:** em PA use x − r, x, x + r. Em PG use x/q, x, x·q. Muita coisa se cancela.
+
+> Se a soma dos termos de uma PA de três termos é 27, o termo do meio é 27/3 = **9**, sem conta.
+`,[
+['Uma sequência de figuras tem 4, 7, 10 e 13 palitos nas quatro primeiras figuras. A 30ª figura terá',['91 palitos.','94 palitos.','90 palitos.','120 palitos.','88 palitos.'],'PA de razão 3: a₃₀ = 4 + 29 · 3 = 91.'],
+['Na sequência 1, 3, 6, 10, 15, ..., formada pela soma dos primeiros números naturais, o 12º termo é',['78','66','72','91','144'],'O termo n é n(n + 1)/2. Para n = 12: 12 · 13/2 = 78.'],
+['A soma dos 15 primeiros termos da PA (3, 5, 7, ...) é',['255','240','270','225','31'],'a₁₅ = 3 + 14 · 2 = 31. S = (3 + 31) · 15/2 = 255.']]);
+
+aula('mat-2',String.raw`
+## Do texto para a equação
+Boa parte das questões não pede fórmula. Pede para **montar** a equação.
+
+| No texto | Na conta |
+|---|---|
+| o dobro de x | 2x |
+| 30 a menos do que x | x − 30 |
+| a metade de x | x/2 |
+| x mais 20% | 1,2x |
+| a soma de dois consecutivos | x + (x + 1) |
+
+**Exemplo.** 180 kits serão divididos entre três equipes. A 1ª recebe 20 a menos do que a 2ª, e a 3ª recebe a metade da 2ª. Quantos kits a 1ª e a 3ª recebem juntas?
+1. Chame de x a parte da **2ª**, porque as outras dependem dela.
+2. (x − 20) + x + x/2 = 180.
+3. 2,5x = 200 → x = 80.
+4. 1ª: 60. 3ª: 40. Juntas: **100**.
+
+Confira: 60 + 80 + 40 = 180. Releia a pergunta: muita gente marca o x.
+
+## Sistema de duas equações
+**Exemplo.** 3 cadernos e 2 canetas custam R$ 52. Um caderno e uma caneta custam R$ 20. Quanto custam 2 cadernos e 1 caneta?
+- c + k = 20 → k = 20 − c.
+- 3c + 2(20 − c) = 52 → c + 40 = 52 → c = **12** e k = **8**.
+- 2 · 12 + 8 = **32**.
+
+**Atalho:** (3c + 2k) − (c + k) = 2c + k = 52 − 20 = **32**. Às vezes a subtração já entrega a resposta.
+
+## Equação do 2º grau
+**Exemplo.** x² − 5x + 6 = 0. Δ = 25 − 24 = 1. x = (5 ± 1)/2 → **3 e 2**.
+
+**Incompletas**
+- x² − 16 = 0 → x = ±4.
+- x² − 5x = 0 → x(x − 5) = 0 → x = 0 ou x = 5. Não divida por x: você perderia a raiz zero.
+
+## Produto nulo: caiu em 2023
+Se um produto é zero, **algum fator** é zero. Em (x − 2)(x + 5)(x² + 9) = 0:
+- x − 2 = 0 → 2;
+- x + 5 = 0 → −5;
+- x² + 9 = 0 → 3i e −3i, cuja soma é 0.
+
+Soma das raízes: 2 − 5 + 0 = **−3**. Não expanda o produto.
+
+## Polinômios
+**Teorema do resto:** o resto de P(x) = x³ − 2x + 5 por (x − 2) é P(2) = 8 − 4 + 5 = **9**.
+
+**Girard no 3º grau** (ax³ + bx² + cx + d = 0): soma = −b/a; soma dos produtos dois a dois = c/a; produto = −d/a.
+
+**Raízes racionais:** teste os divisores do termo independente. Se os coeficientes somam zero, **1 é raiz**.
+
+> Fator x² + número positivo tem raízes imaginárias opostas. Elas **se anulam na soma**.
+`,[
+['Um lote de 240 coletes será dividido entre três companhias. A primeira receberá 40 a mais do que a segunda, e a terceira receberá o dobro da segunda. A primeira companhia receberá',['90 coletes.','50 coletes.','100 coletes.','80 coletes.','120 coletes.'],'(x + 40) + x + 2x = 240 → 4x = 200 → x = 50. A primeira recebe 50 + 40 = 90.'],
+['A soma das raízes da equação (x − 4)(x + 1)(x² + 25) = 0, no conjunto dos números complexos, é',['3','−3','5','13','28'],'Raízes 4, −1, 5i e −5i. As imaginárias se anulam: 4 − 1 = 3.'],
+['Quatro apostilas e três canetas custam R$ 95,00. Uma apostila e uma caneta custam R$ 25,00. O preço de uma apostila é',['R$ 20,00','R$ 15,00','R$ 5,00','R$ 18,00','R$ 22,50'],'Triplicando a segunda: 3a + 3c = 75. Subtraindo da primeira: a = 20.']]);
+
+aula('mat-3',String.raw`
+## Função do 1º grau na prática
+Táxi: bandeirada de R$ 6 e R$ 3 por km. **f(x) = 3x + 6**.
+- Quanto custam 8 km? 3 · 8 + 6 = **30**.
+- Com R$ 45, quantos km? 45 = 3x + 6 → x = **13**.
+
+**Achar a função por dois pontos.** Passa em (1, 5) e (3, 11): a = (11 − 5)/(3 − 1) = 3; 5 = 3 · 1 + b → b = 2. Logo f(x) = 3x + 2.
+
+**Raiz:** onde corta o eixo x. Em 3x + 6 = 0, x = −2.
+
+## Função do 2º grau
+**Exemplo.** O lucro é L(x) = −x² + 20x − 36, com x em unidades. Qual o lucro máximo?
+- xᵥ = −20/(2 · (−1)) = **10**.
+- L(10) = −100 + 200 − 36 = **64**.
+
+"**Para quantas unidades**" pede xᵥ. "**Qual o maior valor**" pede yᵥ. Leia com atenção.
+
+**Sinal da função** x² − 5x + 6 (raízes 2 e 3, parábola para cima): positiva fora das raízes, negativa entre elas. Logo x² − 5x + 6 < 0 tem solução **2 < x < 3**.
+
+## Modular
+|x − 3| = 5 → x − 3 = 5 ou x − 3 = −5 → x = **8** ou x = **−2**.
+|x| > 4 → x < −4 ou x > 4.
+
+## Exponencial
+**Exemplo.** Uma colônia dobra a cada hora e começa com 50. Em t horas: N = 50 · 2ᵗ. Quando chega a 1.600? 2ᵗ = 32 → t = **5 h**.
+
+Equação com bases diferentes: 4ˣ = 8 → 2²ˣ = 2³ → x = **3/2**.
+
+Na inequação: base maior que 1 mantém o sinal; base entre 0 e 1 **inverte**.
+
+## Logaritmo
+Leia "log₂ 8" como "**2 elevado a quanto dá 8?**". Resposta: 3.
+- log₁₀ 1.000 = 3; log₅ 1 = 0; log₃ (1/9) = −2.
+- Dados log 2 = 0,30 e log 3 = 0,48: log 6 = 0,78; log 5 = log(10/2) = 1 − 0,30 = **0,70**.
+- **Mudança de base:** logₐ b = log b / log a.
+
+> log(a + b) **não** é log a + log b. A soma de logaritmos vem do **produto**.
+`,[
+['Uma empresa cobra R$ 80,00 de taxa fixa mais R$ 25,00 por hora de serviço. Um cliente que pagou R$ 230,00 contratou',['6 horas.','9 horas.','5 horas.','7 horas.','8 horas.'],'230 = 80 + 25h → 25h = 150 → h = 6.'],
+['O valor máximo da função f(x) = −x² + 8x − 7 é',['9','4','7','16','−7'],'xᵥ = −8/(−2) = 4. f(4) = −16 + 32 − 7 = 9.']]);
+
+aula('mat-4',String.raw`
+## Ler a matriz
+aᵢⱼ: **i** é a linha, **j** é a coluna. Se aᵢⱼ = 2i − j em uma 2×2:
+- a₁₁ = 1, a₁₂ = 0, a₂₁ = 3, a₂₂ = 2.
+
+## Multiplicar: linha por coluna
+Uma loja vendeu 2 camisas e 3 calças. Camisa custa 40 e calça 90. Total: 2 · 40 + 3 · 90 = **350**. Multiplicação de matrizes é isso, feito para várias linhas de uma vez.
+
+Para existir A · B: **colunas de A = linhas de B**. Uma 2×3 por uma 3×4 dá 2×4.
+
+## Determinante 3×3 por Sarrus
+Para a matriz de linhas (1, 2, 0), (3, 1, 2), (0, 1, 1):
+- Diagonais que descem: 1·1·1 + 2·2·0 + 0·3·1 = 1.
+- Diagonais que sobem: 0·1·0 + 1·2·1 + 2·3·1 = 8.
+- det = 1 − 8 = **−7**.
+
+**Propriedades que poupam conta**
+- Trocar duas linhas: muda o **sinal**.
+- Linha com fator comum: põe em evidência.
+- Matriz triangular: produto da diagonal principal.
+- det(Aᵗ) = det A.
+
+## Sistema 2×2: três métodos
+x + y = 10 e 2x − y = 5.
+- **Adição:** somando, 3x = 15 → x = 5, y = 5.
+- **Substituição:** y = 10 − x → 2x − 10 + x = 5 → x = 5.
+- **Cramer:** x = Dx/D, y = Dy/D.
+
+## Sistema 3×3 por escalonamento
+x + y + z = 6; x − y + z = 2; 2x + y − z = 1.
+1. Primeira menos segunda: 2y = 4 → **y = 2**.
+2. Sobra x + z = 4 e 2x − z = −1. Somando: 3x = 3 → **x = 1**, **z = 3**.
+
+## Classificar com parâmetro
+Em x + 2y = 3 e 2x + ky = 6: D = k − 4.
+- k ≠ 4: uma solução.
+- k = 4: a segunda é o dobro da primeira (2, 4, 6): **infinitas**. Se fosse 2x + 4y = 7, seria **impossível**.
+
+> Problema de preço com duas compras é sistema. Procure somar ou subtrair as equações antes de isolar.
+`,[
+['Dois radinhos e três baterias custam R$ 210,00. Um radinho e três baterias custam R$ 150,00. Uma bateria custa',['R$ 30,00','R$ 60,00','R$ 45,00','R$ 20,00','R$ 50,00'],'Subtraindo as equações, um radinho custa 60. Então 3b = 150 − 60 = 90 e b = 30.'],
+['O produto de uma matriz 3×2 por uma matriz 2×5 é uma matriz de ordem',['3×5','2×2','5×3','3×2','2×5'],'Sobram as linhas da primeira e as colunas da segunda.']]);
+
+aula('mat-5',String.raw`
+## Comece pelo princípio multiplicativo
+Desenhe um tracinho para cada escolha e escreva quantas opções existem em cada um.
+
+**Exemplo.** Senhas de 3 algarismos **distintos**: 10 · 9 · 8 = **720**. Se puder repetir: 10 · 10 · 10 = 1.000.
+
+**Restrição primeiro.** Números pares de 3 algarismos distintos com 1, 2, 3, 4, 5: a unidade só pode ser 2 ou 4 (2 opções); sobram 4 e 3. Total: 2 · 4 · 3 = **24**.
+
+## Permutação
+Usar **todos** os elementos e só mudar a ordem.
+- 5 pessoas em fila: 5! = **120**.
+- Códigos com as letras A, B, C, D sem repetir: 4! = **24**.
+- Anagramas de **SOLDADO**: 7 letras, O repete 2 e D repete 2: 7!/(2! · 2!) = 5.040/4 = **1.260**.
+- **Juntos:** cole os elementos e trate como um. 5 pessoas com 2 sempre juntas: 4! · 2! = 48.
+- **Em círculo:** (n − 1)!. Cinco pessoas à mesa: 24.
+
+## Arranjo ou combinação
+Teste: troque dois escolhidos de lugar. **Mudou o resultado?**
+- Presidente e vice: mudou. **Arranjo**. Com 8 pessoas: 8 · 7 = 56.
+- Dupla de patrulha: não mudou. **Combinação**. Com 8 pessoas: 8 · 7/2 = 28.
+
+**Comissão com condição.** De 6 homens e 4 mulheres, formar equipe com 2 homens e 1 mulher: C(6,2) · C(4,1) = 15 · 4 = **60**.
+
+**Pelo menos uma mulher** em equipe de 3 entre os 10: total C(10,3) = 120; só homens C(6,3) = 20; resposta **100**.
+
+## Somar ou multiplicar
+"**E**" (etapas): multiplica. "**OU**" (casos separados): soma.
+
+## Fatorial sem sofrimento
+10!/8! = 10 · 9 = **90**. Abra só até cancelar. E 0! = 1.
+
+## Binômio de Newton
+Termo geral de (x + 2)⁵: C(5,p) · x⁵⁻ᵖ · 2ᵖ. Coeficiente de x³: p = 2 → 10 · 4 = **40**.
+
+**Triângulo de Pascal:** 1 4 6 4 1 são os coeficientes de (a + b)⁴.
+
+> C(n,p) = C(n,n−p). Escolher 8 entre 10 é o mesmo que escolher os 2 que ficam de fora: 45.
+`,[
+['Cinco viaturas diferentes serão estacionadas em cinco vagas em linha. O número de maneiras de fazer isso é',['120','25','60','20','10'],'Permutação de 5 elementos: 5! = 120.'],
+['De um grupo de 7 soldados, o número de duplas de patrulha que podem ser formadas é',['21','42','14','49','35'],'A ordem não importa: C(7,2) = 7 · 6/2 = 21.']]);
+
+aula('mat-6',String.raw`
+## Monte a fração com calma
+1. Quantos resultados existem? (embaixo)
+2. Quantos interessam? (em cima)
+3. Simplifique.
+
+**Exemplo.** De 20 fichas numeradas, sai uma. Chance de ser múltiplo de 3? São 3, 6, 9, 12, 15, 18: seis. 6/20 = **3/10**.
+
+## "Ou" com cuidado
+Se os dois podem acontecer juntos, tire a repetição.
+**Exemplo.** De 1 a 20, par **ou** múltiplo de 5? Pares: 10. Múltiplos de 5: 4. Os dois (10 e 20): 2. (10 + 4 − 2)/20 = 12/20 = **3/5**.
+
+## "E" em sequência
+**Com reposição**, a chance se repete. **Sem reposição**, muda.
+**Exemplo.** Urna com 4 azuis e 6 brancas, duas retiradas sem reposição. Duas brancas: 6/10 · 5/9 = 30/90 = **1/3**.
+
+Uma de cada cor, em qualquer ordem: azul-branca **ou** branca-azul: 4/10 · 6/9 + 6/10 · 4/9 = 48/90 = **8/15**. Quem esquece a segunda ordem marca a metade.
+
+## Pelo menos um
+Três lançamentos de moeda. Pelo menos uma cara = 1 − (nenhuma cara) = 1 − 1/8 = **7/8**.
+
+## Condicional em tabela
+
+| | Homens | Mulheres | Total |
+|---|---|---|---|
+| Aprovados | 30 | 20 | 50 |
+| Reprovados | 45 | 5 | 50 |
+| Total | 75 | 25 | 100 |
+
+- Escolher uma mulher aprovada entre todos: 20/100 = 20%.
+- **Sabendo que é mulher**, chance de ser aprovada: 20/25 = **80%**. O total mudou para 25.
+
+## Dados e baralho
+- Dois dados: 36 resultados. Soma 7: seis casos, 6/36 = **1/6**. É a soma mais provável.
+- Baralho: 52 cartas, 4 naipes de 13, 12 figuras.
+
+## Binomial
+Acertar exatamente k em n tentativas: C(n,k) · pᵏ · (1 − p)ⁿ⁻ᵏ.
+Exatamente 2 caras em 3 moedas: 3 · (1/2)³ = **3/8**.
+
+> No chute puro, uma questão de cinco alternativas tem 1/5 de chance. Eliminar duas alternativas leva a 1/3.
+`,[
+['Dois dados comuns são lançados. A probabilidade de a soma ser 7 é',['1/6','1/12','7/36','1/7','5/36'],'Seis pares somam 7 entre 36 possíveis: 6/36 = 1/6.'],
+['Uma caixa tem 5 lâmpadas boas e 3 queimadas. Retirando duas ao acaso, sem reposição, a probabilidade de ambas serem boas é',['5/14','25/64','5/8','5/16','3/28'],'5/8 · 4/7 = 20/56 = 5/14.']]);
+
+aula('mat-7',String.raw`
+## Área: decomponha a figura
+Figura estranha é retângulo **menos** ou **mais** triângulo.
+
+**Exemplo.** Terreno de 50 m por 40 m. Em dois cantos opostos, separam-se triângulos retângulos com catetos de 10 m e 40 m. Quanto sobra?
+- Retângulo: 2.000 m².
+- Cada triângulo: 10 · 40/2 = 200. Os dois: 400.
+- Sobra **1.600 m²**.
+
+Marque na figura **qual lado é a base e qual é a altura** do triângulo. A altura é perpendicular à base.
+
+## Triângulos
+- Soma dos ângulos internos: **180°**. Quadrilátero: 360°. Polígono de n lados: (n − 2) · 180°.
+- Triângulo existe se cada lado é menor que a soma dos outros dois.
+- **Equilátero:** altura L√3/2.
+- **Retângulo:** Pitágoras. Escada de 5 m com pé a 3 m da parede alcança **4 m**.
+
+## Semelhança
+Sombra de um poste: 6 m. No mesmo instante, uma pessoa de 1,80 m faz sombra de 1,20 m. Altura do poste: h/6 = 1,80/1,20 → h = **9 m**.
+
+**Escala** 1:50.000 em mapa: 4 cm = 200.000 cm = **2 km**.
+
+## Círculo
+- Comprimento 2πr; área πr².
+- Setor de ângulo α: α/360 da área.
+- Coroa: π(R² − r²).
+
+## Volume: comparar sólidos
+**Exemplo, no estilo de 2023.** Cubo de aresta L. Pirâmide de base quadrada de lado L e altura 3L. Qual a razão entre os volumes?
+- Cubo: L³. Pirâmide: L² · 3L/3 = L³. Razão: **1**.
+Trabalhe com letras: o L³ sempre cancela. Não esqueça de **dividir por 3** na pirâmide.
+
+| Sólido | Área total |
+|---|---|
+| Cubo | 6a² |
+| Paralelepípedo | 2(ab + ac + bc) |
+| Cilindro | 2πr² + 2πrh |
+
+Diagonal do cubo: a√3. Do quadrado: a√2.
+
+**Relação de Euler:** V + F = A + 2. Cubo: 8 + 6 = 12 + 2.
+
+## Conversões
+1 m² = 10.000 cm². 1 hectare = 10.000 m². 1 km² = 100 hectares. 1 L = 1.000 cm³.
+
+**Caixa d'água** de 2 m × 1,5 m × 1 m: 3 m³ = **3.000 litros**.
+
+> Dobrar o lado do quadrado **quadruplica** a área. Dobrar a aresta do cubo multiplica o volume por **8**.
+`,[
+['Um cubo tem aresta de medida a. Uma pirâmide de base quadrada tem lado da base a e altura 6a. A razão entre o volume da pirâmide e o volume do cubo é',['2','6','3','1/2','1/3'],'Pirâmide: a² · 6a/3 = 2a³. Cubo: a³. Razão 2.'],
+['De um pátio retangular de 30 m por 20 m foi separado um triângulo retângulo com catetos de 12 m e 20 m. A área restante, em m², é',['480','360','600','240','540'],'Retângulo: 600. Triângulo: 12 · 20/2 = 120. Restam 480.'],
+['Uma escada de 13 m está apoiada em um muro, com a base a 5 m dele. A altura que ela alcança é',['12 m','8 m','18 m','10 m','11 m'],'Terno 5-12-13: 13² − 5² = 144, raiz 12.']]);
+
+aula('mat-8',String.raw`
+## Distância e ponto médio
+De A(1, 2) a B(4, 6): √(3² + 4²) = **5**. É Pitágoras no plano.
+Ponto médio: ((1 + 4)/2, (2 + 6)/2) = **(2,5; 4)**.
+
+## Equação da reta
+Por A(1, 2) e B(3, 8): m = (8 − 2)/(3 − 1) = 3.
+y − 2 = 3(x − 1) → **y = 3x − 1**.
+
+**Formas da reta**
+- Reduzida: y = mx + n. **m** inclina, **n** corta o eixo y.
+- Geral: ax + by + c = 0, com m = −a/b.
+
+Corta o eixo x quando y = 0; corta o eixo y quando x = 0.
+
+## Paralela e perpendicular
+Paralela a y = 2x + 1 passando por (0, 5): **y = 2x + 5** (mesmo m).
+Perpendicular a y = 2x + 1 passando por (0, 5): m = −1/2 → **y = −x/2 + 5** (inverte e troca o sinal).
+
+## Encontro de retas
+Iguale: y = x + 1 e y = −x + 5 → x + 1 = −x + 5 → x = 2, y = 3. Ponto **(2, 3)**.
+
+## Alinhamento e área
+Três pontos estão alinhados se o determinante D das coordenadas (com coluna de 1) é zero. Se não for, a área do triângulo é **|D|/2**.
+
+## Distância de ponto a reta
+De (1, 1) a 3x + 4y − 2 = 0: |3 + 4 − 2|/√(9 + 16) = 5/5 = **1**.
+
+## Circunferência
+Centro (2, −1) e raio 3: (x − 2)² + (y + 1)² = 9.
+
+**Da forma aberta para o centro.** x² + y² − 4x + 6y − 3 = 0:
+- Centro: metade dos coeficientes, com sinal trocado: **(2, −3)**.
+- r² = 2² + (−3)² + 3 = 16 → r = **4**.
+
+**Ponto e circunferência:** compare a distância ao centro com o raio. Menor: dentro. Igual: na linha. Maior: fora.
+
+**Reta e circunferência:** distância do centro à reta menor que r, **secante**; igual, **tangente**; maior, **externa**.
+
+> Desenhe sempre um esboço, mesmo torto. Ele elimina duas alternativas.
+`,[
+['A reta que passa pelos pontos (0, 2) e (2, 8) tem equação',['y = 3x + 2','y = 2x + 3','y = 3x − 2','y = x + 6','y = −3x + 2'],'m = (8 − 2)/(2 − 0) = 3 e corta o eixo y em 2.'],
+['O centro da circunferência x² + y² − 6x + 2y − 6 = 0 é',['(3, −1)','(−3, 1)','(6, −2)','(−6, 2)','(3, 1)'],'Metade dos coeficientes de x e y com sinal trocado: (3, −1).']]);
+
+aula('mat-9',String.raw`
+## Rampa, escada, sombra
+Sempre que houver **altura, inclinação e comprimento**, desenhe o triângulo retângulo.
+
+**Exemplo, no estilo de 2023.** Uma rampa vence 3 m de altura com inclinação de 30°. Qual o comprimento?
+- Altura é o cateto **oposto** ao ângulo. A rampa é a **hipotenusa**.
+- sen 30° = 3/c → 1/2 = 3/c → c = **6 m**.
+
+Com 30°, a hipotenusa é sempre o **dobro** da altura.
+
+**Exemplo com tangente.** A 20 m de um prédio, vê-se o topo sob 45°. Altura: tg 45° = h/20 → h = **20 m**. Se fosse 60°: h = 20√3 ≈ 34,6 m.
+
+| Lados envolvidos | Use |
+|---|---|
+| Oposto e hipotenusa | seno |
+| Adjacente e hipotenusa | cosseno |
+| Oposto e adjacente | tangente |
+
+## Radianos
+180° = π. Então 60° = π/3, 45° = π/4, 30° = π/6, 90° = π/2.
+
+## Círculo trigonométrico: sinais
+
+| Quadrante | sen | cos | tg |
+|---|---|---|---|
+| 1º | + | + | + |
+| 2º | + | − | − |
+| 3º | − | − | + |
+| 4º | − | + | − |
+
+**Redução:** sen 150° = sen 30° = 1/2. cos 120° = −cos 60° = −1/2. sen 210° = −1/2.
+
+## Relação fundamental
+Se sen x = 3/5 e x é do 2º quadrante: cos²x = 1 − 9/25 = 16/25 → cos x = **−4/5** (negativo no 2º).
+
+## Triângulo que não é retângulo
+**Cossenos.** Lados 5 e 8 com ângulo de 60° entre eles: a² = 25 + 64 − 2 · 40 · 1/2 = 49 → a = **7**.
+
+**Senos.** Lado 10 oposto a 30°; quanto mede o lado oposto a 45°? 10/(1/2) = x/(√2/2) → x = **10√2**.
+
+**Área** com dois lados e o ângulo: (b · c · sen A)/2.
+
+## Funções
+y = a + b·sen(cx): varia de a − |b| até a + |b|; período 2π/|c|.
+Em y = 3 + 2·sen(x): máximo **5**, mínimo **1**.
+
+> SOH-CAH-TOA: **s**eno = **o**posto/**h**ipotenusa, **c**osseno = **a**djacente/**h**ipotenusa, **t**angente = **o**posto/**a**djacente.
+`,[
+['Uma rampa com inclinação de 30° em relação ao solo permite subir a uma altura de 1,8 m. O comprimento da rampa é',['3,6 m','1,8 m','2,7 m','0,9 m','5,4 m'],'sen 30° = 1,8/c → c = 1,8/0,5 = 3,6 m.'],
+['O valor máximo da função y = 5 + 3·sen x é',['8','5','3','2','15'],'O seno chega no máximo a 1: 5 + 3 = 8.']]);
+
+;
+aula('his-0',String.raw`
+## Por que os portugueses chegaram aqui
+No século XV, Portugal era um Estado centralizado, com posição favorável no Atlântico e uma burguesia interessada em especiarias. Os turcos dominavam rotas do Mediterrâneo oriental, e chegar às Índias pelo mar virou prioridade.
+- **1415:** conquista de Ceuta, no norte da África.
+- **1488:** Bartolomeu Dias contorna o Cabo da Boa Esperança.
+- **1492:** Colombo chega à América a serviço da Espanha.
+- **1498:** Vasco da Gama chega às Índias.
+
+## Os tratados
+A **Bula Inter Coetera (1493)** dividiu o mundo a 100 léguas de Cabo Verde, favorecendo a Espanha. Portugal reclamou, e o **Tratado de Tordesilhas (1494)** levou a linha para **370 léguas**. Por isso, parte do litoral brasileiro já era "de Portugal" antes de 1500.
+
+## Os povos que já estavam aqui
+Viviam no território milhões de indígenas, de centenas de povos. No litoral predominavam os **tupis**; no interior, os chamados "tapuias", nome genérico dado pelos tupis aos demais. Falar em "descobrimento" adota o ponto de vista europeu: a terra já era habitada.
+
+## Os trinta anos de pouca atenção
+Portugal não encontrou metais logo de início e lucrava mais com as Índias. A costa foi arrendada a particulares, como **Fernão de Noronha**, que exploravam o pau-brasil e pagavam à Coroa.
+
+O corte e o transporte eram feitos por **indígenas**, em troca de ferramentas, tecidos e espelhos. Isso é **escambo**. Não havia ainda povoamento organizado.
+
+## Por que mudou em 1530
+1. **Ameaça francesa:** a França não reconhecia Tordesilhas e negociava com indígenas no litoral.
+2. **Queda do lucro** com as Índias.
+3. **Esperança de metais**, após as notícias da América espanhola.
+
+A expedição de **Martim Afonso de Sousa** veio expulsar franceses, explorar e **povoar**. Fundou São Vicente (1532), com engenho de açúcar.
+
+> Pré-colonial não quer dizer "sem portugueses". Quer dizer sem **colonização** sistemática.
+`,[
+['Entre 1500 e 1530, a Coroa portuguesa não priorizou o povoamento do Brasil principalmente porque',['o comércio com as Índias era mais lucrativo.','não havia indígenas no litoral.','a Espanha controlava todo o litoral.','o pau-brasil havia se esgotado.','a escravidão africana estava proibida.'],'As especiarias do Oriente rendiam mais, e não se acharam metais preciosos logo na chegada.'],
+['O Tratado de Tordesilhas, de 1494, teve como efeito',['dividir entre Portugal e Espanha as terras a leste e a oeste de uma linha imaginária.','entregar à França as terras do litoral norte, em troca de apoio contra os holandeses.','criar as capitanias hereditárias e definir quem seriam os doze donatários.','garantir as terras aos povos indígenas.','abolir a Bula Inter Coetera a pedido da Inglaterra.'],'A linha passou a 370 léguas a oeste de Cabo Verde: leste para Portugal, oeste para Espanha.']]);
+
+aula('his-1',String.raw`
+## Capitanias: a ideia
+A Coroa queria ocupar a terra **sem gastar**. Solução: entregar faixas que iam do litoral até a linha de **Tordesilhas** a homens de posses, que investiriam **recursos próprios** e pagariam tributos. O modelo já tinha sido usado nas **ilhas do Atlântico** (Madeira, Açores). Não era experiência inédita.
+
+O donatário podia:
+- fundar vilas, cobrar impostos, aplicar justiça;
+- distribuir **sesmarias**;
+- escravizar indígenas dentro de limites.
+
+Não podia **vender** a capitania. A terra continuava da Coroa; ele tinha a posse e a transmitia ao herdeiro.
+
+## Por que a maioria fracassou
+Falta de dinheiro, distância, isolamento entre elas, resistência indígena, desinteresse de donatários que nem vieram. **Pernambuco** (Duarte Coelho) e **São Vicente** deram certo pelo **açúcar**. Na Bahia, **Francisco Pereira Coutinho** foi morto pelos tupinambás, e a capitania voltou à Coroa. Ali nasceria a sede do Governo-Geral.
+
+## Governo-Geral
+Criado pelo Regimento de 1548 para **coordenar** as capitanias, não para substituí-las. Elas só foram extintas no século XVIII, sob o Marquês de Pombal.
+
+| Governador | O que marcou |
+|---|---|
+| **Tomé de Sousa** (1549–53) | Funda Salvador; chegam os jesuítas com **Manuel da Nóbrega**; primeiro bispado |
+| **Duarte da Costa** (1553–58) | Conflitos com o bispo Sardinha; franceses fundam a **França Antártica** no Rio |
+| **Mem de Sá** (1558–72) | Expulsa os franceses; Estácio de Sá funda o Rio (1565) |
+
+## Os jesuítas
+Vieram catequizar indígenas em **missões** ou aldeamentos e fundaram colégios. Entraram em choque com colonos que queriam escravizar indígenas. Foram **expulsos em 1759** por Pombal.
+
+## União Ibérica e holandeses
+De **1580 a 1640**, Portugal e Espanha tiveram o mesmo rei. Inimiga da Espanha, a Holanda atacou:
+- **Salvador, 1624–1625:** ocupação breve, expulsa por uma grande esquadra luso-espanhola.
+- **Pernambuco, 1630–1654:** governo de **Maurício de Nassau** (1637–44); expulsão na Insurreição Pernambucana.
+
+Depois, os holandeses produziram açúcar nas Antilhas, e o preço do brasileiro caiu.
+
+> Capitania **não** era propriedade do donatário. Era posse hereditária, com deveres.
+`,[
+['O Governo-Geral, instalado em Salvador em 1549, foi criado para',['centralizar e coordenar a administração, sem extinguir de imediato as capitanias.','extinguir de imediato as capitanias e transformá-las em províncias autônomas.','garantir a autonomia dos donatários diante da Coroa.','administrar apenas o comércio de escravizados.','negociar a paz com os holandeses.'],'O Governo-Geral coordenou a defesa e a administração. As capitanias continuaram existindo.'],
+['Sobre as capitanias hereditárias, é correto afirmar que os donatários',['recebiam a posse da terra e deviam investir recursos próprios na colonização.','recebiam a propriedade plena da terra, podendo vendê-la a estrangeiros.','eram funcionários assalariados do rei.','eram escolhidos por eleição nas câmaras.','só podiam atuar na faixa de 10 léguas do litoral.'],'A Coroa transferia custos e posse hereditária, mas conservava a propriedade.']]);
+
+aula('his-2',String.raw`
+## O açúcar e a sociedade que ele criou
+O engenho reunia **casa-grande**, **senzala**, capela, moenda, canaviais. O sistema de **plantation** tinha quatro traços: grande propriedade, um só produto, trabalho escravizado e venda para fora.
+
+Por que açúcar? Tinha mercado na Europa, o solo de **massapê** e o clima ajudavam, e Portugal já conhecia o cultivo nas ilhas. Capital **holandês** participava do refino e da venda.
+
+A sociedade era **patriarcal**, rural e muito desigual. Havia pouca mobilidade social.
+
+## Atividades complementares
+A economia colonial não era só exportação. Coexistiam:
+- **mandioca**, base da alimentação;
+- **pecuária**, que fornecia carne, couro e força para o engenho;
+- **fumo e cachaça**, usados na compra de pessoas na África;
+- **algodão**, forte no Maranhão no fim do século XVIII.
+
+## O ouro e as mudanças
+Achado no fim do século XVII em Minas Gerais por bandeirantes paulistas. Consequências:
+- **Guerra dos Emboabas (1707–09):** paulistas contra forasteiros.
+- Corrida populacional, surgimento de **vilas**, comércio, camada média, arte barroca (**Aleijadinho**).
+- Eixo econômico muda do Nordeste para o Sudeste; em **1763** a capital vai para o **Rio de Janeiro**.
+- Aumento do controle: Intendência das Minas, Casas de Fundição, **capitação** (imposto por escravizado).
+
+**Revolta de Vila Rica (1720):** Filipe dos Santos, contra as Casas de Fundição.
+**Inconfidência Mineira (1789):** elite endividada, medo da **derrama**, ideias iluministas; **Tiradentes** foi o único executado.
+
+## Reformas de Pombal (1750–1777)
+Expulsou os jesuítas, criou companhias de comércio, extinguiu capitanias hereditárias, reforçou a cobrança de 100 arrobas anuais de ouro.
+
+## Na Bahia
+O **Recôncavo** concentrou engenhos e fumo. A **Casa da Torre**, da família Garcia d'Ávila, ocupou enormes áreas de sertão com gado. **Jacobina** e **Rio de Contas** tiveram ouro no século XVIII; **Lençóis** e **Mucugê**, diamantes no XIX.
+
+> **Quinto** é a quinta parte (20%). **Derrama** é a cobrança do que faltou. Não são a mesma coisa.
+`,[
+['A sociedade mineradora do século XVIII diferenciou-se da açucareira por apresentar',['maior urbanização e presença de camadas médias.','ausência de trabalho escravizado.','menor controle fiscal da Coroa.','predomínio de pequenas propriedades agrícolas exportadoras.','localização restrita ao litoral.'],'As minas geraram vilas, comércio e ofícios urbanos, sem abandonar a escravidão, e com forte fiscalização.'],
+['A pecuária, no período colonial, contribuiu sobretudo para',['a ocupação do interior e o abastecimento do mercado interno.','a exportação de carne congelada para os mercados da Europa.','o fim do trabalho nos engenhos.','a expulsão dos holandeses.','a criação das Casas de Fundição.'],'O gado seguiu o rio São Francisco e os sertões, fornecendo alimento, couro e transporte.']]);
+
+aula('his-3',String.raw`
+## Quem foi escravizado
+Dois povos, em ritmos diferentes:
+1. **Indígenas**, desde o começo da lavoura, sobretudo no século XVI e em São Paulo por mais tempo. A lei portuguesa restringia, mas permitia na chamada "**guerra justa**".
+2. **Africanos**, trazidos em grande número a partir da **segunda metade do século XVI**.
+
+A escravidão indígena **não acabou de uma vez**. As duas conviveram.
+
+Por que se passou ao africano? O **tráfico dava lucro** à Coroa e aos comerciantes; os indígenas morriam por epidemias e fugiam para matas conhecidas; os jesuítas se opunham à sua escravização. Não é verdade que indígenas "não se adaptaram por preguiça": isso é preconceito.
+
+**A Igreja** condenava a escravização de indígenas, mas tolerou a de africanos, e **ordens religiosas foram donas de escravizados**.
+
+## O tráfico
+Vieram cerca de **4,8 milhões** de africanos, o maior número das Américas. **Salvador** foi um dos maiores portos. Dois grandes grupos:
+- **Bantos** (Angola, Congo, Moçambique).
+- **Sudaneses** (iorubás ou nagôs, jejes, hauçás), muito presentes na **Bahia**.
+
+## Cotidiano e resistência
+O escravizado não foi passivo. Negociava, formava família, comprava **alforria**, guardava religião e língua. **Escravos de ganho** vendiam serviços nas ruas de Salvador e entregavam parte ao senhor.
+
+Formas de resistir: trabalho lento, fuga, aborto, suicídio, revolta, **quilombo**, irmandades como a do **Rosário dos Pretos**, terreiros de candomblé.
+
+**Palmares** reuniu milhares de pessoas e resistiu por quase cem anos. Caiu para a expedição de **Domingos Jorge Velho** em 1694.
+
+## O fim em etapas
+- **1831:** lei proíbe o tráfico, mas não é cumprida ("para inglês ver").
+- **1845:** a Inglaterra aprova o **Bill Aberdeen** e passa a apreender navios.
+- **1850:** Lei **Eusébio de Queirós**, agora aplicada.
+- **1871 e 1885:** Ventre Livre e Sexagenários, lentas e favoráveis aos senhores.
+- **1884:** o **Ceará** se antecipa e abole.
+- **13 de maio de 1888:** Lei Áurea.
+
+Abolicionistas: **Luiz Gama**, baiano, que libertou centenas na Justiça; **André Rebouças**, baiano de Cachoeira; José do Patrocínio; Joaquim Nabuco; Castro Alves, poeta baiano.
+
+**Depois da abolição:** nenhuma terra, escola ou indenização aos libertos. É uma raiz da desigualdade racial atual.
+
+## Expansão territorial
+Bandeiras de **apresamento** capturavam indígenas; as de **prospecção** buscavam ouro; o **sertanismo de contrato** combatia quilombos. Também empurraram a fronteira a pecuária, as missões e as drogas do sertão.
+
+**Tratados:** Madri (1750), Santo Ildefonso (1777), Badajós (1801). O Acre entrou em 1903, pelo Tratado de Petrópolis.
+
+> A abolição veio em **1888**, ainda no **Império**. Alternativa que leva a escravidão até a República está errada.
+`,[
+['Sobre a escravidão no Brasil colonial, é correto afirmar que',['indígenas e africanos foram escravizados, e a mão de obra africana cresceu a partir da segunda metade do século XVI.','apenas africanos foram escravizados, pois a lei portuguesa proibiu, desde 1500, qualquer escravização de indígenas.','a escravização de indígenas foi totalmente proibida em 1500.','a Igreja Católica condenou toda forma de escravidão e proibiu suas ordens religiosas de possuir escravizados.','o tráfico atlântico não gerava lucro à Coroa.'],'As duas formas coexistiram. A africana se expandiu com o açúcar e com o lucro do tráfico.'],
+['A Lei Eusébio de Queirós, de 1850,',['proibiu a entrada de africanos escravizados no país.','libertou os filhos de mulheres escravizadas.','libertou os maiores de 60 anos.','aboliu a escravidão.','criou os quilombos oficiais.'],'Ela pôs fim ao tráfico atlântico, sob forte pressão inglesa.']]);
+
+aula('his-4',String.raw`
+## O contexto mundial
+O fim do século XVIII abalou o antigo sistema: **Iluminismo**, **Independência dos EUA (1776)**, **Revolução Francesa (1789)**, **Revolução do Haiti (1791–1804)** e **Revolução Industrial** inglesa, que queria mercados livres.
+
+## Fatores externos e internos: assim cai
+
+| Externos | Internos |
+|---|---|
+| Invasão de Portugal por Napoleão (1807) | Crescimento das elites locais, que não aceitam voltar a ser colônia |
+| Interesse inglês em comércio direto | Imprensa e ideias liberais |
+| **Revolução Liberal do Porto (1820)** | Mobilizações em várias províncias |
+| Independências na América espanhola | Impostos e crise, como em Pernambuco, 1817 |
+
+A Revolução do Porto é **externa** e foi o estopim: as Cortes queriam constitucionalizar Portugal **e** reduzir o Brasil à condição anterior.
+
+## A Corte no Rio (1808–1821)
+- Abertura dos portos (Salvador, 28/01/1808).
+- Revogação da proibição de manufaturas.
+- **Tratados de 1810** com a Inglaterra: produtos ingleses pagavam 15%, menos que os portugueses (16%).
+- Banco do Brasil, Imprensa Régia, Biblioteca Real, Jardim Botânico, Escola de Cirurgia na Bahia.
+
+**Revolução Pernambucana (1817):** contra impostos e privilégios de portugueses; chegou a proclamar uma república.
+
+## 1821 e 1822
+As Cortes exigiram a volta de D. Pedro. Um abaixo-assinado pediu que ficasse: **Dia do Fico**. **José Bonifácio** articulou a permanência da unidade e da monarquia. **Leopoldina**, regente interina, presidiu a sessão que aconselhou a separação.
+
+## A independência não foi só o grito
+Houve **guerra** na Bahia, no Piauí (Batalha do Jenipapo), no Maranhão, no Pará e na Cisplatina. Portugal só reconheceu em **1825**.
+
+**Continuidades:** escravidão, latifúndio, economia exportadora, poder das elites. **Mudança:** Estado próprio, com capital no Rio.
+
+## Datas que a banca troca de lugar
+- **Noite das Garrafadas:** 1831, contra D. Pedro I. É **depois** da independência.
+- **Líbero Badaró:** jornalista morto em **1830**. Também depois.
+- **Bill Aberdeen:** **1845**.
+- **Cortes de Cádiz:** eram **espanholas**. As portuguesas eram as **Cortes de Lisboa**.
+
+> Em alternativa com vários fatos, confira se as **datas** cabem. Um fato de 1830 não explica 1822.
+`,[
+['Constitui fator externo decisivo para a ruptura entre Brasil e Portugal',['a Revolução Liberal do Porto, de 1820.','a Confederação do Equador, de 1824.','a Noite das Garrafadas, de 1831.','a Guerra do Paraguai.','o Ato Adicional de 1834.'],'As Cortes portuguesas, reunidas após a revolução, tentaram reduzir a autonomia do Brasil. Os outros fatos são posteriores.'],
+['A abertura dos portos, em 1808, significou na prática',['o fim do exclusivo comercial da metrópole.','a abolição do tráfico de escravizados.','a proclamação da independência.','a criação do Banco Central.','a proibição de produtos ingleses.'],'O pacto colonial impunha comércio só com Portugal. Com os portos abertos, isso acabou.']]);
+
+aula('his-5',String.raw`
+## Primeiro Reinado (1822–1831)
+A Constituinte de 1823 queria limitar o imperador. Ele a dissolveu e **outorgou** a Constituição de 1824:
+- quatro poderes, com o **Moderador**;
+- voto **censitário** (por renda) e indireto;
+- **catolicismo** como religião oficial;
+- Igreja submetida ao Estado (**padroado**).
+
+**Confederação do Equador (1824):** Pernambuco e vizinhos, republicana e federalista. **Frei Caneca** foi executado.
+
+**Desgaste:** guerra da **Cisplatina** (nasce o Uruguai, 1828), dívida, morte de Líbero Badaró, disputa pelo trono português, **Noite das Garrafadas**. Em 7 de abril de 1831, D. Pedro I **abdica**.
+
+## Regências (1831–1840)
+Trina Provisória, Trina Permanente, Una de **Feijó**, Una de **Araújo Lima**.
+- **Guarda Nacional (1831):** milícia de cidadãos com renda; origem do título de "**coronel**".
+- **Ato Adicional (1834):** Assembleias Provinciais, Regência Una. Avanço **liberal**.
+- **Lei de Interpretação (1840):** recuo conservador, volta a centralizar.
+
+**Revoltas: por que tantas?** Miséria, disputa entre elites locais, insatisfação com o poder central.
+
+| Revolta | Local e data | Caráter |
+|---|---|---|
+| Cabanagem | Pará, 1835–40 | Popular; tomou Belém |
+| Farroupilha | RS, 1835–45 | Elite estancieira, imposto do charque; república |
+| Malês | Salvador, 1835 | Escravizados muçulmanos |
+| Sabinada | Salvador, 1837–38 | Camadas médias; república provisória |
+| Balaiada | Maranhão, 1838–41 | Vaqueiros, artesãos, quilombolas |
+
+## Segundo Reinado (1840–1889)
+**Política.** Partidos **Liberal** e **Conservador**, parecidos na prática. O imperador nomeava o gabinete e depois "fazia" a eleição: **parlamentarismo às avessas**. **Praieira (1848)**, em Pernambuco, foi a última grande revolta.
+
+**Economia.** **Café** no Vale do Paraíba e depois no Oeste Paulista. **Era Mauá**: ferrovias, bancos, indústria. **Tarifa Alves Branco (1844)** aumentou impostos de importação.
+
+**Terra e trabalho.** **Lei de Terras (1850)**: terra só por **compra**, o que barrou pobres e libertos. Imigração europeia para o café.
+
+**Guerra do Paraguai (1864–70):** Tríplice Aliança (Brasil, Argentina, Uruguai) contra Solano López. Fortaleceu o **Exército**. Muitos negros lutaram; baianos formaram os **zuavos**.
+
+## Queda da monarquia
+- **Questão religiosa:** choque com bispos por causa da maçonaria.
+- **Questão militar:** oficiais punidos por opinar em público.
+- **Abolição:** o Império perdeu o apoio dos donos de escravizados sem indenização.
+- **Republicanismo** paulista do café.
+
+**15 de novembro de 1889:** golpe militar liderado por **Deodoro**, sem participação popular.
+
+> **Malês é 1835**, período das **Regências**. A banca já colocou como se fosse Primeiro Reinado.
+`,[
+['O Ato Adicional de 1834 teve como característica',['ampliar a autonomia das províncias, com a criação das Assembleias Provinciais.','criar o Poder Moderador.','antecipar a maioridade de D. Pedro II, para encerrar as revoltas nas províncias.','extinguir a Guarda Nacional.','proclamar a República na Bahia.'],'Foi uma medida descentralizadora do período regencial.'],
+['A Lei de Terras, de 1850, dificultou o acesso à terra por pobres e libertos porque',['tornou a compra a forma legal de aquisição.','proibiu a imigração europeia.','distribuiu lotes apenas a militares.','manteve o regime de sesmarias.','reservou as terras aos indígenas.'],'Sem dinheiro para comprar, posseiros e ex-escravizados ficaram fora da propriedade.']]);
+
+aula('his-6',String.raw`
+## Como funcionava a política
+O poder estava nas **oligarquias** estaduais, grupos de fazendeiros. A engrenagem tinha três níveis:
+1. O **coronel** controlava os votos do município (**voto de cabresto**).
+2. O **governador** recebia esses votos e dava ao coronel cargos e verbas.
+3. O **presidente** apoiava o governador e recebia bancada favorável no Congresso.
+
+Era a **política dos governadores**. A **Comissão de Verificação** tirava o mandato de quem fosse eleito pela oposição: a "**degola**".
+
+## Economia
+Café dominante. Em **1906**, o **Convênio de Taubaté**: governos compram o excedente para segurar o preço. O povo pagava a conta. A **borracha** na Amazônia teve auge até cerca de 1912. A indústria cresceu com a Primeira Guerra.
+
+## Povo nas ruas e no campo
+
+| Movimento | O que foi |
+|---|---|
+| **Canudos** (BA, 1896–97) | Comunidade sertaneja de Antônio Conselheiro, destruída pelo Exército |
+| **Revolta da Vacina** (RJ, 1904) | Contra a vacinação obrigatória e as demolições da reforma urbana |
+| **Revolta da Chibata** (RJ, 1910) | Marinheiros, liderados por **João Cândido**, contra castigos físicos |
+| **Contestado** (PR/SC, 1912–16) | Camponeses expulsos por ferrovia e madeireira |
+| **Cangaço** | Bandos no Nordeste; Lampião morto em 1938 |
+| **Greve geral** (SP, 1917) | Operários, com influência anarquista |
+
+## Anos 1920: o sistema racha
+- **1922:** Semana de Arte Moderna, fundação do PCB, **18 do Forte**.
+- **Tenentismo:** jovens oficiais contra as oligarquias. Queriam **voto secreto, ensino primário, fim da corrupção eleitoral, justiça independente**. Não eram comunistas nem pediam partido único.
+
+## Coluna Prestes
+Nasceu da junção dos rebeldes de **São Paulo (1924)** com os do **Rio Grande do Sul**, comandados por **Luís Carlos Prestes** e **Miguel Costa**. Percorreu o interior tentando levantar a população contra o governo de **Artur Bernardes**, passou pela **Bahia** e terminou na **Bolívia**, em 1927.
+
+**Pegadinhas**
+- Prestes **ainda não era comunista** durante a Coluna. Aderiu anos depois.
+- A Coluna é **anterior** à Revolução de 1930. Vargas não a criou.
+- Era formada sobretudo por **militares** rebeldes, não por uma frente camponesa.
+
+> Café com leite não foi revezamento perfeito. Houve presidentes de outros estados, como o gaúcho Hermes da Fonseca e o paraibano Epitácio Pessoa.
+`,[
+['Entre as reivindicações do movimento tenentista estava',['o voto secreto.','a volta da monarquia.','a manutenção da política dos governadores.','a implantação de partido único.','o retorno do voto censitário.'],'Os tenentes combatiam a fraude eleitoral e o domínio das oligarquias.'],
+['A Revolta da Chibata, de 1910, teve como motivação central',['os castigos físicos aplicados a marinheiros.','a vacinação obrigatória.','o preço do café.','a separação entre Igreja e Estado.','a construção de ferrovias no Contestado.'],'Liderados por João Cândido, os marinheiros, em maioria negros, exigiam o fim da chibata.']]);
+
+aula('his-7',String.raw`
+## 1930: o que rompeu
+Washington Luís (SP) quebrou o acordo e indicou outro paulista, Júlio Prestes. Minas, Rio Grande do Sul e Paraíba formaram a **Aliança Liberal** com Vargas, que perdeu nas urnas fraudadas. O assassinato de **João Pessoa** acendeu a revolta. Em outubro, os militares depuseram o presidente.
+
+## Governo Provisório (1930–34)
+Vargas fechou o Congresso e nomeou **interventores**. Na Bahia, **Juracy Magalhães**, cearense e tenente.
+- Ministérios do **Trabalho** e da **Educação e Saúde**.
+- **Código Eleitoral (1932):** voto secreto, voto feminino, Justiça Eleitoral.
+- **Revolução Constitucionalista (1932):** São Paulo pede Constituição e perde nas armas, mas a Constituinte vem.
+
+## Governo Constitucional (1934–37)
+
+| AIB | ANL |
+|---|---|
+| **Integralistas**, Plínio Salgado | Aliança Nacional Libertadora, Luís Carlos Prestes |
+| Inspiração **fascista**, lema "Deus, Pátria e Família" | Frente de esquerda, antifascista |
+| Apoiou o golpe e depois foi posta na ilegalidade | Fechada em 1935; tentou levante (**Intentona**) |
+
+## Estado Novo (1937–45): o que marcar como certo
+- Começa com golpe e **Constituição outorgada** em 10/11/1937, de inspiração polonesa e fascista.
+- **Partidos extintos**, inclusive o integralista. **Não** havia partido do governo.
+- Congresso fechado; governo por **decretos-leis**.
+- **DIP (1939):** censura e propaganda; programa *Hora do Brasil*; culto a Vargas, o "pai dos pobres".
+- **DASP:** organiza o serviço público.
+- Repressão pela polícia política. O **DOPS** já existia **antes** do Estado Novo.
+
+**Economia:** Estado investidor. CSN (Volta Redonda), Vale, Hidrelétrica do São Francisco (Chesf, 1945).
+
+**Trabalho:** salário mínimo (1940), Justiça do Trabalho (1941), **CLT (1943)**. Direitos para o trabalhador **urbano**; o do campo e o doméstico ficaram de fora.
+
+## Segunda Guerra
+Vargas negociou com os dois lados, mas **não se aliou formalmente ao Eixo**. Obteve dos EUA o financiamento da CSN e cedeu bases em Natal. Após navios afundados, declarou guerra em **agosto de 1942**. A FEB foi à Itália em 1944 (**Monte Castelo**).
+
+## 1945 a 1964 em uma tabela
+
+| Presidente | Marca |
+|---|---|
+| Dutra (1946–51) | Constituição de **1946**, democrática |
+| Vargas (1951–54) | **Petrobras**, crise e suicídio |
+| JK (1956–61) | Plano de Metas, "50 anos em 5", **Brasília** |
+| Jânio (1961) | Renuncia após sete meses |
+| Jango (1961–64) | Parlamentarismo, **reformas de base**, golpe |
+
+> Levante comunista: **1935**, **antes** do Estado Novo. Serviu de pretexto, junto com o falso Plano Cohen.
+`,[
+['Durante o Estado Novo, o Departamento de Imprensa e Propaganda (DIP) tinha a função de',['censurar os meios de comunicação e promover a imagem do governo.','organizar as eleições diretas e fiscalizar os partidos políticos.','julgar causas trabalhistas.','administrar a siderurgia nacional.','comandar a FEB na Itália.'],'O DIP unia censura e propaganda oficial.'],
+['A Consolidação das Leis do Trabalho (CLT), de 1943,',['reuniu a legislação trabalhista e beneficiou sobretudo trabalhadores urbanos.','foi criada na Primeira República.','estendeu de imediato todos os direitos aos trabalhadores rurais.','extinguiu os sindicatos.','instituiu o voto feminino.'],'A CLT consolidou direitos já dispersos. O campo e o trabalho doméstico ficaram à margem.']]);
+
+aula('his-8',String.raw`
+## Quem foi eleito pelo voto direto: cobrado em 2023
+Esta tabela resolve um tipo inteiro de questão.
+
+| Presidente | Como chegou |
+|---|---|
+| Castelo Branco, Costa e Silva, Médici, Geisel, Figueiredo | Eleição **indireta**, sob a ditadura |
+| Tancredo Neves (1985) | **Indireta**, no Colégio Eleitoral; não tomou posse |
+| José Sarney | **Vice** de Tancredo |
+| **Fernando Collor** (1989) | **Direta**, a primeira desde 1960 |
+| Itamar Franco | **Vice** de Collor |
+| **FHC** (1994 e 1998) | Direta, duas vezes |
+| **Lula** (2002 e 2006) | Direta, duas vezes |
+| **Dilma** (2010 e 2014) | Direta, duas vezes |
+| Michel Temer | **Vice** de Dilma |
+| **Bolsonaro** (2018) | Direta |
+| **Lula** (2022 e 2026) | Direta, terceiro e quarto mandatos |
+
+**Ulysses Guimarães** presidiu a Constituinte, mas **nunca** foi presidente da República.
+
+## 1964: o golpe
+Contexto de Guerra Fria. As reformas de base de Jango assustaram empresários, Igreja conservadora e militares. Em 31 de março e 1º de abril, os militares tomaram o poder, com apoio civil e dos EUA.
+
+## Atos Institucionais
+- **AI-1:** cassações.
+- **AI-2:** eleição indireta para presidente, **bipartidarismo** (ARENA e MDB).
+- **AI-3:** eleição indireta para governador.
+- **AI-5 (13/12/1968):** fecha o Congresso, suspende o **habeas corpus** em crimes políticos, amplia censura. Durou até 1978.
+
+## Milagre econômico (1968–73)
+PIB crescendo cerca de 10% ao ano, com crédito externo, obras (Transamazônica, Itaipu) e arrocho salarial. Concentrou renda e aumentou a **dívida externa**. A **crise do petróleo (1973)** encerrou a fase.
+
+## Abertura
+Geisel revoga o AI-5; Figueiredo sanciona a **Anistia (1979)**, que beneficiou perseguidos **e** agentes do Estado. Greves do ABC, novos partidos, **Diretas Já (1984)**: a emenda **Dante de Oliveira** não alcançou os votos.
+
+## Nova República
+- **1988:** Constituição Cidadã. SUS, voto do analfabeto, racismo como crime inafiançável.
+- **1992:** impeachment de Collor, com os "caras-pintadas".
+- **1994:** Plano Real controla a hiperinflação.
+- **1997:** emenda da reeleição.
+- **2013:** protestos de junho. **2014:** Lava Jato.
+- **2016:** impeachment de Dilma, por pedaladas fiscais.
+- **2020–22:** pandemia de Covid-19.
+- **8 de janeiro de 2023:** invasão das sedes dos três Poderes.
+- **2025:** o STF condena Bolsonaro por tentativa de golpe de Estado.
+- **25 de outubro de 2026:** Lula é reeleito no segundo turno, com 51,79% dos votos válidos, contra Flávio Bolsonaro.
+
+> Vice que assume **não** foi "eleito para o cargo de presidente". Sarney, Itamar e Temer são os três casos.
+`,[
+['Assumiram a Presidência da República na condição de vice, por morte ou afastamento do titular:',['José Sarney, Itamar Franco e Michel Temer.','José Sarney, Fernando Collor e Michel Temer.','Itamar Franco, FHC e Dilma Rousseff.','Tancredo Neves, Itamar Franco e Lula.','João Figueiredo, Itamar Franco e Bolsonaro.'],'Sarney no lugar de Tancredo, Itamar após o impeachment de Collor e Temer após o de Dilma.'],
+['A emenda Dante de Oliveira, símbolo da campanha das Diretas Já, em 1984,',['não obteve os votos necessários na Câmara, e o presidente seguinte foi escolhido por via indireta.','foi aprovada e permitiu a eleição direta de Tancredo Neves em 1985.','instituiu a anistia ampla, geral e irrestrita aos presos políticos.','criou o AI-5 e fechou o Congresso Nacional.','convocou o plebiscito sobre o parlamentarismo.'],'Sem a emenda, o Colégio Eleitoral escolheu Tancredo Neves. A eleição direta só voltou em 1989.']]);
+
+aula('his-9',String.raw`
+## Salvador, capital da colônia
+Escolhida pela posição no meio do litoral e pela Baía de Todos-os-Santos, boa para defesa e porto. Tinha **Cidade Alta** (administração, igrejas) e **Cidade Baixa** (comércio). Foi capital por **214 anos** e centro do comércio atlântico.
+
+**Povos originários:** tupinambás no litoral; no sul, tupiniquins, pataxós; no interior, kiriris, tuxás e outros. Os **Pataxó** e **Tupinambá** ainda lutam por terras.
+
+**Caramuru** (Diogo Álvares) e **Catarina Paraguaçu** simbolizam os primeiros contatos.
+
+## A guerra de 1822 e 1823
+**Por que a Bahia não aderiu logo?** Salvador tinha forte guarnição portuguesa e comerciantes lusos. O país já era independente no Rio, mas a cidade seguia ocupada.
+
+**Etapas**
+1. **Fevereiro de 1822:** Madeira de Melo é nomeado comandante das Armas. Conflitos de rua. Morre **Joana Angélica**, em 19 de fevereiro.
+2. **25 de junho de 1822:** a Câmara de **Cachoeira** aclama D. Pedro. Uma canhoneira portuguesa atira na vila. Hoje, todo 25 de junho a sede do governo vai simbolicamente para lá.
+3. Formam-se batalhões no Recôncavo: voluntários, libertos, indígenas, sertanejos, como os "**Encourados de Pedrão**".
+4. **8 de novembro de 1822:** Batalha de **Pirajá**. Conta-se que o corneteiro **Luís Lopes** tocou "avançar" em vez de "recuar".
+5. **Janeiro de 1823:** defesa de **Itaparica**, com destaque para **Maria Felipa** na memória popular.
+6. O cerco por terra e a esquadra de **Lord Cochrane** no mar cortam o abastecimento.
+7. **2 de julho de 1823:** os portugueses embarcam, e o Exército Libertador entra na cidade.
+
+**Maria Quitéria** alistou-se como "soldado Medeiros", foi condecorada por D. Pedro I e é **patrona** do Quadro Complementar de Oficiais do Exército.
+
+## Depois
+- **1832:** Federação do Guanais, revolta federalista em Cachoeira e São Félix.
+- **1858:** motim da "Carne sem Osso, Farinha sem Caroço", contra a carestia.
+- **1912:** bombardeio de Salvador, na disputa política ligada a J. J. Seabra.
+- Século XX: petróleo no **Lobato (1939)**, Refinaria de Mataripe (1950), Polo de **Camaçari (1978)**.
+
+## A Polícia Militar da Bahia
+Criada em **17 de fevereiro de 1825**, por decreto de D. Pedro I. Tropas baianas atuaram na **Guerra do Paraguai** e em **Canudos**.
+
+> **7 de setembro** é a proclamação. **2 de julho** é a vitória militar na Bahia. A Constituição estadual dá grande peso à data baiana.
+`,[
+['A data de 2 de julho é celebrada na Bahia porque marca',['a entrada das tropas brasileiras em Salvador, com a saída dos portugueses, em 1823.','a fundação de Salvador, em 1549.','a derrota de Antônio Conselheiro no arraial de Canudos, pelo Exército, em 1897.','a abolição da escravidão na província.','a chegada da família real, em 1808.'],'Com o cerco por terra e mar, as tropas de Madeira de Melo deixaram a cidade.'],
+['Nas lutas pela independência na Bahia, a vila de Cachoeira destacou-se por',['aclamar D. Pedro e articular a resistência do Recôncavo.','apoiar o general Madeira de Melo e abastecer suas tropas.','proclamar uma república muçulmana.','sediar o tribunal da Inconfidência.','receber a Corte portuguesa.'],'Em 25 de junho de 1822, a Câmara de Cachoeira rompeu com o comando português.']]);
+
+aula('his-10',String.raw`
+## Conjuração Baiana (1798)
+**Causas:** alta de preços, racismo que barrava promoções, impostos, exemplos da **França** e do **Haiti**.
+
+**Como foi:** em 12 de agosto, panfletos colados em Salvador defendiam uma "**República Bahiense**", igualdade entre brancos e negros, aumento do soldo e portos abertos. Membros da elite, ligados à loja Cavaleiros da Luz, recuaram. A repressão recaiu sobre os **pobres e negros**: quatro executados na Praça da Piedade, em 1799.
+
+**Compare**
+
+| | Inconfidência Mineira | Conjuração Baiana |
+|---|---|---|
+| Ano | 1789 | 1798 |
+| Base | Elite | **Popular** |
+| Escravidão | Dividida | **Contra** |
+| Inspiração | EUA | França e Haiti |
+
+## Revolta dos Malês (1835)
+**Quem:** africanos **muçulmanos**, sobretudo **nagôs** (iorubás) e **hauçás**, escravizados e libertos. Muitos eram trabalhadores de ganho, que circulavam pela cidade.
+
+**O nome** vem de *imale*, "muçulmano" em iorubá.
+
+**Quando:** madrugada de 25 de janeiro, fim do **Ramadã**. **Período regencial.**
+
+**Líderes citados:** Pacífico Licutan, Manuel Calafate, Ahuna, Luís Sanim.
+
+**Como acabou:** uma denúncia antecipou o confronto. Foram derrotados em poucas horas, em **Água de Meninos**. Seguiram-se execuções, açoites e **deportação** para a África, além de leis mais duras contra africanos.
+
+**Cuidados**
+- A liderança era muçulmana, embora outros africanos tenham participado.
+- **Não** teve apoio da Igreja, de irmandades católicas nem de profissionais liberais.
+- Não ocorreu no Primeiro Reinado.
+
+## Sabinada (1837–1838)
+**Quem:** camadas médias: médicos, advogados, jornalistas, militares. Líder: o médico **Francisco Sabino**.
+
+**Por quê:** centralização das Regências, crise, medo de **recrutamento** para lutar contra os farroupilhas.
+
+**O que propunha:** separar a Bahia em **república até a maioridade** de D. Pedro II. Daí ser chamada de república **provisória**. Prometia liberdade só a escravizados **nascidos no Brasil** que lutassem por ela.
+
+**Fim:** cerco de quatro meses, com apoio dos senhores do Recôncavo ao governo. Mais de mil mortos. Sabino foi degredado para dentro do Brasil (Goiás e Mato Grosso), **não** para a África.
+
+## Canudos (1896–1897)
+**Contexto:** seca, latifúndio, cobrança de impostos da República nova.
+
+**Belo Monte**, às margens do rio **Vaza-Barris**, reuniu até cerca de 25 mil pessoas sob **Antônio Conselheiro**. Havia trabalho coletivo e refúgio para pobres e ex-escravizados.
+
+**Por que foi atacada:** fazendeiros perdiam mão de obra, a Igreja perdia fiéis e a imprensa a pintou como **conspiração monarquista**.
+
+**As expedições:** a 1ª e a 2ª foram repelidas; a 3ª, do coronel **Moreira César**, terminou com sua morte; a 4ª destruiu o arraial em **5 de outubro de 1897**.
+
+> Uma palavra por revolta: **Búzios** = igualdade. **Malês** = islã. **Sabinada** = provisória. **Canudos** = sertão.
+`,[
+['Sobre a Revolta dos Malês, é correto afirmar que',['foi liderada por africanos muçulmanos e ocorreu durante o período regencial.','foi organizada pela Igreja Católica.','ocorreu no Primeiro Reinado, com vitória dos revoltosos.','teve como líder o médico Francisco Sabino.','defendia a volta de D. Pedro I.'],'O levante ocorreu em Salvador, em janeiro de 1835, na Regência.'],
+['Diferentemente da Inconfidência Mineira, a Conjuração Baiana de 1798 caracterizou-se',['pela forte participação popular e pela defesa da igualdade racial.','pela liderança de grandes proprietários de minas endividados.','pela ausência de punições.','pela defesa da monarquia absoluta.','por ter ocorrido após a independência.'],'Alfaiates, soldados e negros livres deram ao movimento caráter popular e antiescravista.']]);
+
+;
+aula('geo-0',String.raw`
+## O processo manda na definição
+A banca descreve e pede o nome. Olhe para o que **predomina**:
+- Recebe mais sedimento do que perde, área baixa e plana: **planície**.
+- Perde mais do que recebe, superfície irregular, altitudes médias ou altas: **planalto**. É a forma **mais comum no Brasil**.
+- Área rebaixada entre planaltos, também em erosão: **depressão**.
+
+Planalto não é sinônimo de "lugar plano". Tem serras, chapadas e escarpas.
+
+## Formas dentro dos planaltos
+
+| Forma | Como é | Exemplo |
+|---|---|---|
+| Serra | Morros em sequência, encostas íngremes | Serra do Mar |
+| Chapada | Topo plano, bordas em paredão | **Chapada Diamantina** |
+| Tabuleiro | Topo plano, baixa altitude, perto do litoral | Tabuleiros costeiros do sul da Bahia |
+| Cuesta | Um lado íngreme, outro suave | Botucatu (SP) |
+| Inselberg | Morro isolado na área seca | Sertão baiano e cearense |
+| Escarpa | Degrau que separa níveis | Falha de Salvador |
+
+A **Falha de Salvador** separa a Cidade Alta da Cidade Baixa. O Elevador Lacerda vence esse desnível.
+
+## Estrutura geológica
+O Brasil tem dois grandes conjuntos:
+- **Escudos cristalinos** (cerca de 36%): rochas antigas; minérios metálicos como ferro, ouro e manganês.
+- **Bacias sedimentares** (cerca de 64%): camadas de sedimento; **petróleo**, carvão, gás, água subterrânea.
+
+**Não há** dobramentos modernos como os Andes, porque o país está longe da borda da placa. Isso não significa ausência total de tremores: há sismos fracos, inclusive no **Recôncavo baiano**.
+
+## Planícies brasileiras
+Amazônica (ao longo dos rios), **Pantanal**, litorânea, do Araguaia. Na classificação de Ross, a planície amazônica é uma faixa estreita, e boa parte da região é depressão.
+
+## Intemperismo e erosão
+- **Intemperismo:** a rocha se desmancha no lugar. **Físico**, em área seca, por variação de temperatura. **Químico**, em área úmida, pela água.
+- **Erosão:** o material é **transportado**.
+- **Sedimentação:** é **depositado**.
+
+Sequência: intemperismo → erosão → sedimentação.
+
+> **Planície ganha, planalto perde.** Quem decora só a altitude erra a questão.
+`,[
+['Área de baixa altitude, relativamente plana, em que a deposição de materiais supera o desgaste. A descrição corresponde a',['planície.','planalto.','chapada.','serra.','depressão.'],'O processo dominante é a sedimentação, traço da planície.'],
+['No relevo brasileiro, a ausência de cadeias montanhosas recentes explica-se',['pela posição do território no interior da Placa Sul-Americana.','pela proximidade com a Cordilheira dos Andes.','pela falta de chuvas.','pela presença de vulcões ativos.','pela predominância de planícies.'],'Dobramentos modernos se formam nas bordas de placas que se chocam.']]);
+
+aula('geo-1',String.raw`
+## Como o Brasil se tornou urbano
+Até 1950, a maioria vivia no campo. Em trinta anos, inverteu. Dois motores:
+- **Expulsão do campo:** mecanização, concentração de terras, seca, falta de direitos.
+- **Atração da cidade:** indústria, serviços, escola, saúde.
+
+Foi uma urbanização **rápida e desigual**. A cidade recebeu gente mais depressa do que ofereceu moradia e transporte.
+
+## Rede urbana
+
+| Nível (IBGE) | Exemplo |
+|---|---|
+| Grande metrópole nacional | São Paulo |
+| Metrópole nacional | Rio de Janeiro, Brasília |
+| Metrópole | **Salvador**, Recife, Fortaleza |
+| Capital regional | **Feira de Santana**, Vitória da Conquista |
+
+- **Metrópole:** cidade que influencia muitas outras.
+- **Região metropolitana:** conjunto de municípios criado por lei estadual.
+- **Megalópole:** encontro de metrópoles, como o eixo Rio–São Paulo.
+- **Cidade global:** comanda fluxos financeiros mundiais.
+- **Megacidade:** mais de 10 milhões de habitantes. É só tamanho.
+
+## Cidades com mais de 1 milhão
+O Censo de 2022 registrou **15** municípios com mais de um milhão de habitantes. Eles concentram cerca de **um quinto** da população, e não a metade. Reúnem empregos, universidades, serviços e poder: neles se **concentra o dinamismo econômico**. Estão em **todas** as regiões, não só no Sul e no Sudeste.
+
+Hoje, crescem mais as **cidades médias** e as bordas das regiões metropolitanas do que o centro das metrópoles. **Salvador perdeu população** entre 2010 e 2022.
+
+## Transição demográfica
+1. Nascem muitos, morrem muitos: crescimento baixo.
+2. Mortes caem primeiro: **explosão**.
+3. Nascimentos caem: crescimento desacelera.
+4. Poucos nascem, poucos morrem: **envelhecimento**.
+
+O Brasil está entre as fases 3 e 4. A taxa de fecundidade, cerca de **1,55 filho por mulher** no Censo 2022, está abaixo da reposição (2,1).
+
+**Crescimento vegetativo** = natalidade − mortalidade. Ele **vem caindo**; não explica sozinho o crescimento das cidades.
+
+## Indicadores
+- **Densidade:** habitantes por km². País **populoso** tem muita gente; **povoado** tem muita gente por km². O Brasil é populoso e **pouco povoado** (cerca de 24 hab./km²).
+- **IDH:** renda, educação, longevidade.
+- **Gini:** desigualdade, de 0 a 1. Quanto maior, pior.
+- **PEA:** pessoas trabalhando ou procurando trabalho.
+
+## Migrações
+Nordeste para o Sudeste (1950–80); Sul e Nordeste para Centro-Oeste e Norte; hoje, migração de **retorno** ao Nordeste e entre cidades médias. **Transumância:** migração sazonal.
+
+> Alternativa que diz "**mais da metade** da população vive nas maiores metrópoles" é falsa.
+`,[
+['Sobre a dinâmica demográfica brasileira recente, é correto afirmar que',['a taxa de fecundidade está abaixo do nível de reposição.','a população jovem cresce mais que a idosa.','o crescimento vegetativo está em aceleração.','a maioria da população vive no campo.','o país é um dos mais povoados do mundo, em habitantes por km².'],'O Censo 2022 indicou cerca de 1,55 filho por mulher, abaixo de 2,1.'],
+['O processo pelo qual duas cidades vizinhas crescem até suas áreas urbanas se encontrarem chama-se',['conurbação.','gentrificação.','transumância.','desconcentração industrial.','êxodo rural.'],'É a junção física das manchas urbanas, comum em regiões metropolitanas.']]);
+
+aula('geo-2',String.raw`
+## A pergunta que mais engana
+"Qual a fonte de energia **mais usada** no Brasil?" Muita gente responde hidrelétrica. Depende da palavra:
+- Matriz **energética** (tudo, inclusive carros, caminhões, aviões e indústria): **petróleo e seus derivados**, com cerca de um terço do total.
+- Matriz **elétrica** (só a tomada): **hidrelétrica**, com pouco mais da metade.
+
+Na matriz energética, depois do petróleo vem a **cana-de-açúcar** (etanol e bagaço), seguida de hidráulica e gás natural. A prova de 2023 perguntou exatamente isso.
+
+## Renovável não é o mesmo que limpa
+
+| Tipo | Fontes |
+|---|---|
+| Renováveis | Hidráulica, eólica, solar, biomassa, marés, geotérmica |
+| Não renováveis | Petróleo, gás natural, carvão mineral, xisto, **nuclear** |
+
+A **nuclear** não emite CO₂ na geração, mas usa urânio, que acaba. A **biomassa** é renovável, mas emite na queima; o replantio reabsorve parte.
+
+## Fonte por fonte
+**Petróleo.** Bacias de **Santos** e **Campos**; o **pré-sal** responde pela maior parte da produção. O primeiro poço comercial foi em **Candeias (BA), 1941**; o petróleo apareceu no **Lobato**, em Salvador, em 1939.
+
+**Gás natural.** Menos poluente que carvão e óleo. Move termelétricas que ligam quando falta chuva.
+
+**Carvão mineral.** Sul do país, de baixa qualidade; o de siderurgia é importado.
+
+**Hidrelétrica.** Usinas: Itaipu, Belo Monte, Tucuruí, **complexo de Paulo Afonso**, **Sobradinho**. Usina a **fio d'água** (Belo Monte) alaga menos e guarda menos água.
+
+**Eólica.** O Nordeste concentra a geração pelos **ventos constantes**. A **Bahia** disputa a liderança com o Rio Grande do Norte.
+
+**Solar.** A que mais cresce, com painéis em telhados e grandes parques. O semiárido tem muita insolação.
+
+**Nuclear.** Angra 1 e 2 (RJ). Urânio em **Caetité (BA)**.
+
+**Hidrogênio verde.** Produzido com eletricidade renovável; há projetos em **Camaçari**.
+
+## Problemas atuais
+- **Bandeiras tarifárias:** verde, amarela e vermelha. A conta sobe quando se usam termelétricas.
+- **Curtailment:** corte da geração eólica e solar quando falta linha para escoar ou sobra energia.
+- **Transição energética:** trocar fósseis por fontes de baixo carbono.
+
+> Leia a palavra: **energética** = petróleo. **Elétrica** = água.
+`,[
+['Na matriz energética brasileira, considerados todos os usos, a fonte de maior participação é',['petróleo e derivados.','energia hidráulica.','energia eólica.','carvão mineral.','energia nuclear.'],'Transportes e indústria fazem do petróleo a maior fonte. A hidráulica lidera a matriz elétrica.'],
+['Os parques eólicos se concentram no Nordeste principalmente por causa',['da constância e da velocidade dos ventos.','da grande quantidade de rios.','das reservas de carvão.','da ausência de linhas de transmissão.','da baixa insolação.'],'Os ventos regulares do litoral e do interior nordestino garantem bom aproveitamento.']]);
+
+aula('geo-3',String.raw`
+## Os biomas e o que ameaça cada um
+
+| Bioma | Marcas | Principal pressão |
+|---|---|---|
+| **Amazônia** | Floresta úmida, maior biodiversidade | Pecuária, soja, garimpo, madeira, grilagem |
+| **Cerrado** | Savana, árvores tortas, nascentes de grandes rios | **Soja, milho, algodão, pecuária**; mais da metade já alterada |
+| **Mata Atlântica** | Floresta úmida do litoral | Urbanização e agricultura; resta pouco mais de 12% de mata madura |
+| **Caatinga** | Seca, plantas com espinho, perdem folhas | Lenha, pecuária extensiva, **desertificação** |
+| **Pantanal** | Planície que alaga e seca | **Fogo**, pesca e caça predatória, tráfico de animais, poluição que vem do planalto |
+| **Pampa** | Campos do Sul | Soja, silvicultura, arenização |
+
+A FCC descreve dois biomas pelos problemas e pede os nomes. **Grãos e metade já devastada: Cerrado. Área alagada, pesca e tráfico de animais: Pantanal.**
+
+**Mata Atlântica** e **Cerrado** são **hotspots**: muita espécie única sob grande ameaça.
+
+## Por que desmatar o Cerrado afeta a água
+As raízes profundas levam a chuva ao subsolo. Ali nascem afluentes do **São Francisco**, Tocantins e Paraná e se recarregam aquíferos, como o **Urucuia**, no oeste baiano. Menos cerrado, menos água no rio.
+
+## Problemas urbanos
+- **Lixo:** lixão (a céu aberto, sem proteção), aterro controlado (só cobre), **aterro sanitário** (impermeabilizado, trata chorume e gás). A Política Nacional de Resíduos Sólidos (2010) mandou acabar com os lixões.
+- **Enchentes:** solo impermeável, ocupação de várzeas, lixo nos bueiros.
+- **Deslizamentos:** encosta sem vegetação e chuva forte. Comuns em **Salvador**.
+- **Ilha de calor** e **inversão térmica**.
+
+## Problemas do solo e da água
+**Lixiviação:** a água leva nutrientes. **Salinização:** irrigação mal feita em área seca deixa sal no solo, como em perímetros do vale do São Francisco. **Assoreamento:** o rio fica raso. **Poluição por agrotóxicos e mercúrio.**
+
+## Na Bahia
+- **2019:** manchas de **óleo** no litoral nordestino.
+- **2021–22:** enchentes graves no sul do estado.
+- Região de **Abaré, Macururé e Rodelas**: aridez crescente.
+
+## Leis e conferências
+- **CF, art. 225:** meio ambiente equilibrado é direito de todos, inclusive das **futuras gerações**.
+- **Código Florestal (2012):** reserva legal, APP, Cadastro Ambiental Rural.
+- **Rio-92:** Agenda 21, convenções do clima e da biodiversidade.
+- **Desenvolvimento sustentável:** atender o presente sem comprometer o futuro.
+
+> **Efeito estufa** aquece. **Buraco na camada de ozônio** deixa passar raios ultravioleta. São problemas diferentes.
+`,[
+['Savana brasileira, berço de nascentes de grandes bacias, pressionada pela expansão de soja e algodão. Trata-se',['do Cerrado.','da Caatinga.','do Pantanal.','do Pampa.','da Mata Atlântica.'],'O Cerrado é o principal alvo da fronteira agrícola e abriga nascentes de vários rios.'],
+['O aterro sanitário distingue-se do lixão porque',['impermeabiliza o solo e trata chorume e gases.','queima os resíduos a céu aberto.','recebe apenas lixo hospitalar.','despeja os resíduos em rios.','não exige licenciamento.'],'O lixão não tem proteção alguma do solo ou da água.']]);
+
+aula('geo-4',String.raw`
+## Os climas do Brasil pela descrição
+A questão dá os números, e você dá o nome. Decore a **marca** de cada um:
+
+| Clima | Chuva | Temperatura | Onde |
+|---|---|---|---|
+| **Equatorial** | Muita, o ano todo; seca curta ou nenhuma | Alta, pouca variação | Amazônia |
+| **Tropical** | **Verão chuvoso, inverno seco** | Média acima de 18 °C | Brasil central, oeste baiano |
+| **Tropical litorâneo** | Bem distribuída, mais forte no outono e inverno no Nordeste | Alta | Costa, **Salvador** |
+| **Tropical de altitude** | Verão chuvoso | Mais amena, geada possível | Serras do Sudeste |
+| **Semiárido** | **Pouca e irregular**, menos de 800 mm | Alta; muita **evaporação**, pouca nuvem | Sertão |
+| **Subtropical** | Bem distribuída, sem estação seca | Inverno frio, grande amplitude | Sul |
+
+## Por que o sertão é seco
+Não é falta total de chuva: é **irregularidade** com **evaporação** alta. Contribuem:
+- massas de ar que chegam sem umidade;
+- **Planalto da Borborema** e outras serras, que retêm parte da umidade no litoral;
+- **El Niño**, que agrava a seca;
+- posição da **Zona de Convergência Intertropical**.
+
+**Seca** é fenômeno natural. **Fome e falta d'água** têm causa política: concentração de terra e água, a "**indústria da seca**".
+
+## Brisa: caiu em 2023
+A **terra** aquece e esfria **mais rápido** que a **água**.
+- **Dia:** terra mais quente, ar sobe, pressão baixa. O vento vem **do mar para a terra**: brisa **marítima**.
+- **Noite:** terra esfria antes, o mar fica mais quente. O vento vai **da terra para o mar**: brisa **terrestre**.
+
+A causa é a **diferença de temperatura** entre as superfícies. As **monções**, na Ásia, seguem a mesma lógica, em escala de estações.
+
+## Massas de ar
+
+| Massa | Origem | Efeito |
+|---|---|---|
+| mEc | Amazônia | Quente e **úmida**, apesar de continental |
+| mEa | Atlântico norte | Quente e úmida, litoral norte |
+| mTa | Atlântico sul | Quente e úmida, chuva no litoral |
+| mTc | Chaco | Quente e **seca** |
+| mPa | Sul do Atlântico | **Fria** e úmida; friagem, geada, chuva no litoral do Nordeste |
+
+**Rios voadores:** umidade da Amazônia levada ao Centro-Sul. Desmatar lá reduz chuva aqui.
+
+## Mudanças climáticas
+Gases: **CO₂** (combustível fóssil, desmatamento), **metano** (gado, arroz, lixo), óxido nitroso (fertilizante).
+- **Protocolo de Kyoto (1997):** metas só para países ricos.
+- **Acordo de Paris (2015):** metas de **todos**, definidas por cada país (NDC).
+- **COP30, Belém, novembro de 2025.** **COP31, Antália (Turquia), novembro de 2026**, terminou **sem a decisão política final**, travada por divergências sobre combustíveis fósseis e financiamento.
+
+> **T**empo muda no dia. **C**lima se mede em décadas. "Hoje o clima está frio" está errado: é o **tempo**.
+`,[
+['Durante a noite, no litoral, a brisa costuma soprar da terra para o mar porque',['a terra perde calor mais rapidamente que a água.','a água perde calor mais rapidamente que a terra.','as marés empurram o ar.','a rotação da Terra cessa à noite.','as ondas aquecem a areia.'],'À noite o ar sobre o mar fica mais quente e sobe; o ar da terra ocupa o lugar.'],
+['Clima com verões chuvosos e invernos secos, com médias térmicas elevadas, é o',['tropical.','subtropical.','semiárido.','equatorial.','temperado.'],'A alternância entre estação chuvosa e seca define o tropical típico.']]);
+
+aula('geo-5',String.raw`
+## Rios da Bahia: caiu em 2023 com mapa
+A questão descreveu dois rios e pediu que fossem localizados. Aprenda **nascente, percurso e foz**.
+
+| Rio | Nascente | Foz | Para reconhecer |
+|---|---|---|---|
+| **Paraguaçu** | Chapada Diamantina (Barra da Estiva) | Baía de Todos-os-Santos | **Maior rio inteiramente baiano**; barragem **Pedra do Cavalo**, que abastece Salvador e Feira; passa por Cachoeira |
+| **de Contas** | Serra da Tromba (Piatã) | **Itacaré** | Corta o sul; Jequié, Costa do Cacau |
+| **Itapicuru** | Norte da Chapada | Conde, litoral norte | Semiárido; rio mais ao norte dos três |
+| **Jequitinhonha** | Serro (MG) | Belmonte | Vem de Minas |
+| **Pardo** | Minas Gerais | Canavieiras | Vizinho do Jequitinhonha |
+| **São Francisco** | Serra da Canastra (MG) | Divisa AL/SE | Atravessa o oeste e o norte; Sobradinho |
+| **Vaza-Barris** | Uauá | Sergipe | **Canudos** |
+
+**De norte para sul, no litoral:** Itapicuru → Paraguaçu → de Contas → Pardo → Jequitinhonha.
+
+**Rio São Francisco.** O "rio da integração nacional". Afluentes baianos: Grande, Corrente, Paramirim, Verde. A **transposição** leva água a PE, PB, CE e RN.
+
+## Oeste da Bahia: outro favorito
+Desde os anos 1980, a soja, o algodão e o milho ocuparam o Cerrado baiano. O que permitiu: **relevo plano**, água, **correção do solo**, tecnologia da Embrapa, terras baratas e migrantes do Sul. É a **expansão da fronteira agrícola**, parte do **Matopiba**.
+
+Cidades: **Barreiras, Luís Eduardo Magalhães, São Desidério, Formosa do Rio Preto**. A Bahia é o **2º maior produtor de algodão** do país.
+
+**Conflitos:** grilagem, disputa por água, pressão sobre comunidades de **fecho de pasto**.
+
+## Outras regiões econômicas
+- **Vale do São Francisco (Juazeiro):** manga, uva e vinho por irrigação, com exportação por Petrolina.
+- **Sul:** cacau pelo sistema **cabruca**, à sombra da mata. A **vassoura-de-bruxa** arrasou a produção a partir de 1989. Hoje há chocolate fino.
+- **Extremo sul:** eucalipto e celulose, Costa do Descobrimento.
+- **Recôncavo:** fumo, mandioca, petróleo.
+- **Sudoeste:** café em **Vitória da Conquista** e Barra do Choça; magnesita em Brumado.
+- **RMS:** Polo de Camaçari, onde a **BYD** instalou fábrica de carros elétricos no lugar da Ford; porto de **Aratu**; refinaria de Mataripe.
+- **Mineração:** ouro (Jacobina), cobre (Jaguarari), níquel (Itagibá), vanádio (Maracás), urânio (Caetité), ferro (Caetité).
+
+**Infraestrutura em pauta:** **Fiol**, ferrovia de Integração Oeste-Leste, e **Porto Sul**, em Ilhéus.
+
+## População
+- Censo 2022: **14,1 milhões**. Pardos 57,3%, pretos 22,4%: cerca de **80% negra**.
+- Maior número de **quilombolas** do país (cerca de 397 mil) e a segunda maior população **indígena**.
+- Maiores cidades: Salvador (2,4 milhões), **Feira de Santana**, Vitória da Conquista, Camaçari, Juazeiro.
+
+**27 Territórios de Identidade** orientam o planejamento estadual.
+
+> **Paraguaçu** termina na **Baía de Todos-os-Santos**. **Contas** termina em **Itacaré**. Se a descrição fala em abastecer Salvador, é o Paraguaçu.
+`,[
+['Rio de curso inteiramente baiano, que nasce na Chapada Diamantina, passa por Cachoeira e deságua na Baía de Todos-os-Santos. Trata-se do rio',['Paraguaçu.','de Contas.','Itapicuru.','Jequitinhonha.','São Francisco.'],'A barragem de Pedra do Cavalo, nesse rio, abastece Salvador e Feira de Santana.'],
+['O crescimento da área agrícola do oeste baiano nas últimas décadas está ligado',['ao avanço da produção de grãos e algodão sobre o Cerrado.','à recuperação das lavouras de cacau.','à expansão da cana no Recôncavo.','à pesca industrial.','à vitivinicultura irrigada no litoral.'],'É a fronteira agrícola do Matopiba, com destaque para Barreiras e Luís Eduardo Magalhães.'],
+['O rio de Contas deságua no oceano Atlântico na cidade de',['Itacaré.','Belmonte.','Salvador.','Canavieiras.','Conde.'],'Ele nasce na Chapada Diamantina e corta o sul do estado até Itacaré.']]);
+
+aula('atu-0',String.raw`
+## Atenção ao que a prova realmente pergunta
+O edital fala em globalização, cultura e tecnologia. Em 2023, porém, várias das 8 questões foram sobre **notícias dos meses anteriores**: prêmio musical, compra de rede social, polêmica da Copa, festival em Salvador, refugiados. **Conceito sozinho não basta.** Reserve 10 minutos por dia para notícias e estude o tema "Fatos recentes".
+
+## As fases da globalização
+1. **Grandes navegações** (séc. XV–XVI): o comércio liga continentes.
+2. **Revoluções industriais** (séc. XVIII–XIX): imperialismo, busca de matéria-prima.
+3. **Pós-1945:** ONU, FMI, Banco Mundial, multinacionais.
+4. **Pós-1989:** fim da Guerra Fria, internet, capital financeiro.
+
+Desde a pandemia, fala-se em **desglobalização** ou reorganização: países trazem fábricas para perto (*nearshoring*) e aumentam tarifas.
+
+## Tudo circula, inclusive doença
+O avião leva uma pessoa a qualquer continente em um dia. Por isso, epidemias se espalham rápido: **Covid-19** (pandemia declarada em março de 2020) e **mpox** (emergência em 2022 e 2024). A causa cobrada é a **mobilidade** global, não a "falta de medicina" nem o tamanho da população. Em maio de 2025, a OMS aprovou o **Acordo de Pandemias**.
+
+## Comércio do Brasil
+- **Principais parceiros:** **China**, em primeiro desde 2009, **Estados Unidos** e **Argentina**; em bloco, a **União Europeia**.
+- **Vendemos:** soja, petróleo, minério de ferro, carne, café, açúcar, celulose.
+- **Compramos:** fertilizantes, máquinas, eletrônicos, combustíveis, remédios.
+- Exportar **commodity** e importar tecnologia mostra a posição do país na divisão internacional do trabalho.
+
+## Blocos e grupos
+
+| Sigla | O que é |
+|---|---|
+| **Mercosul** | União aduaneira: Argentina, Brasil, Paraguai, Uruguai e, desde 2024, **Bolívia**; Venezuela suspensa |
+| **União Europeia** | 27 países; mercado comum e, em 21 deles, o **euro** |
+| **USMCA** | EUA, México e Canadá |
+| **BRICS** | Grupo político: Brasil, Rússia, Índia, China, África do Sul e, desde 2024–25, Egito, Etiópia, Irã, Emirados e Indonésia |
+| **G20** | Maiores economias; o Brasil presidiu em 2024 |
+| **OTAN** | Aliança **militar** |
+
+**Etapas de integração:** zona de livre comércio → união aduaneira (tarifa externa comum) → mercado comum (circulam pessoas e capital) → união econômica e monetária.
+
+**Acordo Mercosul–União Europeia:** a parte comercial passou a ser aplicada **provisoriamente em 1º de maio de 2026**, com redução gradual de tarifas. A aprovação final europeia ainda dependia do Parlamento e da análise do Tribunal de Justiça do bloco.
+
+## Refugiado não é o mesmo que migrante
+
+| Termo | Quem é |
+|---|---|
+| **Refugiado** | Sai por **perseguição**, guerra ou violação grave de direitos |
+| **Migrante** | Muda por trabalho, estudo, família |
+| **Deslocado interno** | Fugiu, mas **não cruzou** a fronteira |
+| **Asilado** | Perseguição **política**; decisão do Estado |
+
+- No fim de 2025 havia cerca de **118 milhões** de deslocados à força e **41,6 milhões** de refugiados, segundo o ACNUR.
+- A maioria vive em **países vizinhos**, de renda baixa ou média, e não na Europa ou nos EUA.
+- Origens principais: Venezuela, Síria, Afeganistão, Ucrânia, Sudão.
+- **Brasil:** cerca de **165 mil** refugiados reconhecidos. **Venezuelanos** entram por **Roraima** (Operação Acolhida). O país criou visto humanitário para **afegãos** e **haitianos**.
+- Regras europeias mais duras desviam parte do fluxo para países do **Sul**.
+
+> Se a alternativa diz que os fluxos migratórios **diminuíram muito** ou que os países ricos recebem **a maioria** dos refugiados, desconfie.
+`,[
+['Considera-se refugiada a pessoa que',['deixa seu país por fundado temor de perseguição ou grave violação de direitos.','muda de país em busca de emprego e de melhores salários para a família.','viaja a estudo por tempo determinado.','retorna ao país de origem por vontade própria.','trabalha para empresa multinacional no exterior.'],'O refúgio protege quem foge de perseguição, conflito ou violação generalizada de direitos.'],
+['Entre os principais parceiros comerciais do Brasil estão',['China, Estados Unidos e Argentina.','Rússia, Cuba e Bolívia.','Austrália, Noruega e Egito.','Nigéria, Canadá e Peru.','Japão, Haiti e Portugal.'],'A China lidera desde 2009. Estados Unidos e Argentina seguem entre os maiores.'],
+['A rápida difusão mundial de novas doenças nas últimas décadas relaciona-se principalmente',['à intensa circulação de pessoas e mercadorias.','ao isolamento comercial entre os países mais ricos.','à redução do transporte aéreo.','ao fim das vacinas.','à imunidade dos países ricos.'],'A globalização encurta distâncias e acelera também a transmissão.']]);
+
+aula('atu-1',String.raw`
+## Cultura cobrada como notícia
+Em 2023 caíram o **Grammy Latino de Liniker**, primeira artista trans a vencer o prêmio, e o **Afropunk Bahia**, festival de cultura negra em Salvador. Repare no padrão: **representatividade** e **Bahia**. Acompanhe prêmios, festivais e datas nesses dois temas.
+
+## Representatividade
+É a presença de grupos antes excluídos em espaços de poder, arte e mídia. Conceitos ligados:
+- **Lugar de fala:** reconhecer a partir de que posição social cada um fala.
+- **Protagonismo:** contar a própria história.
+- **Apropriação cultural:** uso de símbolos de um grupo sem reconhecimento.
+- **Colorismo:** discriminação maior contra tons de pele mais escuros.
+- **Interseccionalidade:** opressões que se somam, como raça, gênero e classe. Uma **mulher negra** vive as duas.
+
+**Orientação sexual** é por quem se sente atração. **Identidade de gênero** é como a pessoa se reconhece. **Trans** é quem não se identifica com o gênero atribuído ao nascer; **cis**, quem se identifica.
+
+## Patrimônio: material e imaterial
+
+| Tipo | Exemplos na Bahia |
+|---|---|
+| **Material** | **Centro Histórico de Salvador** (Patrimônio Mundial da Unesco, 1985), Costa do Descobrimento, Cachoeira |
+| **Imaterial** | Samba de roda do Recôncavo e **roda de capoeira** (Unesco), ofício das baianas de acarajé, Festa do Bonfim, Bembé do Mercado |
+
+**Tombamento** protege bem material. **Registro** protege bem imaterial. Órgãos: **Iphan** (federal) e **Ipac** (Bahia).
+
+## Cultura negra na Bahia
+- **Ilê Aiyê (1974):** primeiro bloco afro do Brasil. **Olodum (1979)**, **Filhos de Gandhy (1949)**.
+- **Terreiro da Casa Branca:** primeiro terreiro tombado no país. **Mãe Menininha do Gantois**, **Mãe Stella de Oxóssi**.
+- **Afropunk Brasil:** edição de 2026 nos dias 7 e 8 de novembro, no Parque de Exposições de Salvador.
+- **Novembro Negro** e o **20 de novembro**, feriado **nacional** desde a Lei 14.759/2023.
+
+## Povos e comunidades tradicionais
+Indígenas, quilombolas, ribeirinhos, ciganos, pescadores, povos de terreiro, fundo e fecho de pasto. O Brasil tem 391 etnias e 295 línguas indígenas, segundo o Censo 2022.
+
+**Marco temporal:** tese de que só valeriam terras ocupadas em 5/10/1988. O STF a rejeitou em 2023; o Congresso aprovou lei em sentido contrário, e a disputa prosseguiu.
+
+## Intolerância religiosa
+Religiões de matriz africana são as mais atacadas. Impedir culto ou invadir terreiro é **crime** (Lei 7.716, art. 20, § 2º-B). **21 de janeiro** é o Dia Nacional de Combate à Intolerância Religiosa, em memória da baiana **Mãe Gilda**.
+
+> **Tolerar** é aguentar. **Respeitar** é reconhecer o direito do outro. A lei protege o respeito.
+`,[
+['O registro como patrimônio cultural imaterial aplica-se a bens como',['saberes, celebrações e formas de expressão.','prédios, monumentos e conjuntos urbanos.','obras de arte em museus.','sítios arqueológicos.','moedas e documentos antigos.'],'Bens imateriais são práticas vivas, como a roda de capoeira e o ofício das baianas.'],
+['O conceito de interseccionalidade refere-se',['à combinação de formas de discriminação que atingem a mesma pessoa.','à mistura de ritmos musicais.','à fusão das áreas urbanas de duas ou mais cidades vizinhas.','ao cruzamento de dados em redes sociais.','à política de fronteiras abertas.'],'Raça, gênero e classe podem atuar juntos, como no caso de mulheres negras.'],
+['Fundado em Salvador em 1974, é considerado o primeiro bloco afro do Brasil:',['Ilê Aiyê.','Olodum.','Filhos de Gandhy.','Timbalada.','Ara Ketu.'],'O Ilê Aiyê nasceu no Curuzu, na Liberdade. Os Filhos de Gandhy são um afoxé, de 1949.']]);
+
+aula('atu-2',String.raw`
+## Tecnologia cobrada como comportamento
+A prova não pede termo técnico. Pede **efeito social**. Em 2023 caíram o "**telefone burro**" e a **compra do Twitter por Elon Musk**, seguida de demissões em massa.
+
+**Telefone burro** (*dumbphone*): aparelho simples, parecido com os do fim dos anos 1990, que liga, manda SMS e tem poucos recursos. Jovens o adotam para fugir do excesso de telas. Ele **não** serve só para ligação.
+
+## Grandes empresas
+
+| Empresa | Dona de |
+|---|---|
+| **Alphabet** | Google, YouTube, Android |
+| **Meta** | Facebook, Instagram, **WhatsApp** |
+| **X** | O antigo Twitter, comprado por Elon Musk em outubro de 2022 |
+| **ByteDance** | TikTok (chinesa) |
+| **OpenAI** | ChatGPT |
+| **Nvidia** | Chips usados em inteligência artificial |
+
+São chamadas de **big techs**. O debate gira em torno de monopólio, dados pessoais e responsabilidade pelo que circula.
+
+## Responsabilidade das plataformas
+O **Marco Civil** (art. 19) dizia que a rede só respondia pelo conteúdo do usuário se descumprisse **ordem judicial**. Em **junho de 2025**, o **STF** considerou a regra parcialmente inconstitucional e ampliou a responsabilidade, inclusive após **notificação**, em casos de crime e ato ilícito. Para crimes contra a honra, a regra da ordem judicial foi mantida.
+
+Em 2024, o **X** ficou suspenso no Brasil por mais de um mês por não indicar representante legal.
+
+## Inteligência artificial
+- **IA generativa** cria texto, imagem, som e vídeo a partir de dados.
+- **Alucinação:** a IA afirma com segurança algo falso.
+- **Viés algorítmico:** repete preconceitos dos dados. No reconhecimento facial, erra mais com **pessoas negras**.
+- **Riscos:** deepfake em eleição e em golpes, desemprego, direito autoral, consumo de água e energia.
+- **Marco legal da IA (PL 2.338/2023):** aprovado no Senado em 2024. Na Câmara, a votação foi **adiada para 2027**. Até dezembro de 2026, **não era lei**.
+
+## Crianças, escola e telas
+- **Lei 15.100/2025:** proíbe o uso de celular por estudantes na educação básica durante aula, recreio e intervalos, com exceções pedagógicas, de saúde e acessibilidade.
+- **ECA Digital (Lei 15.211/2025):** verificação de idade, supervisão dos pais, limites a conteúdo e publicidade.
+- **Cyberbullying** é crime desde a Lei 14.811/2024.
+
+## Crimes digitais e golpes
+- **Lei Carolina Dieckmann (12.737/2012):** invasão de dispositivo.
+- **Phishing**, falso boleto, clonagem de WhatsApp, falsa central.
+- **Pix:** criado pelo Banco Central em 2020; o **MED** é o mecanismo para tentar recuperar valor de fraude.
+
+## Inclusão digital
+Quase 9 em cada 10 brasileiros usam internet, mas muitos só pelo **celular** e com pacote limitado. A exclusão pesa mais sobre **idosos, pobres e zona rural**. **5G:** alta velocidade e baixa demora, base para internet das coisas.
+
+> Cuidado com o tempo verbal da questão. "O projeto **prevê**" não é "a lei **determina**".
+`,[
+['A expressão "bolha de filtro", usada no debate sobre redes sociais, designa',['a tendência de o usuário receber só conteúdos parecidos com suas preferências.','a proteção contra vírus de computador.','o bloqueio de sites considerados perigosos, feito pelo provedor de acesso.','a compressão de imagens para envio.','a rede interna de uma empresa.'],'O algoritmo seleciona o que confirma interesses anteriores e reduz o contato com ideias diferentes.'],
+['Assinale o risco diretamente associado ao uso de "deepfakes".',['Divulgação de vídeos falsos com aparência real.','Queda da velocidade da internet.','Perda do sinal de GPS.','Aumento do preço de celulares.','Fim das redes sociais.'],'Deepfake usa IA para simular rosto e voz, o que favorece golpes e desinformação.'],
+['A rede social Twitter, comprada em 2022 por Elon Musk, passou a chamar-se',['X.','Meta.','Threads.','Bluesky.','Alphabet.'],'O nome mudou em julho de 2023.']]);
+
+novoTema('atu',{t:'Fatos recentes: Bahia, Brasil e mundo',r:String.raw`
+**Por que este tema existe:** em 2023, cinco das oito questões de Atualidades dependiam de notícia dos meses anteriores à prova.
+
+| Quando | Fato |
+|---|---|
+| Mar/2025 | *Ainda Estou Aqui* ganha o Oscar de filme internacional, o primeiro do Brasil |
+| Mai/2025 | **Leão XIV**, nascido nos EUA, é eleito papa |
+| Nov/2025 | **COP30** em **Belém** |
+| Jan/2026 | EUA atacam a **Venezuela** e capturam Nicolás Maduro |
+| Fev/2026 | EUA e Israel entram em guerra com o **Irã**; crise no **Estreito de Ormuz** |
+| Mai/2026 | Acordo **Mercosul–União Europeia** passa a ser aplicado provisoriamente |
+| Jul/2026 | **Espanha** vence a Copa do Mundo, 1 a 0 na Argentina |
+| Out/2026 | **Navi Pillay** recebe o Nobel da Paz; **Lula** é reeleito |
+| Nov/2026 | **COP31** em Antália termina sem decisão política final |
+
+**Bahia:** Jerônimo Rodrigues foi reeleito governador no primeiro turno de 2026, com 55,80% dos votos válidos.
+
+> Esta lista foi fechada em **27/12/2026**. A prova cobrará também o que vier depois: acompanhe as notícias até a véspera.
+`,c:[
+['Quem ganhou a Copa do Mundo de 2026?','A Espanha, com 1 a 0 sobre a Argentina na prorrogação. Foi o segundo título.'],
+['Onde foi a COP30?','Em Belém, no Pará, em novembro de 2025.'],
+['O que mudou no comércio exterior em 1º de maio de 2026?','Começou a aplicação provisória do acordo comercial entre Mercosul e União Europeia.'],
+['Por que o Estreito de Ormuz é estratégico?','Por ali passa grande parte do petróleo exportado pelo Golfo Pérsico.']],q:[
+['A COP30, conferência da ONU sobre mudanças climáticas realizada em novembro de 2025, teve como sede a cidade brasileira de',['Belém.','Manaus.','Salvador.','Brasília.','Rio de Janeiro.'],'Foi a primeira COP do clima na Amazônia.'],
+['A final da Copa do Mundo de Futebol Masculino de 2026 foi vencida pela seleção da',['Espanha.','Argentina.','França.','Alemanha.','Noruega.'],'A Espanha venceu a Argentina por 1 a 0 na prorrogação, em 19 de julho de 2026.'],
+['Em 2026, conflitos no Oriente Médio afetaram a navegação em uma passagem estratégica para o comércio mundial de petróleo, situada entre o Irã e a península Arábica. Trata-se do Estreito de',['Ormuz.','Gibraltar.','Bering.','Magalhães.','Malaca.'],'Ormuz liga o Golfo Pérsico ao Golfo de Omã.'],
+['O Prêmio Nobel da Paz de 2026 foi concedido a',['Navi Pillay.','María Corina Machado.','Malala Yousafzai.','Greta Thunberg.','António Guterres.'],'A jurista sul-africana foi alta comissária da ONU para direitos humanos. María Corina Machado venceu em 2025.'],
+['Sobre o acordo comercial entre Mercosul e União Europeia, é correto afirmar que, em 2026,',['começou a ser aplicado provisoriamente, com redução gradual de tarifas.','foi cancelado pelos países do Mercosul.','criou uma moeda única entre os blocos.','eliminou todas as tarifas no primeiro dia.','passou a permitir a livre moradia entre os países.'],'A aplicação provisória começou em 1º de maio. A redução é por etapas e trata de comércio, não de moeda ou moradia.']]});
+aula('atu-3',String.raw`
+## Brasil: política
+- **Eleições de 2026:** segundo turno em 25 de outubro. **Lula (PT)** venceu **Flávio Bolsonaro (PL)** por 51,79% a 48,21% dos votos válidos, segundo o TSE. É o quarto mandato, algo inédito. Vice: Geraldo Alckmin.
+- **Bolsonaro:** condenado em setembro de 2025 pela Primeira Turma do STF por tentativa de golpe de Estado e crimes ligados.
+- **Emendas constitucionais recentes:** EC 141 (jornada de até 40 horas e dois dias de descanso, em etapas) e EC 142 (segurança pública), ambas de 2026. Estão nas matérias de Direito.
+- **Congresso e STF:** tensão sobre emendas parlamentares e sobre os limites entre os Poderes.
+
+## Brasil: economia e sociedade
+- **Tarifaço:** em 2025, os EUA impuseram sobretaxa a produtos brasileiros; parte foi retirada depois, em negociações.
+- **Imposto de Renda:** isenção para quem ganha até **R$ 5 mil** por mês, desde janeiro de 2026.
+- **Reforma tributária sobre o consumo:** cria **CBS** (federal) e **IBS** (estados e municípios); a transição vai até 2033.
+- **Censo 2022:** 203 milhões de habitantes, mais idosos, pardos como maior grupo.
+- **Copa do Mundo Feminina de 2027** será no **Brasil**, e **Salvador** está entre as sedes.
+
+## Bahia
+- **Jerônimo Rodrigues (PT)** reeleito; **ACM Neto (União Brasil)** ficou em segundo.
+- **BYD** em Camaçari: carros elétricos.
+- **Ponte Salvador–Itaparica:** projeto de grande porte em debate há anos.
+- **Afropunk Brasil 2026**, em 7 e 8 de novembro.
+- **Segurança:** reconhecimento facial, câmeras corporais e letalidade policial são temas constantes.
+
+## Mundo: conflitos
+
+| Conflito | O essencial |
+|---|---|
+| **Rússia x Ucrânia** | Invasão russa em 24/02/2022; disputa por território e pela aproximação da Ucrânia com o Ocidente |
+| **Israel x Hamas** | Ataque do Hamas em 07/10/2023; ofensiva em **Gaza**, crise humanitária; cessar-fogo em outubro de 2025 |
+| **EUA e Israel x Irã** | Guerra iniciada em 28/02/2026; trégua em abril, novos ataques até julho, negociações |
+| **Venezuela** | Ação militar dos EUA em 03/01/2026, com captura de Maduro; debate sobre **soberania** |
+| **Sudão** | Guerra civil desde 2023; uma das maiores crises de deslocamento |
+
+## Por que Ormuz mexe no preço do seu combustível
+Pelo estreito passa cerca de um quinto do petróleo consumido no mundo. Se a passagem fecha, a oferta cai, o preço sobe, e o frete encarece alimentos no Brasil.
+
+## Cultura, ciência e esporte
+- **Oscar 2026:** *O Agente Secreto*, de Kleber Mendonça Filho, teve quatro indicações e não venceu; o filme internacional foi o norueguês *Valor Sentimental*.
+- **Grammy Latino 2026:** Anitta venceu o primeiro da carreira, em álbum de pop contemporâneo em língua portuguesa; Leci Brandão, em samba/pagode; Urias, Criolo e Emicida também foram premiados.
+- **Nobel da Paz:** 2025, **María Corina Machado** (Venezuela); 2026, **Navi Pillay** (África do Sul).
+- **Copa 2026:** sede tripla (EUA, México e Canadá), 48 seleções. O Brasil caiu nas oitavas para a **Noruega**.
+
+## Como estudar atualidades em 10 minutos por dia
+1. Leia a capa de um portal nacional e um baiano.
+2. Escolha **um** fato e escreva: o quê, quem, onde, por quê, consequência.
+3. Uma vez por semana, releia as sete anotações.
+4. Nos três meses antes da prova, dobre o tempo. É a janela que a banca mais usa.
+
+> A banca pergunta o **fato central** da notícia, não o detalhe. Saiba o nome, o lugar e o motivo.
+`,[
+['A guerra entre Rússia e Ucrânia, iniciada em fevereiro de 2022 com a invasão russa, tem entre seus motivos',['a oposição russa à aproximação da Ucrânia com o Ocidente.','a disputa pelo Canal do Panamá.','a independência da Escócia.','a recusa da Ucrânia em deixar a União Europeia, que integrava.','o controle do Estreito de Ormuz.'],'A Rússia rejeita a expansão da influência da OTAN na região e reivindica territórios ucranianos.'],
+['A Copa do Mundo Feminina de Futebol de 2027 terá como país-sede',['o Brasil.','a Austrália.','a França.','os Estados Unidos.','o Japão.'],'O Brasil foi escolhido pela FIFA em 2024, e Salvador está entre as cidades-sede.']]);
+
+;
+aula('inf-0',String.raw`
+## O que a prova de 2023 cobrou
+Uma questão de lista em vários níveis no Writer e uma de atalho no Word. A FCC informa a versão e quer o **caminho exato**. Abra o programa e faça uma vez: ajuda mais que decorar. O LibreOffice é gratuito.
+
+## Listas em vários níveis
+Depois de criar a lista (marcadores ou numeração):
+- **Enter:** novo item no mesmo nível.
+- **Tab:** **desce** um nível (1 → 1.1).
+- **Shift + Tab:** **sobe** um nível.
+- **Enter** duas vezes: sai da lista.
+- **Shift + Enter:** quebra a linha sem criar item.
+
+Vale no Writer e no Word.
+
+## Guias do Word
+
+| Guia | O que tem |
+|---|---|
+| **Página Inicial** | Fonte, parágrafo, estilos, pincel de formatação, localizar |
+| **Inserir** | Tabela, imagem, link, cabeçalho, número de página, símbolo |
+| **Design** | Temas, marca-d'água, cor e borda da página |
+| **Layout** | Margens, orientação, tamanho, colunas, quebras |
+| **Referências** | Sumário, nota de rodapé, citação, legenda, índice |
+| **Correspondências** | Mala direta, etiquetas |
+| **Revisão** | Ortografia, comentários, controlar alterações, comparar |
+| **Exibir** | Modos, régua, zoom, macros |
+
+**Marca-d'água** fica em **Design**, não em Inserir. **Sumário** fica em **Referências**.
+
+## Menus do Writer
+O LibreOffice usa **menus**: Arquivo, Editar, Exibir, Inserir, Formatar, Estilos, Tabela, Formulário, Ferramentas.
+- **Ferramentas:** ortografia, contagem de palavras, autocorreção.
+- **Formatar:** caractere, parágrafo, marcadores e numeração, estilo de página.
+- **Arquivo → Exportar como PDF.**
+
+## Atalhos que valem nos dois
+**Ctrl + Z** desfaz. **Ctrl + C, X, V.** **Ctrl + Home / End:** início e fim do documento. **F7:** ortografia. **Ctrl + Enter:** nova página. **Alt + F4:** fecha a **janela** do programa. Se já salvou, fecha direto; se não, pergunta.
+
+**Só no Word:** **F12** (Salvar como), **Shift + F3** (alterna maiúsculas e minúsculas), **Ctrl + F4** ou **Ctrl + W** (fecha só o documento).
+
+## Alinhamento e espaçamento
+Alinhado à esquerda, centralizado, à direita, **justificado**. Recuo: distância do parágrafo até a margem. Entrelinha: espaço entre linhas. **Quebra de texto** define como a imagem convive com o texto.
+
+## Selecionar com o teclado
+**Shift + setas:** letra a letra. **Ctrl + Shift + setas:** palavra a palavra. **Ctrl + clique:** frase inteira, no Word. **Alt + arrastar:** bloco vertical.
+
+> **Tab** desce, **Shift + Tab** sobe. Serve também para andar entre as células de uma tabela. Na última célula, Tab cria **nova linha**.
+`,[
+['No LibreOffice Writer, com o cursor no início de um item de lista numerada, para voltar um nível deve-se pressionar',['Shift + Tab.','Tab.','Ctrl + Tab.','Alt + Tab.','Enter.'],'Tab rebaixa o item; Shift + Tab o promove.'],
+['No Microsoft Word em português, o recurso Sumário Automático encontra-se na guia',['Referências.','Inserir.','Layout.','Revisão.','Exibir.'],'O sumário usa os estilos de título e fica em Referências.']]);
+
+aula('inf-1',String.raw`
+## Leia a fórmula em voz alta
+**=SOMA(B2:B5)/MÉDIA(C2:C5)** quer dizer: some de B2 **até** B5 e divida pela média de C2 **até** C5.
+
+**Exemplo.** B2 a B5: 10, 20, 30, 40. C2 a C5: 5, 5, 10, 20.
+- SOMA = 100. MÉDIA = 40/4 = 10. Resultado: **10**.
+
+Erros que a banca planta:
+- ponto e vírgula no lugar de dois-pontos: só usa as duas células;
+- vírgula ou dois pontinhos seguidos (..): não formam intervalo no Excel em português;
+- SOMA com todos os termos somados à mão: dá certo na SOMA, mas dentro da **MÉDIA** vira média de **um** número.
+
+## Texto para Colunas: caiu em 2023
+Se uma célula tem "Ana;Silva;Soldado", você separa em três colunas assim:
+1. Selecione a célula ou a coluna.
+2. Menu **Dados → Texto para colunas** (Calc e Excel).
+3. Escolha o **separador**: vírgula, ponto e vírgula, espaço, tabulação.
+4. Confirme.
+
+**No menu Dados** também ficam: **Classificar**, **Filtro** (AutoFiltro), **Validação**, **Subtotais**, **Tabela dinâmica** (no Calc).
+**Atingir meta** fica em **Ferramentas** no Calc e em **Dados → Teste de Hipóteses** no Excel. Ele acha o valor de entrada que produz o resultado desejado.
+
+## Referências na prática
+Em D2 está **=B2*C2**. Arrastando para baixo, D3 vira =B3*C3.
+Se a taxa está em F1, use **=B2*$F$1**. Ao arrastar, F1 não muda. **F4** alterna os cifrões.
+
+| Copiou de D2 para E4 | Vira |
+|---|---|
+| =A1 | =B3 |
+| =$A1 | =$A3 |
+| =A$1 | =B$1 |
+| =$A$1 | =$A$1 |
+
+## Função SE e companhia
+- **=SE(B2>=60;"Apto";"Inapto")**
+- **Com duas condições:** =SE(E(B2>=60;C2>=60);"Apto";"Inapto"). **E** exige todas; **OU**, uma.
+- **=CONT.SE(B2:B50;">=60")** conta aprovados. O critério vai entre aspas.
+- **=PROCV("Ana";A2:C20;3;0):** procura Ana na **primeira** coluna e devolve a 3ª. Zero ou FALSO é busca **exata**.
+- **=HOJE()** data; **=AGORA()** data e hora.
+- **=ARRED(3,146;2)** dá 3,15.
+
+## Ordem das contas
+=2+3*4^2 → 4² = 16; 3·16 = 48; +2 = **50**.
+=(2+3)*4 → **20**.
+
+## Alça de preenchimento
+É o quadradinho no canto da célula. Com "Jan", arrasta e continua Fev, Mar. Com 1 e 2 selecionados, continua 3, 4. Só com 1, repete 1 no Excel; no **Calc**, já vira 1, 2, 3.
+
+## Mais itens
+- **Linha** é número, **coluna** é letra. **Pasta de trabalho** é o arquivo; **planilha**, cada aba.
+- **Gráficos:** pizza (partes do todo), coluna (comparar), linha (evolução no tempo).
+- **Outra planilha:** Excel **=Plan2!A1**; Calc **=$Planilha2.A1**.
+- **#####:** coluna estreita, não é erro de conta.
+- **Mesclar e centralizar** junta células e mantém só o conteúdo da primeira.
+
+> **:** é "**até**". **;** é "**e**". Quem domina isso acerta boa parte das questões de planilha.
+`,[
+['Uma célula do Calc contém "Rua A;120;Centro". Para distribuir cada parte em uma coluna, usa-se',['Dados, opção Texto para colunas.','Formatar, opção Mesclar células.','Ferramentas, opção Atingir meta.','Editar, opção Preencher.','Inserir, opção Função.'],'Depois se escolhe o ponto e vírgula como separador.'],
+['A fórmula =B2*$F$1 está na célula C2. Copiada para C5, ela se torna',['=B5*$F$1','=B2*$F$1','=B5*$F$4','=E2*$F$1','=B5*F4'],'B2 é relativa e desce três linhas; $F$1 é absoluta.'],
+['As células A1, A2 e A3 contêm 4, 6 e 8. O resultado de =SOMA(A1;A3)/MÉDIA(A1:A3) é',['2','3','1','6','18'],'SOMA(A1;A3) = 4 + 8 = 12. MÉDIA = 6. 12/6 = 2.']]);
+
+aula('inf-2',String.raw`
+## Slide mestre: caiu em 2023
+É o **modelo** que controla os outros: fundo, fontes, cores, posição dos títulos, logotipo. Mudou no mestre, mudou em **todos** os slides ligados a ele.
+- **PowerPoint:** Exibir → **Slide Mestre**.
+- **Impress:** Exibir → **Slide mestre**.
+
+A banca oferece nomes inventados em inglês. O termo certo é o do programa em português.
+
+## Guias do PowerPoint
+
+| Guia | O que tem |
+|---|---|
+| Página Inicial | Novo slide, layout, fonte |
+| Inserir | Imagem, forma, vídeo, caixa de texto, número do slide |
+| Design | Temas, tamanho do slide |
+| **Transições** | Efeito entre slides |
+| **Animações** | Efeito nos objetos |
+| **Apresentação de Slides** | Iniciar, configurar, ocultar slide, testar intervalos |
+| Revisão | Ortografia, comentários |
+| Exibir | Modos, mestre, régua |
+
+## Termos que confundem
+- **Layout:** disposição de título e conteúdo **naquele** slide.
+- **Tema:** conjunto de cores, fontes e efeitos.
+- **Modelo (.potx):** arquivo pronto para começar outros.
+- **Slide mestre:** a regra por trás de todos.
+- **Slide oculto:** está no arquivo, mas não aparece na exibição.
+
+## Durante a apresentação
+- **Avançar:** clique, Enter, espaço, seta para a direita ou para baixo.
+- **Voltar:** seta para a esquerda, Page Up, Backspace.
+- **Ir a um slide:** digite o número e Enter.
+- **B** ou **E:** tela preta, conforme o idioma. **W** ou **C:** tela branca.
+- **Modo de exibição do apresentador:** quem fala vê anotações e o próximo slide; o público vê só o slide.
+
+## Impress
+Extensão **.odp**. Também abre e salva .pptx. **F5** inicia, **Shift + F5** começa do slide atual. Painel lateral com propriedades, transição, animação, **slides mestres**.
+
+## Boas práticas
+Pouco texto, letra grande, bom contraste. **Classificador de slides** é o modo para mudar a **ordem** vendo miniaturas.
+
+> **Transição** é a troca de slide. **Animação** é o movimento do objeto. Se a frase fala em "entre um slide e outro", é transição.
+`,[
+['No PowerPoint, o modo mais indicado para reorganizar a ordem dos slides por miniaturas é',['Classificação de Slides.','Slide Mestre.','Anotações.','Modo de Leitura.','Apresentação de Slides.'],'Ele mostra todos os slides em miniatura, que podem ser arrastados.'],
+['Um instrutor quer que cada tópico de um mesmo slide apareça só após um clique. Deve aplicar',['animação.','transição.','slide mestre.','tema.','layout.'],'O efeito é sobre objetos dentro do slide, não na passagem entre slides.']]);
+
+aula('inf-3',String.raw`
+## Programa travado: caiu em 2023
+Caminhos para o **Gerenciador de Tarefas**:
+- **Ctrl + Shift + Esc:** abre direto.
+- **Ctrl + Alt + Del:** abre uma tela com opções, entre elas o Gerenciador.
+- Botão **direito** no botão Iniciar → Gerenciador de Tarefas.
+
+Depois: selecione o programa e clique em **Finalizar tarefa**. O que não foi salvo se perde.
+
+**Não confunda** com o **Gerenciador de Dispositivos**, que trata de peças e drivers.
+
+## Prompt de Comando do Windows
+
+| Comando | Função |
+|---|---|
+| **ipconfig** | **Mostra** o endereço IP do computador na rede |
+| ipconfig /all | Mostra detalhes, inclusive o MAC |
+| ipconfig /release e /renew | Libera e **renova** o IP |
+| ping | Testa se outro computador responde |
+| dir | Lista arquivos |
+| cd | Muda de pasta |
+| md ou mkdir | Cria pasta |
+| del | Apaga arquivo |
+| cls | Limpa a tela |
+| tracert | Mostra o caminho até um site |
+
+**ipconfig** sozinho só **mostra**. E mostra o IP da **rede local**, não o público.
+
+## Linux: o par do Windows
+
+| Tarefa | Windows | Linux |
+|---|---|---|
+| Listar | dir | **ls** |
+| Criar pasta | md, mkdir | **mkdir** |
+| Remover arquivo | del | **rm** |
+| Copiar | copy | **cp** |
+| Mover ou renomear | move, ren | **mv** |
+| Limpar | cls | **clear** |
+| Ver a rede | ipconfig | **ifconfig**, ip addr |
+
+No Linux, **md** não é o comando padrão: a resposta é **mkdir**.
+
+**Outros do Linux:** **cat** (mostra o conteúdo), **grep** (procura texto), **sudo** (executa como administrador), **man** (manual), **pwd** (pasta atual), **chmod** (permissões), **chown** (dono), **kill** (encerra processo), **rm -r** (apaga pasta).
+
+**Permissões:** r (ler) = 4, w (escrever) = 2, x (executar) = 1. **chmod 754:** dono 7 (tudo), grupo 5 (lê e executa), outros 4 (só lê).
+
+## Pastas do Linux
+**/** é a raiz. **/home** usuários; **/etc** configurações; **/bin** programas básicos; **/dev** dispositivos; **/tmp** temporários; **/root** casa do administrador; **/var** registros.
+
+**Kernel** é o núcleo do sistema. **Shell** interpreta os comandos. **Distribuição** é o pacote completo.
+
+## Windows 10: ferramentas
+- **Configurações** (Win + I) e **Painel de Controle**.
+- **Limpeza de Disco:** apaga temporários.
+- **Desfragmentar:** reorganiza dados em **HD**; em SSD, o Windows faz otimização diferente.
+- **Windows Update**, **Windows Defender** (antivírus), **BitLocker** (criptografa o disco).
+- **Restauração do Sistema:** volta configurações, sem apagar documentos pessoais.
+- **Win + V:** histórico da área de transferência. **Win + Tab:** áreas de trabalho virtuais. **Win + R:** Executar.
+
+## Hardware e software
+**CPU** processa. **RAM** é rápida e **volátil**: apaga ao desligar. **HD e SSD** guardam. **ROM** guarda instruções de fábrica. **Sistema operacional** é software básico; Word é aplicativo.
+
+> **Alt + F4** fecha a janela atual. Na área de trabalho vazia, abre a opção de **desligar**.
+`,[
+['Para criar uma pasta chamada relatorios em um terminal Linux, digita-se',['mkdir relatorios','md relatorios','newfolder relatorios','cd relatorios','touch -d relatorios'],'mkdir vem de "make directory". O cd apenas muda de pasta.'],
+['No Prompt de Comando do Windows, para testar se um computador da rede responde, usa-se o comando',['ping','ipconfig','dir','cls','md'],'O ping envia pacotes e mede a resposta. O ipconfig só exibe a configuração de rede local.'],
+['No Windows 10, o atalho que abre diretamente o Gerenciador de Tarefas é',['Ctrl + Shift + Esc','Ctrl + Alt + Tab','Alt + F4','Win + E','Win + L'],'Ctrl + Alt + Del também leva a ele, mas por meio de uma tela com opções.']]);
+
+aula('inf-4',String.raw`
+## Explorador de Arquivos
+Abre com **Win + E**. Partes: barra de endereço, painel de navegação (à esquerda), acesso rápido, faixa de opções, campo de pesquisa.
+
+**Modos de exibição:** ícones, lista, **detalhes** (nome, data, tipo, tamanho). Em Detalhes, clicar no título da coluna **ordena**.
+
+## Selecionar vários itens
+- **Ctrl + clique:** escolhe itens **separados**.
+- **Shift + clique:** escolhe **do primeiro ao último**.
+- **Ctrl + A:** seleciona tudo (no Explorador é A, mesmo em português).
+
+## Copiar, mover, recortar
+**Copiar** mantém o original. **Recortar** só tira da origem **depois** de colar. Se você recorta e não cola, nada se perde.
+
+**Teste.** Arrasto um arquivo de C:\Provas para C:\Notas: **move**, porque é a mesma unidade. De C:\ para o pen drive E:\: **copia**.
+
+## Lixeira em detalhes
+- **Delete:** manda para a Lixeira.
+- **Shift + Delete:** apaga direto.
+- **Restaurar:** volta para o lugar de **origem**, não para a área de trabalho.
+- Tem tamanho máximo; quando enche, os itens mais **antigos** saem.
+- Não dá para abrir um arquivo dentro da Lixeira: primeiro restaure.
+
+## Nomes, caminhos e extensões
+**C:\Users\Ana\Documentos\edital.pdf:** unidade C:, pastas, nome *edital*, extensão *.pdf*.
+- Pode ter espaço e acento. Não pode ter barra, dois-pontos, asterisco, interrogação, aspas, < , > nem barra vertical.
+- Até 260 caracteres no caminho, por padrão.
+- Mudar a extensão no nome **não converte** o arquivo.
+
+| Tipo | Extensões |
+|---|---|
+| Texto | .txt, .docx, .odt, .pdf |
+| Planilha | .xlsx, .ods, .csv |
+| Imagem | .jpg, .png, .gif, .bmp |
+| Áudio | .mp3, .wav |
+| Vídeo | .mp4, .avi, .mkv |
+| Compactado | .zip, .rar, .7z |
+| Executável | .exe, .msi, .bat |
+
+## Curingas na busca
+O **asterisco** vale qualquer sequência: asterisco seguido de .pdf acha todos os PDF. A **interrogação** vale um caractere: prova?.docx acha prova1 e prova2.
+
+## Área de trabalho e barra de tarefas
+**Área de transferência:** onde fica o que foi copiado. **Barra de tarefas:** programas abertos e fixados. **Área de notificação:** relógio, rede, som.
+
+**Print Screen** copia a tela toda; **Alt + Print Screen**, só a janela ativa.
+
+## Tamanhos
+1 byte = 8 bits. KB → MB → GB → TB, sempre 1.024 vezes. Internet é medida em **bits** (Mbps); arquivo, em **bytes** (MB). 80 Mbps baixam cerca de 10 MB por segundo.
+
+> **Ctrl** escolhe a dedo. **Shift** pega em sequência.
+`,[
+['No Explorador de Arquivos, para selecionar arquivos não consecutivos, deve-se clicar neles com a tecla',['Ctrl pressionada.','Shift pressionada.','Alt pressionada.','Tab pressionada.','F2 pressionada.'],'Shift seleciona um intervalo contínuo.'],
+['Ao restaurar um arquivo da Lixeira do Windows, ele volta para',['a pasta em que estava antes de ser excluído.','a área de trabalho.','a pasta Documentos do usuário conectado.','a pasta Downloads.','o pen drive conectado.'],'A Lixeira guarda o local de origem de cada item.']]);
+
+aula('inf-5',String.raw`
+## Internet, intranet, extranet
+As três usam os mesmos protocolos (**TCP/IP**). Muda **quem acessa**:
+- **Internet:** todo mundo.
+- **Intranet:** só a organização. O funcionário pode acessar de casa por **VPN**.
+- **Extranet:** a organização e parceiros autorizados.
+
+Falsa ideia comum: intranet **não** precisa de internet para funcionar.
+
+## Endereço de um site
+**https://www.exemplo.ba.gov.br/concursos/edital.html**
+- **https:** protocolo com criptografia.
+- **exemplo.ba.gov.br:** domínio. **.gov** governo, **.br** Brasil, **.org** organizações, **.edu** ensino.
+- **/concursos/edital.html:** caminho.
+
+## IP e MAC
+**IP** identifica o aparelho na rede e pode mudar. **IPv4** (192.168.0.10) tem 32 bits; **IPv6**, 128. **DHCP** distribui IP automaticamente. **MAC** é o endereço de fábrica da placa.
+
+## Equipamentos
+**Modem** conecta ao provedor. **Roteador** liga redes e distribui o sinal. **Switch** liga computadores da mesma rede.
+
+**Tamanho da rede:** PAN (pessoal), LAN (local), MAN (cidade), WAN (longa distância). **Wi-Fi** é rede local sem fio.
+
+## Ameaças: a diferença que cai
+
+| Nome | Marca |
+|---|---|
+| **Vírus** | Precisa de um arquivo e de **execução** |
+| **Worm** | Copia-se **sozinho** pela rede |
+| **Trojan** | Disfarce de programa útil |
+| **Ransomware** | Criptografa e cobra resgate |
+| **Spyware** | Espiona |
+| **Keylogger** | Registra o que é digitado |
+| **Adware** | Anúncios |
+| **Rootkit** | Esconde o invasor |
+| **Botnet** | Rede de máquinas controladas |
+| **Phishing** | Engana a **pessoa**, com mensagem falsa |
+| **Pharming** | Desvia para site falso, mesmo com endereço certo |
+
+**Engenharia social:** explora a confiança. **DDoS:** derruba um serviço com excesso de acessos.
+
+## Proteção
+- **Antivírus** detecta programas maliciosos e precisa de atualização.
+- **Firewall** controla o que entra e sai.
+- **Backup:** completo; **incremental** (o que mudou desde o último backup de qualquer tipo); **diferencial** (desde o último completo).
+- **Regra 3-2-1:** três cópias, dois tipos de mídia, uma fora do local.
+- **Senha forte + segundo fator.**
+
+## Pilares da segurança
+**CIDA:** **C**onfidencialidade (só quem pode vê), **I**ntegridade (não foi alterado), **D**isponibilidade (está acessível), **A**utenticidade (veio de quem diz).
+
+**Criptografia simétrica:** a mesma chave. **Assimétrica:** chave **pública** cifra, **privada** decifra. **Assinatura digital** garante autoria e integridade, não sigilo.
+
+## Navegador
+**Cache:** cópias de páginas para abrir mais rápido. **Cookies:** preferências e login. **Histórico**, **favoritos** (Ctrl + D), **downloads** (Ctrl + J). **Ctrl + Shift + Del:** limpa dados.
+
+> O cadeado no navegador diz que a **conexão** é criptografada. **Não** garante que o site seja honesto.
+`,[
+['Código malicioso que se propaga automaticamente pela rede, sem precisar de arquivo hospedeiro, é o',['worm.','vírus.','trojan.','cookie.','firewall.'],'O vírus depende de um arquivo e de ser executado.'],
+['Rede privada de uma organização que usa as tecnologias da internet, com acesso restrito aos seus integrantes, é a',['intranet.','extranet.','internet.','WAN pública.','nuvem pública.'],'A extranet estende esse acesso a parceiros externos.'],
+['O backup que copia apenas o que mudou desde o último backup completo é o',['diferencial.','incremental.','completo.','espelhado em tempo real.','temporário.'],'O incremental considera o último backup de qualquer tipo.']]);
+
+aula('inf-6',String.raw`
+## Anatomia do e-mail
+**nome@provedor.com.br:** antes do @, o usuário; depois, o domínio. Não tem espaço e não diferencia maiúsculas na prática.
+
+**Situação de prova.** Você manda para Ana (Para), Beto (Cc) e Caio (Cco).
+- Ana e Beto **não sabem** de Caio.
+- Caio vê Ana e Beto.
+- Ana clica em **Responder a todos**: vai para você e Beto. **Caio não recebe.**
+
+## Pastas
+**Entrada**, **Saída** (esperando envio), **Enviados**, **Rascunhos**, **Spam** ou Lixo eletrônico, **Lixeira**.
+
+Cuidado: **Caixa de Saída** é o que **ainda não foi**. Itens enviados é o que já foi.
+
+## Webmail ou programa
+- **Webmail:** pelo navegador, como Gmail e Outlook.com.
+- **Cliente de e-mail:** programa instalado, como **Outlook** e **Thunderbird**. Usa SMTP para enviar e POP3 ou IMAP para receber.
+
+**Portas:** SMTP 587, POP3 110 (995 com segurança), IMAP 143 (993 com segurança).
+
+## Anexos com cuidado
+Há limite de tamanho (25 MB no Gmail; acima, vira link do Drive). Desconfie de **.exe, .bat, .js, .scr** e de documento que pede para ativar **macros**.
+
+## Nuvem: quem cuida de quê
+
+| Modelo | Você cuida | O provedor cuida |
+|---|---|---|
+| **IaaS** | Sistema, programas, dados | Máquinas e rede |
+| **PaaS** | Seu aplicativo e dados | Máquinas, sistema, ferramentas |
+| **SaaS** | Só o uso | Quase tudo |
+
+**Frase para decorar:** IaaS é o terreno, PaaS é a cozinha montada, SaaS é o prato pronto.
+
+## Tipos de nuvem
+**Pública** (aberta a clientes), **privada** (uma organização), **híbrida** (as duas), **comunitária** (grupo com interesse comum).
+
+## Vantagens e riscos
+Acesso de qualquer lugar, cresce conforme a necessidade (**elasticidade**), paga pelo uso, edição **simultânea**. Riscos: depende da internet, privacidade, dependência do fornecedor.
+
+**Sincronizar não é fazer backup.** Se você apaga o arquivo sincronizado, ele some em **todos** os aparelhos. A lixeira do serviço guarda por tempo limitado.
+
+## Google e Microsoft
+
+| Uso | Google | Microsoft |
+|---|---|---|
+| Texto | Docs | Word |
+| Planilha | Planilhas | Excel |
+| Slides | Apresentações | PowerPoint |
+| Arquivos | Drive | OneDrive |
+| Reunião | Meet | Teams |
+
+**Compartilhar:** leitor, comentador, editor. **"Qualquer pessoa com o link"** dispensa conta.
+
+> **Cco** protege os endereços dos outros. Ao escrever para muita gente que não se conhece, use sempre.
+`,[
+['Uma mensagem foi enviada com Ana em "Para", Beto em "Cc" e Caio em "Cco". Se Ana usar "Responder a todos", a resposta chegará',['ao remetente e a Beto.','a todos, inclusive Caio.','somente ao remetente.','somente a Caio.','a Beto e Caio, mas não ao remetente.'],'O destinatário oculto não aparece para Ana, então não recebe a resposta.'],
+['Na computação em nuvem, a capacidade de aumentar ou reduzir recursos conforme a demanda chama-se',['elasticidade.','criptografia.','sincronização.','virtualização de desktop.','indexação.'],'É uma das características essenciais da nuvem, junto com o uso medido.']]);
+
+;
+aula('con-0',String.raw`
+## Como a banca monta a pegadinha
+Ela pega o texto da Constituição e **troca uma palavra**. Aprenda o texto certo ao lado da troca mais comum:
+
+| Texto da Constituição (art. 3º) | Troca comum, errada |
+|---|---|
+| **Construir** sociedade livre, justa e solidária | "manter", "assegurar" |
+| **Garantir** o desenvolvimento **nacional** | "nacional e internacional" |
+| **Erradicar** a pobreza e a **marginalização** e **reduzir** as desigualdades sociais e regionais | inverter: "reduzir a pobreza", "erradicar as desigualdades" |
+| **Promover** o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade | limitar: "o bem dos brasileiros" |
+
+Pobreza se **erradica**. Desigualdade se **reduz**. A prova de 2023 usou as duas inversões.
+
+## Fundamento, objetivo ou relação internacional?
+
+| Frase | É |
+|---|---|
+| Pluralismo político | **Fundamento** (art. 1º) |
+| Dignidade da pessoa humana | **Fundamento** |
+| Reduzir desigualdades regionais | **Objetivo** (art. 3º) |
+| Defesa da paz | **Relações internacionais** (art. 4º) |
+| Prevalência dos direitos humanos | **Relações internacionais** |
+| **Cooperação entre os povos** para o progresso da humanidade | **Relações internacionais**, não objetivo |
+| Concessão de asilo político | **Relações internacionais** |
+
+**Soberania** é fundamento; **independência nacional** é relação internacional. Parecem iguais, mas ficam em artigos diferentes.
+
+## O que significa cada fundamento
+- **Soberania:** o Estado decide sem submissão a outro.
+- **Cidadania:** participação e direitos.
+- **Dignidade:** ninguém pode ser tratado como coisa. Base da proibição da tortura.
+- **Valores sociais do trabalho e da livre iniciativa:** proteger quem trabalha **e** quem empreende.
+- **Pluralismo político:** respeito a ideias diferentes. É mais amplo que **pluripartidarismo**.
+
+## Parágrafo único do art. 1º
+Todo o poder emana do **povo**, que o exerce por representantes **eleitos** ou **diretamente**. É a democracia **semidireta**. Exemplos de exercício direto: **plebiscito** (consulta antes), **referendo** (consulta depois) e iniciativa popular.
+
+## Art. 2º
+Poderes **independentes e harmônicos**. Cada um tem função típica e também atípicas: o Legislativo julga o presidente em crime de responsabilidade; o Executivo edita medida provisória. O controle mútuo se chama **freios e contrapesos**.
+
+**Cláusulas pétreas (art. 60, § 4º):** forma federativa, voto direto, secreto, universal e periódico, separação dos Poderes, direitos e garantias individuais. Emenda não pode **aboli-las**.
+
+> **Forma** de Estado: federação. **Forma** de governo: república. **Sistema**: presidencialismo. A banca troca os rótulos.
+`,[
+['Constitui princípio que rege o Brasil em suas relações internacionais',['a autodeterminação dos povos.','a cidadania.','o pluralismo político.','a construção de uma sociedade solidária.','a redução das desigualdades regionais.'],'Está no art. 4º. Cidadania e pluralismo são fundamentos; as outras são objetivos.'],
+['A consulta popular convocada após a edição de um ato legislativo, para ratificá-lo ou rejeitá-lo, denomina-se',['referendo.','plebiscito.','iniciativa popular.','ação popular.','sufrágio censitário.'],'O plebiscito é anterior ao ato; o referendo é posterior.']]);
+
+aula('con-1',String.raw`
+## Casa: três perguntas
+1. O morador deixou? Pode entrar.
+2. É **flagrante, desastre ou socorro**? Pode entrar **a qualquer hora**.
+3. Tem **ordem judicial**? Só **durante o dia**.
+
+"Casa" inclui quarto de hotel **ocupado**, trailer, escritório fechado ao público. Para o STF, entrada sem mandado em flagrante exige **fundadas razões** anteriores, justificáveis depois. Denúncia anônima sozinha não basta.
+
+## Prisão: o que caiu em 2023
+**Prisão civil por dívida é proibida.** A Constituição (LXVII) abre exceção para quem **não paga pensão alimentícia** por vontade própria e **sem desculpa aceitável** (inadimplemento **voluntário e inescusável**). O depositário infiel aparece no texto, mas a **Súmula Vinculante 25** impede essa prisão.
+
+Não importa o **valor** da dívida comum. Não há limite de reais que autorize prisão.
+
+**Direitos do preso**
+- Comunicação **imediata** ao juiz e à família (LXII).
+- Direito ao **silêncio** e a advogado (LXIII).
+- **Identificação** de quem o prendeu (LXIV).
+- Prisão ilegal: o juiz **relaxa** (LXV).
+- Uso de **algemas**: só com resistência, risco de fuga ou perigo, justificado por escrito (SV 11).
+
+## Penas
+**Proibidas:** morte (salvo guerra declarada), perpétua, trabalho forçado, banimento, cruéis.
+**Permitidas:** privação ou restrição da liberdade, perda de bens, multa, prestação social alternativa, suspensão ou interdição de direitos.
+A pena **não passa da pessoa** do condenado; a obrigação de reparar o dano alcança os herdeiros até o valor da herança.
+
+## Igualdade, expressão, associação
+- **IV:** livre manifestação do pensamento, **vedado o anonimato**.
+- **V:** direito de resposta e indenização.
+- **IX:** expressão artística e jornalística **sem censura**.
+- **XVII:** livre associação, **vedada a paramilitar**.
+- **XX:** ninguém é obrigado a se associar.
+- **XIX:** associação só é **dissolvida** por decisão judicial **transitada em julgado**; suspensa, por decisão judicial.
+
+## Remédios constitucionais
+
+| Remédio | Protege | Custa? |
+|---|---|---|
+| **Habeas corpus** | Liberdade de locomoção | Gratuito; qualquer pessoa, sem advogado |
+| **Habeas data** | Informação sobre **a própria pessoa**, em banco público | Gratuito |
+| **Mandado de segurança** | Direito **líquido e certo** não coberto pelos anteriores | Pago; prazo de 120 dias |
+| **Mandado de injunção** | Falta de norma que impede exercer direito | |
+| **Ação popular** | Patrimônio público, moralidade, meio ambiente | Autor: **cidadão**; isento, salvo má-fé |
+
+Não cabe habeas corpus contra o **mérito** de punição disciplinar militar (art. 142, § 2º); a **legalidade** pode ser examinada.
+
+## Nacionalidade (art. 12)
+**Nato:** nascido no Brasil, **mesmo de pais estrangeiros**, desde que eles não estejam **a serviço do seu país**. Filho de turistas é nato.
+**Naturalizado:** países de língua portuguesa, 1 ano ininterrupto e idoneidade; demais, mais de **15 anos** e sem condenação penal.
+
+**Cargos só de nato:** Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do **STF**, carreira **diplomática**, **oficial das Forças Armadas**, Ministro da **Defesa**. Soldado ou oficial da **PM não** está na lista.
+
+## Direitos políticos (art. 14)
+**Idade mínima:** 35 Presidente, Vice e Senador; 30 Governador; 21 Deputado, Prefeito, juiz de paz; **18 Vereador**.
+**Inelegíveis:** inalistáveis e **analfabetos**. O analfabeto pode **votar**, mas não ser eleito.
+
+> Dívida de cartão, aluguel ou empréstimo **nunca** leva à prisão civil. Só pensão, e só se a falta for voluntária e sem justificativa.
+`,[
+['Segundo a Constituição Federal e a jurisprudência do STF, a prisão civil é cabível',['no inadimplemento voluntário e inescusável de obrigação alimentícia.','em qualquer dívida acima de um salário mínimo.','no atraso de aluguel.','em dívida bancária reconhecida em juízo.','no caso do depositário infiel, sem exceção.'],'Art. 5º, LXVII. A prisão do depositário infiel é ilícita pela Súmula Vinculante 25.'],
+['Criança nascida em Salvador, filha de turistas estrangeiros em férias no país, é considerada',['brasileira nata.','brasileira naturalizada.','estrangeira.','apátrida.','brasileira apenas aos 18 anos.'],'Quem nasce no Brasil é nato, salvo se os pais estrangeiros estiverem a serviço do país deles.'],
+['É cargo privativo de brasileiro nato o de',['Ministro do Supremo Tribunal Federal.','Soldado da Polícia Militar.','Deputado Federal.','Governador de Estado.','Senador.'],'Art. 12, § 3º. Senador pode ser naturalizado; só a presidência do Senado exige nato.']]);
+
+aula('con-2',String.raw`
+## Quem é quem na Federação
+**União, Estados, DF e Municípios** têm autonomia: se organizam, elegem governo, arrecadam e legislam nos limites da Constituição. **Não há hierarquia** entre eles. **Brasília** é a capital federal; o **DF** não se divide em municípios e acumula competências estaduais e municipais.
+
+**Forma federativa** é cláusula pétrea, e **não existe direito de secessão**: a união é **indissolúvel**.
+
+## Criar ou dividir
+
+| | Como |
+|---|---|
+| **Estado** | Plebiscito com a população diretamente interessada + **lei complementar federal** |
+| **Município** | Estudo de viabilidade + plebiscito + **lei estadual**, dentro do período fixado em lei complementar federal |
+
+## Competência: método
+1. O verbo é de **fazer** (emitir, manter, explorar)? Material: art. **21** (só União) ou **23** (todos).
+2. O verbo é **legislar**? Art. **22** (só União) ou **24** (União, Estados e DF).
+
+**Art. 22, privativa da União:** direito civil, comercial, **penal**, processual, eleitoral, agrário, marítimo, aeronáutico, espacial e do trabalho: a sigla **CAPACETE DE PM** ajuda. Também **trânsito e transporte**, e **normas gerais** sobre organização, efetivos, material bélico, inatividades e pensões das **polícias militares** (inciso XXI, com a redação da EC 103/2019).
+
+**Art. 24, concorrente:** tributário, **penitenciário**, econômico, urbanístico, educação, saúde, meio ambiente e, desde a EC 142, segurança pública e defesa social. O **Município não está no art. 24**, embora possa suplementar no que couber (art. 30, II).
+
+**Se a União não fez a norma geral:** o Estado legisla plenamente. Se a União legislar depois, a lei estadual fica **suspensa** no que contrariar; não é revogada.
+
+## Intervenção
+Exceção à autonomia. A **federal** (art. 34) serve para manter a integridade nacional, repelir invasão, **pôr termo a grave comprometimento da ordem pública**, reorganizar finanças, garantir os Poderes. É decretada pelo **Presidente** e examinada pelo Congresso em 24 horas. Durante a intervenção, a Constituição **não pode ser emendada**.
+
+## Conselho da República e Conselho de Defesa Nacional
+A questão 55 de 2023 pediu os membros do **Conselho de Defesa Nacional** e acabou **anulada**. O tema pode voltar:
+
+| Conselho de Defesa Nacional (art. 91) | Conselho da República (art. 89) |
+|---|---|
+| Soberania nacional e defesa do Estado | Intervenção, estado de defesa, estado de sítio, estabilidade das instituições |
+| Vice-Presidente; Presidentes da Câmara e do Senado; Ministros da **Justiça**, **Defesa**, **Relações Exteriores** e **Planejamento**; **Comandantes** das três Forças | Vice-Presidente; Presidentes da Câmara e do Senado; **líderes** da maioria e da minoria nas duas Casas; Ministro da Justiça; **seis cidadãos** natos |
+
+Os dois são órgãos de **consulta**: opinam, não decidem. **Governador e prefeito não participam de nenhum.**
+
+## Estado de defesa e estado de sítio
+
+| | Defesa | Sítio |
+|---|---|---|
+| Situação | Grave instabilidade ou calamidade em local restrito | Comoção nacional grave, guerra |
+| Congresso | Aprova **depois** | Autoriza **antes** |
+| Prazo | 30 dias + 30 | 30 dias, prorrogável; guerra, o tempo dela |
+
+> Comandantes militares e Ministro da Defesa estão no **Conselho de Defesa**. Líderes e cidadãos, no **da República**.
+`,[
+['Integra, como membro nato, o Conselho de Defesa Nacional',['o Ministro das Relações Exteriores.','o Governador do Estado mais populoso.','o líder da minoria no Senado.','o Presidente do STF.','um cidadão indicado pela sociedade civil.'],'Art. 91, VI. Os líderes da maioria e da minoria integram o Conselho da República.'],
+['Em matéria de competência concorrente, se a União não editar a lei de normas gerais, os Estados',['exercerão a competência legislativa plena, para atender a suas peculiaridades.','ficarão impedidos de legislar até que o Congresso Nacional edite a norma.','deverão pedir autorização ao Supremo Tribunal Federal para legislar.','transferirão a competência aos Municípios, por decreto.','aplicarão obrigatoriamente a lei do Estado mais populoso.'],'Art. 24, § 3º. Se a lei federal vier depois, ela suspende a estadual no que for contrária.']]);
+
+aula('con-3',String.raw`
+## Os cinco princípios em situações
+
+| Situação | Princípio violado |
+|---|---|
+| Prefeito põe o próprio nome e foto na obra | **Impessoalidade** |
+| Agente cobra documento que a lei não exige | **Legalidade** |
+| Contratar parente para cargo de confiança administrativo | **Moralidade** (e impessoalidade); **Súmula Vinculante 13** |
+| Esconder contrato público sem motivo de sigilo | **Publicidade** |
+| Processo parado por anos sem razão | **Eficiência** |
+
+A banca mistura princípios com **atributos** do ato ou do poder de polícia: *autoexecutoriedade, imperatividade, tipicidade* **não** são princípios do art. 37.
+
+## Regras do art. 37 que mais aparecem
+- **I:** cargos acessíveis a brasileiros e a estrangeiros, na forma da lei.
+- **II:** concurso de **provas** ou de **provas e títulos**; exceção para comissão.
+- **III:** validade de **até dois anos**, prorrogável **uma vez**, por igual período.
+- **VIII:** reserva de vagas para **pessoas com deficiência**.
+- **IX:** contratação por tempo **determinado**, para necessidade temporária de excepcional interesse público.
+- **XVI:** acumulação proibida, salvo exceções e com horário compatível.
+
+**Aprovado dentro das vagas** tem direito à nomeação durante a validade (STF).
+
+## Responsabilidade do Estado (§ 6º)
+A viatura bate em carro estacionado. O Estado indeniza **sem precisar provar culpa**: responsabilidade **objetiva**, pela teoria do **risco administrativo**. Basta **conduta + dano + ligação** entre os dois.
+
+Depois, o Estado cobra do policial, em **ação regressiva**, se ele agiu com **dolo ou culpa**: aí é responsabilidade **subjetiva**.
+
+Reduzem ou excluem: culpa da vítima, força maior, fato de terceiro. A vítima processa o **Estado**, não o agente diretamente (STF, Tema 940).
+
+## Improbidade: Lei 8.429/1992, alterada em 2021
+Três grupos: **enriquecimento ilícito**, **prejuízo ao erário** e **violação de princípios**. Desde 2021, todos exigem **dolo**. Não é crime: a ação é civil, sem prejuízo da penal.
+
+## Militares dos Estados
+
+| Pergunta | Resposta |
+|---|---|
+| Pode fazer greve? | **Não** (art. 142, § 3º, IV) |
+| Pode ter sindicato? | **Não**; associação, sim |
+| Pode se filiar a partido? | **Não**, em serviço ativo |
+| Pode ser candidato? | **Sim**, se alistável |
+| Quem dá a patente? | Governador |
+| Justiça de quem? | **Justiça Militar estadual** para crime militar; **júri** se a vítima do crime doloso contra a vida é civil |
+
+O STF estendeu a proibição de greve a **todas** as polícias que atuam na segurança pública (Tema 541).
+
+> A responsabilidade do **Estado** é **objetiva**; a do **agente** é **subjetiva**. Invertidas, a alternativa está errada.
+`,[
+['Durante perseguição, uma viatura policial danificou um muro particular. Nos termos da Constituição, o Estado',['responde objetivamente pelo dano, com direito de regresso contra o agente em caso de dolo ou culpa.','só responde se o proprietário provar que o policial agiu com culpa grave e em desacordo com ordens superiores.','não responde, por se tratar de atividade policial.','responde apenas se houver condenação criminal.','transfere a responsabilidade ao Município.'],'Art. 37, § 6º: teoria do risco administrativo.'],
+['Ao utilizar sua imagem pessoal em campanha paga com dinheiro público, a autoridade viola principalmente o princípio da',['impessoalidade.','eficiência.','tipicidade.','autoexecutoriedade.','continuidade.'],'O art. 37, § 1º, proíbe promoção pessoal na publicidade oficial.']]);
+
+aula('con-4',String.raw`
+## Dois cuidados antes de estudar
+1. Este artigo **mudou em dezembro de 2026**. Questões antigas e apostilas podem ter gabarito que hoje estaria errado.
+2. O edital novo dirá qual texto vale. Se ele adotar a legislação vigente na publicação, vale o **novo**.
+
+Para comparar: em 2023, a resposta certa indicava "polícias militares e corpos de bombeiros militares" como órgãos do art. 144. Isso **continua certo**. Já a **polícia ferroviária federal**, que estava no rol, **saiu**.
+
+## Quem não está no rol
+- **Segurança privada.**
+- **Bombeiro civil** (é militar o do art. 144).
+- **Forças Armadas:** atuam em garantia da lei e da ordem de forma excepcional (art. 142).
+- **Guarda municipal:** aparece em parágrafo próprio. O STF (Tema 656) reconheceu que pode fazer policiamento **ostensivo e comunitário**, sem investigar.
+- **Polícia legislativa:** está em outros artigos.
+
+## Ostensiva ou judiciária?
+
+| Atividade | Quem |
+|---|---|
+| Patrulhar rua, fardado | **PM** |
+| Investigar homicídio entre civis | **Polícia Civil** |
+| Apurar crime **militar** de PM | A própria PM, por **IPM** |
+| Investigar tráfico internacional | **Polícia Federal** |
+| Escoltar preso e vigiar presídio | **Polícia Penal** |
+| Fiscalizar BR | **PRF** |
+| Incêndio, salvamento, defesa civil | **Bombeiro Militar** |
+
+**Polícia ostensiva** é a identificada de imediato pela farda, viatura e equipamento. Age para **prevenir**. **Preservar a ordem pública** é mais amplo: inclui restaurá-la quando rompida.
+
+**Polícia judiciária** auxilia a Justiça; **investigação** apura o crime. A Polícia Civil faz as duas, **ressalvada a competência da União** e as infrações militares.
+
+## Subordinação
+Polícias Militares, Bombeiros, Civis e Penais estaduais: **Governador**. PM e Bombeiros são, ao mesmo tempo, **reserva do Exército**. "Reserva do Exército" não quer dizer que o Exército comande a PM no dia a dia.
+
+## Segurança viária (§ 10)
+Educação, engenharia e **fiscalização de trânsito** para a mobilidade eficiente. Cabe a Estados, DF e Municípios, por seus órgãos e agentes de trânsito.
+
+## Remuneração (§ 9º)
+Policiais recebem por **subsídio**, parcela única.
+
+## O rol é fechado?
+Para o STF, os Estados não podem criar órgão de segurança fora do modelo da Constituição Federal. Por isso, qualquer novidade, como a polícia municipal, precisou de **emenda**.
+
+> **"Dever do Estado, direito e responsabilidade de todos."** A banca troca por "dever de todos" ou "direito do Estado".
+`,[
+['A apuração de infrações penais comuns, sem natureza militar e sem interesse da União, cabe',['à Polícia Civil.','à Polícia Militar.','à Polícia Penal.','ao Corpo de Bombeiros Militar.','à Polícia Rodoviária Federal.'],'Art. 144, § 4º: polícia judiciária e apuração, exceto as militares.'],
+['As Polícias Militares, segundo a Constituição Federal,',['são forças auxiliares e reserva do Exército e subordinam-se aos Governadores.','subordinam-se ao Ministro da Defesa.','integram as Forças Armadas em tempo de paz.','exercem com exclusividade as funções de polícia judiciária dos Estados.','são facultativas para os Estados.'],'A condição de reserva do Exército não retira a subordinação ao Governador.']]);
+
+aula('con-5',String.raw`
+## Como o assunto aparece
+A banca costuma perguntar **quem faz o quê**: quem confere o posto, quem comanda, qual atividade é da PM. As respostas estão em poucos artigos.
+
+## Servidores militares (art. 46)
+Integram a PM **e** o Corpo de Bombeiros Militar. Os oficiais têm patentes asseguradas em plenitude, na ativa, na reserva ou reformados. **Títulos, postos e uniformes** são privativos deles.
+
+| Ato | Autoridade |
+|---|---|
+| Posto e patente de **oficial** | **Governador** |
+| Graduação de **praça** da PM | **Comandante-Geral da PM** |
+| Graduação de praça bombeiro | Comandante-Geral dos **Bombeiros** |
+
+## Vencimentos e estatuto (arts. 47 e 48)
+- O **soldo** nunca será inferior ao **salário mínimo**.
+- Direitos, deveres, ingresso, jornada e inatividade ficam em **estatuto próprio**, de iniciativa do **Governador**. É a **Lei 7.990/2001**.
+
+## Segurança pública (arts. 146 a 148)
+**Polícia Civil (147):** dirigida por **delegado de carreira**, bacharel em Direito, com concurso. Polícia judiciária e apuração, menos as militares.
+
+**Polícia Militar (148):** força pública estadual, **permanente**, com base em hierarquia e disciplina. Atividades:
+1. polícia ostensiva de segurança, **trânsito urbano e rodoviário**, **florestas e mananciais**, prevenção criminal, preservação e **restauração** da ordem;
+2. **instrução e orientação das guardas municipais**, onde houver;
+3. **polícia judiciária militar**, em relação a seus integrantes;
+4. **garantia do poder de polícia** de outros órgãos: fazenda, saúde, meio ambiente, uso do solo, patrimônio cultural.
+
+**O que saiu da PM em 2014:** defesa civil, combate a incêndio, busca e salvamento. Tudo foi para o Corpo de Bombeiros Militar, pela **Emenda 20/2014**. Apostila antiga ainda traz o texto velho.
+
+## Exemplos para fixar
+- Fiscal sanitário é impedido de fechar um matadouro irregular: a PM **garante** a ação dele. Quem interdita é o fiscal.
+- PM comete crime militar: a apuração inicial é da própria corporação, por inquérito policial militar.
+- Incêndio em mata: combate é dos Bombeiros; a fiscalização ostensiva de crime ambiental é da PM.
+
+## Princípios e a questão racial
+A Constituição baiana tem capítulo próprio, "**Do Negro**" (arts. 286 a 290), que também cai em Igualdade Racial. Publicidade estadual com **mais de duas pessoas** deve incluir uma da raça negra.
+
+## Datas e símbolos
+**2 de Julho** é a data magna do Estado. A capital é **Salvador**. O governador é eleito para quatro anos, com uma reeleição seguida.
+
+> Incêndio e salvamento **não** são mais da PM da Bahia. São do Corpo de Bombeiros Militar.
+`,[
+['Segundo a Constituição do Estado da Bahia, a graduação dos praças da Polícia Militar é conferida',['pelo Comandante-Geral da Polícia Militar.','pelo Governador do Estado.','pelo Secretário da Segurança Pública.','pela Assembleia Legislativa.','pelo Comandante do Exército na região.'],'O Governador confere posto e patente aos oficiais. A graduação dos praças cabe ao Comandante-Geral.'],
+['Conforme a Constituição do Estado da Bahia, o soldo do militar estadual',['nunca será inferior ao salário mínimo.','será fixado pelo Município de lotação.','será igual para oficiais e praças.','será definido por decreto do Comandante-Geral.','não poderá ser alterado por lei.'],'Art. 47, § 1º.']]);
+
+aula('dh-0',String.raw`
+## O texto é curto: conheça os artigos
+A Declaração aparece em **todas** as provas recentes da PMBA que analisamos (2017, 2019 e 2023). A cobrança é quase literal: a alternativa errada acrescenta uma **exceção que não existe**.
+
+| Artigo | O que garante | Exceção falsa que a banca inventa |
+|---|---|---|
+| 2º | Direitos sem distinção, **inclusive** pela condição política ou jurídica do país | "salvo pela condição política do país" |
+| 4º | Ninguém será escravo ou servo | "salvo em guerra" |
+| 5º | Ninguém será torturado | "salvo em guerra declarada" |
+| 9º | Ninguém será preso, detido ou **exilado** arbitrariamente | "salvo ordem administrativa" |
+| 11 | Inocente até prova em **julgamento público**, com defesa | "até a denúncia" |
+| 11, 2 | Sem crime sem lei anterior; pena **não** pode ser mais grave que a da época | "admite-se pena mais grave" |
+| 13 | Circular e residir; **sair** de qualquer país, inclusive o próprio, e **voltar** | "exceto do próprio país" |
+
+**Nas proibições da escravidão e da tortura, não há exceção.**
+
+## Asilo (art. 14)
+Direito de procurar e gozar asilo em caso de **perseguição**. **Não** vale se a perseguição é legitimamente motivada por **crime de direito comum** ou por atos contrários aos propósitos da ONU. Aqui a exceção **existe**.
+
+## Família e casamento (art. 16)
+- Homens e mulheres **de maior idade** podem casar, sem restrição de raça, nacionalidade ou religião.
+- Direitos iguais no casamento, **durante** e na **dissolução**.
+- Só com **livre e pleno consentimento** dos noivos.
+- A família é o núcleo natural da sociedade e tem proteção **da sociedade e do Estado**.
+
+## Outros pontos
+- **15:** direito a uma nacionalidade e a **mudar** de nacionalidade.
+- **17:** propriedade, só ou em sociedade.
+- **18:** religião, inclusive **mudar** de crença e manifestá-la em público.
+- **20:** ninguém é obrigado a se associar.
+- **21:** voto secreto, eleições periódicas, acesso igual ao **serviço público**.
+- **23:** trabalho, salário igual por trabalho igual, sindicatos.
+- **24:** repouso, lazer e **férias remuneradas**.
+- **25:** cuidados especiais à maternidade e à infância; crianças nascidas **dentro ou fora** do casamento têm a mesma proteção.
+- **26:** instrução **elementar obrigatória e gratuita**; a superior, baseada no **mérito**. Os **pais** escolhem o gênero de instrução.
+- **29:** todos têm **deveres** com a comunidade; limites só por **lei**.
+
+## Natureza jurídica
+Nasceu como **resolução** da Assembleia Geral da ONU: orienta, não é tratado. Com os dois Pactos de 1966, forma a **Carta Internacional dos Direitos Humanos**.
+
+## Gerações ou dimensões
+1. **Liberdade:** civis e políticos. O Estado se abstém.
+2. **Igualdade:** sociais, econômicos e culturais. O Estado presta.
+3. **Fraternidade:** meio ambiente, paz, desenvolvimento.
+
+O termo **dimensão** é preferido, porque uma não substitui a outra.
+
+> Viu "**salvo**" ou "**exceto**" numa alternativa da Declaração? Desconfie. A exceção verdadeira mais cobrada é a do **asilo**.
+`,[
+['Segundo a Declaração Universal dos Direitos Humanos, todo ser humano tem direito de',['deixar qualquer país, inclusive o próprio, e a ele regressar.','deixar qualquer país, exceto o próprio.','circular apenas com autorização administrativa.','residir em qualquer país, sem observar leis.','sair do país somente em tempo de paz.'],'Art. 13, item 2.'],
+['De acordo com a Declaração Universal, o casamento',['não será válido senão com o livre e pleno consentimento dos nubentes.','pode ser imposto pela família em caso de costume local.','depende de igual nacionalidade.','garante direitos maiores ao homem na dissolução.','é restrito a pessoas da mesma religião.'],'Art. 16, item 2.'],
+['Sobre a proibição da tortura na Declaração Universal, é correto afirmar que',['não admite exceção.','é suspensa em caso de guerra.','não alcança presos condenados.','depende de lei nacional.','vale apenas para nacionais.'],'Art. 5º: ninguém será submetido à tortura.']]);
+
+aula('dh-1',String.raw`
+## Convenção Americana, artigo por artigo no que cai
+
+**Criança (art. 19).** Toda criança tem direito às medidas de proteção que sua condição de menor exige, por parte da **família, da sociedade e do Estado**. É o mesmo trio do art. 227 da Constituição. Caiu em 2023. Cuidado: a frase sobre crianças nascidas "dentro ou fora do matrimônio" gozarem da mesma **proteção social** é da **Declaração Universal**, não do Pacto.
+
+**Circulação e residência (art. 22).** Também caiu em 2023.
+- Quem está **legalmente** no país circula e reside livremente.
+- Pode sair de qualquer país, **inclusive do próprio**.
+- Restrição só por **lei**, na medida indispensável em sociedade democrática, para prevenir infrações penais ou proteger segurança, ordem, **moral ou saúde públicas** e direitos dos outros.
+- Em **zonas determinadas**, a lei pode restringir por interesse público.
+- O **nacional** não pode ser expulso nem impedido de entrar.
+- O estrangeiro em situação legal só sai por **decisão conforme a lei**.
+- **Expulsão coletiva de estrangeiros: proibida**, sem exceção.
+- Ninguém é entregue a país, **seja ou não o de origem**, onde sua vida ou liberdade corra risco por raça, religião, nacionalidade, condição social ou opinião política (**não devolução**).
+
+**Asilo.** Por delitos **políticos** ou comuns conexos com políticos, **de acordo com** a lei de cada Estado e as convenções.
+
+**Reunião e associação (15 e 16).** Pacíficas e sem armas. A lei pode restringir, e até **proibir**, a associação para **Forças Armadas e polícia**.
+
+**Família (17).** Casamento com consentimento livre; iguais direitos dos cônjuges; filhos **dentro e fora** do casamento com iguais direitos.
+
+**Propriedade (21).** Uso pode ser subordinado ao **interesse social**; desapropriação com **indenização justa**.
+
+## Integridade e liberdade
+- Presos **processados** separados dos **condenados**.
+- Menores separados dos adultos e levados a tribunal especializado.
+- A pena privativa busca a **reforma e a readaptação social**.
+- Preso é informado das razões da detenção e levado **sem demora** a um juiz.
+
+## Garantias judiciais (art. 8º)
+Presunção de inocência; tradutor gratuito; comunicação prévia e detalhada da acusação; tempo e meios para defesa; não ser obrigado a depor contra si; **recorrer a juiz ou tribunal superior**. Processo penal **público**, em regra. Absolvido não é julgado de novo pelos **mesmos fatos**.
+
+## Quem fiscaliza
+
+| Comissão Interamericana | Corte Interamericana |
+|---|---|
+| **Washington** | **San José, Costa Rica** |
+| 7 membros | 7 juízes |
+| Recebe **petição de pessoas**, grupos e ONGs | Só **Estados** e a **Comissão** podem levar caso |
+| Recomenda | **Julga**; sentença definitiva e inapelável |
+
+Antes da petição, é preciso **esgotar os recursos internos**, salvo demora injustificada. Prazo: **6 meses** da decisão final. A Lei Maria da Penha nasceu de caso levado à **Comissão**.
+
+> Vítima **não** aciona a Corte diretamente. Ela vai à **Comissão**.
+`,[
+['Segundo a Convenção Americana sobre Direitos Humanos, a expulsão coletiva de estrangeiros é',['proibida.','permitida em caso de crise econômica.','permitida por decreto presidencial.','permitida apenas em tempo de guerra.','permitida para quem está ilegal.'],'Art. 22, item 9, sem ressalvas.'],
+['Podem submeter um caso à decisão da Corte Interamericana de Direitos Humanos',['somente os Estados-Partes e a Comissão.','qualquer pessoa, diretamente.','apenas organizações não governamentais.','os Municípios.','os sindicatos de cada país.'],'A pessoa apresenta petição à Comissão, que pode levar o caso à Corte.'],
+['Conforme o Pacto de São José, o exercício do direito de circulação pode ser restringido',['em virtude de lei, na medida indispensável, para proteger, por exemplo, a saúde pública.','por simples ordem verbal da autoridade policial, sempre que ela julgar conveniente.','em razão da opinião política da pessoa.','por decisão de empresa privada.','somente para brasileiros naturalizados.'],'Art. 22, item 3: exige lei, necessidade e finalidade legítima.']]);
+
+aula('dh-2',String.raw`
+## Aprenda pelo conteúdo, não só pelo número
+Em 2023, a banca copiou trechos sobre **educação e cultura** e perguntou o que estava certo. Tudo estava. Leia as ideias centrais de cada artigo.
+
+**Trabalho (6º e 7º).** Direito de ganhar a vida com trabalho **livremente escolhido**. Condições: salário **equitativo**, igual por trabalho de igual valor, **mulheres com condições não inferiores às dos homens**; segurança e higiene; igual oportunidade de promoção; descanso, férias remuneradas.
+
+**Sindicatos e greve (8º).** Fundar e filiar-se livremente. Greve **conforme as leis de cada país**. Pode haver restrição legal para Forças Armadas, **polícia** e administração.
+
+**Família (10).** Proteção especial às mães antes e depois do parto, com licença remunerada. Crianças protegidas da exploração; idade mínima para o trabalho.
+
+**Nível de vida (11).** Alimentação, vestimenta e moradia adequadas; **estar livre da fome**; melhoria **contínua**.
+
+**Saúde (12).** O mais alto nível possível de saúde **física e mental**. Reduzir mortalidade infantil, melhorar higiene do trabalho e do ambiente, prevenir epidemias.
+
+## Educação (13): detalhe a detalhe
+A educação deve visar ao **pleno desenvolvimento da personalidade** e do sentido de dignidade, preparar para uma **sociedade livre**, favorecer a tolerância entre nações e grupos **raciais, étnicos ou religiosos**.
+
+| Nível | Regra |
+|---|---|
+| **Primária** | **Obrigatória** e acessível **gratuitamente** a todos |
+| **Secundária** | Generalizada e acessível; gratuidade **progressiva** |
+| **Superior** | Acessível conforme a **capacidade**; gratuidade **progressiva** |
+
+- Os **pais** podem escolher escola distinta da pública.
+- **Indivíduos e entidades** podem criar e dirigir escolas, se respeitarem os princípios do Pacto e os **padrões mínimos** do Estado.
+- Quem ainda não garante a primária gratuita deve elaborar, em **dois anos**, plano para implantá-la (art. 14).
+
+## Cultura e ciência (15)
+Cada indivíduo pode **participar da vida cultural**, **desfrutar do progresso científico** e ter protegidos os interesses **morais e materiais** de suas obras. Sem idade mínima. O Estado respeita a **liberdade de pesquisa e criação**.
+
+## Obrigações do Estado
+- Agir até o **máximo dos recursos** disponíveis, de forma **progressiva**.
+- Não discriminar: isso é **imediato**.
+- Enviar **relatórios** sobre os avanços.
+- Limitações, só por **lei** e para o bem-estar geral em sociedade democrática (art. 4º).
+
+> Primária: obrigatória **e** gratuita. Superior: gratuidade **progressiva** e acesso por **capacidade**. A troca é clássica.
+`,[
+['Segundo o Pacto Internacional dos Direitos Econômicos, Sociais e Culturais, a educação primária deve ser',['obrigatória e acessível gratuitamente a todos.','facultativa e paga.','gratuita apenas para órfãos.','acessível conforme a capacidade de cada um.','oferecida somente por entidades privadas.'],'Art. 13. O critério da capacidade vale para o ensino superior.'],
+['Sobre o direito de greve no Pacto Internacional dos Direitos Econômicos, Sociais e Culturais, é correto afirmar que',['a lei pode restringi-lo para membros das forças armadas e da polícia.','é proibido em todos os países.','é garantido a todos, sem que a lei possa fixar qualquer limite.','só existe para servidores públicos.','depende de autorização da ONU.'],'O art. 8º admite restrições legais a essas categorias.']]);
+
+aula('dh-3',String.raw`
+## O tipo de questão que caiu
+A banca listou compromissos e pediu **de qual documento** cada um saiu. Para acertar, reconheça o **estilo**:
+
+| Se o texto fala em | É provável que seja |
+|---|---|
+| "**Estamos determinados a**", empoderamento, meninas, participação dos homens na igualdade, pobreza e gênero | **Declaração de Pequim** |
+| "**Os Estados Partes reconhecem**", salário equitativo, sindicatos, nível de vida | **PIDESC** |
+| "**Todo ser humano**", "ninguém será" | **Declaração Universal** |
+| "**Toda pessoa**", Comissão, Corte, asilo por delito político | **Pacto de São José** |
+| "**Discriminação contra a mulher**" com deveres do Estado e comitê | **CEDAW** |
+
+## Compromissos de Pequim com outras palavras
+- **Encorajar os homens** a participar das ações pela igualdade.
+- Promover a **independência econômica** das mulheres, inclusive pelo emprego.
+- Desenvolvimento **centrado na pessoa**, com educação básica, educação permanente, alfabetização, capacitação e **atenção primária à saúde** de meninas e mulheres.
+- Prevenir e eliminar **toda violência** contra mulheres e meninas.
+- Garantir acesso igual a **recursos**, terra, crédito, ciência, tecnologia, informação.
+- Reconhecer o direito das mulheres de controlar sua **saúde**, em especial a **fertilidade**.
+- Adotar a **perspectiva de gênero** em políticas e programas.
+- Reconhecer barreiras múltiplas: raça, idade, idioma, etnia, deficiência, origem indígena.
+
+## O que Pequim não faz
+- **Não** cria tribunal nem crime.
+- **Não** é tratado ratificado por decreto.
+- **Não** trata de salário com a fórmula "salário equitativo e remuneração igual por trabalho de igual valor": essa redação é do **PIDESC**, art. 7º.
+
+## Linha do tempo dos direitos das mulheres no Brasil
+
+| Ano | Marco |
+|---|---|
+| 1932 | Voto feminino |
+| 1962 | Estatuto da Mulher Casada: fim da autorização do marido para trabalhar |
+| 1977 | Divórcio |
+| 1985 | Primeira Delegacia da Mulher |
+| 1988 | Constituição: igualdade em direitos e obrigações |
+| 1996 | Convenção de **Belém do Pará** promulgada (Decreto 1.973) |
+| 2002 | CEDAW com novo decreto (4.377) |
+| 2006 | Lei Maria da Penha |
+| 2015 | Feminicídio como qualificadora |
+| 2024 | Feminicídio como crime autônomo |
+
+**Convenção de Belém do Pará (1994)** é da **OEA** e trata da violência contra a mulher na esfera pública e privada. Não confunda com **Pequim**, da **ONU**, mais ampla.
+
+> Pequim: **ONU, 1995, declaração**. Belém do Pará: **OEA, 1994, tratado**.
+`,[
+['Encorajar os homens a participar plenamente das ações voltadas à igualdade é compromisso expresso',['da Declaração de Pequim.','da Constituição da Bahia.','do Pacto de São José da Costa Rica.','da Convenção contra a Tortura.','do Código Penal Militar.'],'A Declaração de 1995 envolve os homens como parte da solução.'],
+['A Declaração de Pequim, de 1995, é documento',['resultante de conferência da ONU, com compromissos políticos sobre igualdade de gênero.','da OEA, com tribunal próprio para julgar os Estados que o descumprirem.','que tipifica o crime de feminicídio no Brasil.','que criou a Lei Maria da Penha.','restrito aos direitos trabalhistas.'],'Não é tratado e não cria crimes; orienta políticas públicas.']]);
+
+aula('adm-0',String.raw`
+## Para que existe a Administração
+Para realizar o **interesse público**, por quatro atividades:
+
+| Atividade | Exemplo |
+|---|---|
+| **Serviço público** | Escola, hospital, transporte |
+| **Polícia administrativa** | Alvará, fiscalização sanitária |
+| **Fomento** | Incentivo à cultura, bolsa, crédito |
+| **Intervenção** | Desapropriação, regulação de mercado |
+
+A questão de 2023 pediu a alternativa que resumia esse objetivo. As erradas diziam que a Administração só cuida de segurança, que não se envolve com cultura ou que o **costume** pode vencer a **lei**. Costume **não** se sobrepõe à lei.
+
+**Interesse público primário:** da coletividade. **Secundário:** do Estado como pessoa, como arrecadar. O primeiro prevalece.
+
+## Legalidade: particular e administrador
+
+| Particular | Administrador |
+|---|---|
+| Faz tudo o que a lei **não proíbe** | Só faz o que a lei **autoriza** |
+
+Agir licitamente é agir **conforme o ordenamento**. Vontade pessoal, bom motivo ou justificativa escrita não substituem a lei.
+
+## Órgão e entidade
+
+| Órgão | Entidade |
+|---|---|
+| **Não** tem personalidade jurídica | **Tem** personalidade jurídica |
+| Nasce por **desconcentração** | Nasce por **descentralização** |
+| PM, Secretaria de Segurança | Detran-BA, UNEB, Banco do Brasil |
+
+**Autarquia:** criada **por lei**, direito público (INSS, Detran). **Empresa pública:** autorizada por lei, direito privado, capital **todo** público (Caixa). **Sociedade de economia mista:** capital misto, sempre **S.A.** (Petrobras). **Fundação pública:** patrimônio com finalidade social.
+
+A entidade não é **subordinada** ao ente que a criou: sofre **tutela** ou controle de finalidade.
+
+## Princípios implícitos em situações
+- **Supremacia do interesse público:** desapropriar para fazer uma escola.
+- **Indisponibilidade:** o agente não pode "perdoar" multa por amizade.
+- **Razoabilidade e proporcionalidade:** meio adequado, necessário e na medida.
+- **Autotutela (Súmula 473 do STF):** a Administração **anula** ato ilegal e **revoga** ato legal inconveniente.
+- **Motivação:** dizer o porquê do ato.
+- **Segurança jurídica:** respeitar situações consolidadas.
+- **Continuidade:** serviço essencial não para.
+
+## Ato administrativo em meia página
+**Requisitos (COFIFOMOB):** **co**mpetência, **fi**nalidade, **fo**rma, **mo**tivo, **ob**jeto.
+**Atributos (PATI):** **p**resunção de legitimidade, **a**utoexecutoriedade, **t**ipicidade, **i**mperatividade.
+
+| | Anulação | Revogação |
+|---|---|---|
+| Motivo | **Ilegalidade** | Conveniência |
+| Quem | Administração ou Judiciário | Só a Administração |
+| Efeito | Retroage (*ex tunc*) | Daí em diante (*ex nunc*) |
+
+Este tema caiu em **2017** e pode voltar.
+
+> Judiciário **anula**, mas não **revoga** ato de outro Poder.
+`,[
+['A Administração Pública pode rever seus próprios atos, anulando os ilegais e revogando os inconvenientes. Trata-se do princípio da',['autotutela.','impessoalidade.','especialidade.','publicidade.','continuidade.'],'Súmula 473 do STF.'],
+['O atributo do ato administrativo pelo qual se consideram verdadeiros, até prova em contrário, os fatos alegados pela Administração é a',['presunção de legitimidade e veracidade.','autoexecutoriedade.','imperatividade.','tipicidade.','discricionariedade.'],'A presunção é relativa: admite prova em contrário.'],
+['Criada por lei específica, com personalidade jurídica de direito público, para exercer atividade típica do Estado, a entidade é',['autarquia.','sociedade de economia mista.','empresa pública.','órgão autônomo.','organização social.'],'Empresa pública e sociedade de economia mista têm personalidade de direito privado.']]);
+
+aula('adm-1',String.raw`
+## Poder de polícia: definição que caiu
+É a atividade do Estado que **limita ou disciplina direitos** em benefício do **interesse público**. Está no art. 78 do Código Tributário Nacional.
+
+A banca inverte: "limita o interesse público em favor do indivíduo" é **falso**.
+
+**Ciclo de polícia**
+1. **Ordem:** a lei proíbe ou condiciona.
+2. **Consentimento:** licença ou autorização.
+3. **Fiscalização.**
+4. **Sanção:** multa, interdição, apreensão.
+
+## Polícia administrativa ou judiciária: casos
+
+| Situação | Qual |
+|---|---|
+| Interditar bar sem alvará | Administrativa |
+| Blitz para fiscalizar habilitação | Administrativa |
+| Investigar quem matou | **Judiciária** |
+| Patrulhamento preventivo da PM | Administrativa, de segurança (ostensiva) |
+| Cumprir mandado de prisão | Judiciária |
+
+A administrativa trata de **ilícito administrativo**; a judiciária, de **ilícito penal**. "A polícia administrativa atua quando há ilícito penal" foi alternativa **errada**.
+
+## Vinculado e discricionário
+- **Licença** para construir, com requisitos cumpridos: **vinculada**.
+- **Autorização** para fechar a rua em festa: **discricionária**.
+
+Discricionariedade não é arbitrariedade. Existe **dentro da lei**; o Judiciário controla a legalidade e a razoabilidade.
+
+## Abuso de poder: identifique
+
+| Caso | Tipo |
+|---|---|
+| Soldado aplica sanção que só o comandante pode aplicar | **Excesso** (competência) |
+| Comandante transfere desafeto para puni-lo | **Desvio** (finalidade) |
+| Autoridade deixa de decidir por capricho | **Omissão** |
+
+Toda conduta fora dos limites da lei que produz resultado ilegítimo é **abuso de poder**. Exercício **regular** de direito é o contrário disso.
+
+**Crime de abuso de autoridade:** Lei 13.869/2019. Exige finalidade específica de prejudicar, beneficiar, ou agir por mero capricho ou satisfação pessoal. Divergência na interpretação da lei **não** configura abuso.
+
+## Hierárquico e disciplinar
+**Hierárquico:** dar ordens, fiscalizar, rever atos, **delegar** (passar atribuição) e **avocar** (chamar para si, temporariamente).
+**Não se delega (Lei 9.784/1999):** ato **normativo**, decisão de **recurso** e competência **exclusiva**. Regra: **NO-R-EX**.
+
+**Disciplinar:** pune **servidores** e particulares com **vínculo especial**, como contratado, aluno de escola pública, preso. Multar motorista comum é poder de **polícia**, não disciplinar.
+
+## Regulamentar
+O chefe do Executivo detalha a lei por **decreto**. Não cria direito nem obrigação nova. **Decreto autônomo** (art. 84, VI): organizar a administração sem aumentar despesa nem criar órgão, e extinguir cargo **vago**.
+
+## Uso da força pela PM
+**Lei 13.060/2014:** prioridade a instrumentos de menor potencial ofensivo. **Não** é legítimo usar arma de fogo contra pessoa em fuga **desarmada** que não represente risco, nem contra veículo que fura bloqueio, **salvo** risco de morte ou lesão.
+
+> Punir quem **trabalha** para o Estado: disciplinar. Multar **qualquer um**: polícia.
+`,[
+['Autoridade competente que remove servidor com o fim de prejudicá-lo, e não de atender ao serviço, pratica',['desvio de poder.','excesso de poder.','exercício regular de direito.','ato vinculado válido.','delegação de competência.'],'A autoridade é competente, mas busca finalidade diversa do interesse público.'],
+['A multa aplicada pela vigilância sanitária a um restaurante particular decorre do poder',['de polícia.','disciplinar.','hierárquico.','regulamentar.','constituinte.'],'O restaurante não tem vínculo especial com a Administração. É limitação geral imposta a particulares.']]);
+
+aula('adm-2',String.raw`
+## Agentes públicos: o gênero
+
+| Espécie | Exemplo |
+|---|---|
+| **Agentes políticos** | Governador, deputado, secretário |
+| **Servidores estatutários** | Professor efetivo, delegado |
+| **Empregados públicos** | Funcionário da Caixa |
+| **Temporários** | Recenseador do IBGE |
+| **Militares** | PM, bombeiro, Forças Armadas |
+| **Particulares em colaboração** | Jurado, mesário |
+
+O policial militar é **militar do Estado**, com estatuto próprio. Não é servidor civil.
+
+## Cargo, emprego, função: teste
+- Tem **lei** e **estatuto**? Cargo.
+- Tem **carteira assinada** com concurso? Emprego.
+- É só **conjunto de tarefas**, sem cargo próprio? Função.
+
+Todo cargo tem função. Nem toda função tem cargo.
+
+## Comissão ou confiança
+
+| Cargo em comissão | Função de confiança |
+|---|---|
+| Servidor ou **pessoa de fora**, com percentual mínimo de efetivos fixado em lei | **Só** servidor **efetivo** |
+| Livre nomeação e **exoneração** | Livre designação e dispensa |
+| **Direção, chefia, assessoramento** | **Direção, chefia, assessoramento** |
+
+Nenhum dos dois serve para tarefa técnica comum.
+
+## Do concurso à estabilidade
+**Nomeação** (provimento) → **posse** (investidura) → **exercício** → **estágio probatório** (36 meses) → **estabilidade** (3 anos + avaliação).
+
+Reprovado no estágio é **exonerado**, com direito de defesa. Não é punição.
+
+**Exoneração** não é castigo. **Demissão** é **punição**.
+
+## Provimento derivado: histórias
+- João foi demitido, provou inocência e voltou: **reintegração**.
+- Quem ocupava a vaga de João e era estável volta ao cargo antigo: **recondução**.
+- Maria estava aposentada por doença e sarou: **reversão**.
+- Pedro perdeu parte da visão e foi para cargo compatível: **readaptação**.
+- O cargo de Ana foi extinto, ela ficou em **disponibilidade** com salário proporcional e depois voltou: **aproveitamento**.
+
+**Remoção não é provimento:** é deslocamento de lotação. **Transferência** e **ascensão** foram consideradas inconstitucionais como provimento. Em 2023, a banca pôs remoção e transferência nas alternativas erradas.
+
+## Vacância
+Exoneração, demissão, promoção, readaptação, aposentadoria, posse em cargo inacumulável, falecimento.
+
+## Remuneração
+**Vencimento:** valor básico. **Remuneração:** vencimento mais vantagens. **Subsídio:** parcela **única**, usada para policiais. **Teto:** subsídio dos ministros do **STF**.
+
+> **Exonerar** não pune. **Demitir** pune. Marque essa diferença.
+`,[
+['O retorno à ativa do servidor estável cuja demissão foi invalidada por decisão administrativa ou judicial denomina-se',['reintegração.','reversão.','recondução.','readaptação.','remoção.'],'Reversão é o retorno do aposentado; recondução, a volta ao cargo anterior.'],
+['As funções de confiança, segundo a Constituição, são exercidas',['exclusivamente por servidores ocupantes de cargo efetivo.','por qualquer cidadão.','por empregados terceirizados.','apenas por militares.','por pessoas aprovadas em processo seletivo simplificado.'],'Art. 37, V. Destinam-se a direção, chefia e assessoramento.']]);
+
+aula('adm-3',String.raw`
+## Onde a banca procura questões
+Na primeira parte do Estatuto, as cobranças de 2017, 2019 e 2023 foram **ingresso**, **escala hierárquica** e **provimento**. Domine essas três listas.
+
+## Hierarquia e disciplina: a definição
+- **Hierarquia:** organização da autoridade em **níveis diferentes**, com respeito à sequência de autoridade.
+- **Disciplina:** rigorosa observância e **acatamento integral** de leis, regulamentos, normas e disposições.
+
+A banca troca uma pela outra. **Hierarquia = níveis. Disciplina = cumprimento.** As duas valem entre policiais da ativa, da reserva e reformados.
+
+## Ingresso (arts. 5º e 6º)
+
+| Requisito | Detalhe |
+|---|---|
+| Nacionalidade | Brasileiro **nato ou naturalizado** |
+| Idade | **18 a 30** anos |
+| Altura | **1,60 m** homens; **1,55 m** mulheres |
+| Habilitação | **CNH B** |
+| Quitação | Militar e eleitoral |
+| Conduta | Idoneidade moral, por folha corrida |
+| Saúde | Exames médicos, físicos e **psicológicos** |
+
+Ingressa por **concurso público**, de provas ou provas e títulos, com **matrícula em curso** de formação. Troca clássica: exigir brasileiro **nato** está errado.
+
+> Confira no edital novo se idade, altura e habilitação foram mantidas. A lei pode ter sido alterada até lá.
+
+## Escala e antiguidade
+**Posto** é de oficial; **graduação**, de praça. Entre iguais, vale a **antiguidade**, contada da data da promoção ou nomeação. Aspirante-a-Oficial e alunos são **praças especiais**, não oficiais.
+
+**Ordem dos oficiais:** Coronel > Tenente-Coronel > Major > Capitão > 1º Tenente.
+**Ordem dos praças:** Subtenente > 1º Sargento > Cabo > Soldado.
+
+## Provimento (arts. 12 a 14)
+- **Nomeação:** permanente, para carreira; temporária, para cargo de livre nomeação.
+- **Reversão:** volta ao **serviço ativo**, por exemplo quando acaba o motivo da agregação.
+- **Reintegração:** volta após demissão invalidada.
+
+A resposta de 2023 foi **nomeação e reintegração**. As erradas traziam **remoção** e **transferência**.
+
+## Agregação
+O policial continua na ativa, mas **deixa de ocupar vaga** e fica **sem número**. Exemplos:
+- cargo policial-militar fora do quadro da PM;
+- espera de transferência para a reserva;
+- incapacidade temporária; mais de **12 meses** de licença para tratar da própria saúde;
+- licença para interesse particular ou para acompanhar cônjuge.
+
+O agregado **segue sujeito** à disciplina. **Quem agrega:** Governador, os oficiais; Comandante-Geral, os praças.
+
+## Excedente
+Situação **transitória** e **automática**: por exemplo, reverteu ao quadro completo ou foi promovido por **bravura** sem vaga. Diferente do agregado, ele **mantém número** e direitos, à espera da vaga.
+
+## Compromisso
+Depois de ingressar, o policial presta **compromisso de honra**, com aceitação consciente dos deveres.
+
+> **Agregado** sai da vaga. **Excedente** não achou vaga.
+`,[
+['Segundo a Lei Estadual nº 7.990/2001, a organização em carreira da autoridade em níveis diferentes, dentro da estrutura da Polícia Militar, corresponde ao conceito de',['hierarquia.','disciplina.','antiguidade.','agregação.','subordinação funcional civil.'],'Art. 3º, § 1º. Disciplina é o acatamento das leis e regulamentos.'],
+['É requisito de ingresso na PMBA, conforme o Estatuto,',['ser brasileiro nato ou naturalizado.','ser brasileiro nato.','ter no mínimo 21 anos.','possuir habilitação na categoria D.','ter estatura mínima de 1,65 m para ambos os sexos.'],'Art. 5º, I. A idade vai de 18 a 30 anos e a habilitação exigida é a categoria B.'],
+['O policial militar da ativa que deixa de ocupar vaga na escala hierárquica do seu Quadro, nela permanecendo sem número, está na situação de',['agregado.','excedente.','desertor.','reformado.','desaparecido.'],'Art. 21 do Estatuto.']]);
+
+aula('adm-4',String.raw`
+## Valores: decore por exclusão (art. 37)
+
+| Da organização | Do profissional |
+|---|---|
+| Dignidade do homem, disciplina, hierarquia, credibilidade, ética, efetividade, **solidariedade**, capacitação profissional, doutrina, tradição | Eficiência e eficácia, espírito profissional, aparência pessoal, autoestima, profissionalismo, bravura, **solidariedade**, dedicação |
+
+Pense: o que **eu** demonstro (bravura, aparência, dedicação) é do **profissional**. O que sustenta a **instituição** (hierarquia, doutrina, tradição) é da **organização**.
+
+## Ética policial (art. 39)
+Conduta irrepreensível **em serviço e fora dele**. Alguns preceitos:
+- amar a **verdade** e a responsabilidade;
+- respeitar a **dignidade da pessoa humana**;
+- cumprir ordens, **exceto as manifestamente ilegais**;
+- ser justo e imparcial;
+- praticar a solidariedade;
+- ser discreto e **não tratar de matéria sigilosa** fora do lugar próprio;
+- **não** usar o posto ou a graduação para obter **vantagem pessoal**.
+
+## Ordem ilegal
+Ordem **manifestamente ilegal** não obriga. Se o soldado cumpre ordem que qualquer pessoa veria como criminosa, ele **também responde**. Se a ilegalidade não era evidente, responde só o superior (art. 22 do Código Penal).
+
+## Comércio (art. 40)
+PM da ativa **não pode** administrar, gerenciar empresa ou comerciar. **Pode** ser **acionista ou quotista**. Oficiais do Quadro Complementar podem exercer a profissão técnica no meio civil, se compatível.
+
+## Transgressões (art. 51): exemplos
+Não levar ao superior falta que presenciou; retardar ordem sem justificativa; **simular doença**; faltar ou atrasar sem justificativa; **permutar serviço** sem permissão; abandonar serviço; portar arma sem registro; usar insígnia não regulamentar.
+
+## Sanções: qual cabe
+
+| Caso | Sanção |
+|---|---|
+| Descumprir dever funcional leve | **Advertência**, sempre **por escrito** |
+| **Reincidir** em falta punida com advertência | **Detenção**, até 30 dias, em **área livre do quartel** |
+| Tortura, corrupção, tráfico, deserção, improbidade, homicídio qualificado | **Demissão** |
+| Inativo que praticou falta grave | **Cassação de proventos** |
+
+**"Censura", "suspensão" e "prisão disciplinar"** não estão na lista do art. 52. A banca costuma inserir uma delas.
+
+A violência ou tortura contra cidadão leva à demissão **mesmo fora do serviço**. **Deixar de punir** transgressor nos casos de demissão também gera demissão.
+
+**Dosagem (art. 53):** natureza e gravidade, antecedentes, danos, agravantes e atenuantes.
+
+## Três responsabilidades ao mesmo tempo
+Um policial agride um cidadão sem motivo. Pode sofrer **processo criminal**, **sanção disciplinar** e **cobrança** do que o Estado indenizou. São independentes.
+
+Só a absolvição que **nega o fato** ou **nega a autoria** derruba a punição administrativa. Absolvição por **falta de provas** **não** derruba.
+
+Desconto por prejuízo ao erário: parcelas de até **um terço** da remuneração.
+
+## Apuração
+- Autoridade ciente é **obrigada** a apurar.
+- **Sindicância** (art. 60) pode levar a arquivamento, processo disciplinar, inquérito policial militar.
+- **Processo administrativo disciplinar:** contraditório e **ampla defesa**.
+- **Afastamento preventivo:** cautela, não punição.
+
+> Absolvido por **falta de provas** ainda pode ser punido na esfera administrativa.
+`,[
+['Não está entre as sanções disciplinares previstas no art. 52 do Estatuto dos Policiais Militares da Bahia',['a suspensão por noventa dias.','a advertência.','a detenção.','a demissão.','a cassação de proventos de inatividade.'],'O rol traz advertência, detenção, demissão e cassação de proventos.'],
+['Policial militar foi absolvido no processo criminal por falta de provas. Quanto à responsabilidade administrativa pelo mesmo fato,',['ela pode subsistir, pois a absolvição não negou o fato nem a autoria.','ela fica automaticamente afastada.','ela só existiria se houvesse condenação criminal.','ela é convertida em multa.','ela passa ao Ministério Público.'],'Apenas a negativa do fato ou da autoria vincula a esfera administrativa.']]);
+
+;
+aula('pen-0',String.raw`
+## Roteiro para qualquer caso
+A FCC conta uma história e pede o enquadramento. Siga a ordem:
+1. **O que a pessoa queria?** Dolo ou culpa.
+2. **O resultado aconteceu?** Consumado ou não.
+3. **Se não, por quê?** Impedida por fora (tentativa) ou porque **desistiu**.
+4. **Reparou o dano?** Quando?
+5. **Agiu protegida** por alguma excludente?
+
+## Caminho do crime
+**Cogitação** (só pensar: não se pune) → **preparação** (em regra não se pune) → **execução** → **consumação**. O exaurimento vem depois e não muda a consumação.
+
+## Quatro institutos, uma história
+Rui quer matar Beto a tiros.
+- Atira, erra, e a polícia o segura: **tentativa** (branca ou incruenta, se não feriu).
+- Atira uma vez, tem mais balas e **para porque quis**: **desistência voluntária**. Responde pela lesão, se houve.
+- Acerta, se arrepende, leva ao hospital e **salva**: **arrependimento eficaz**. Se Beto morre mesmo assim, é homicídio consumado.
+- Atira em quem **já estava morto**: **crime impossível**.
+
+## Arrependimento posterior: caiu em 2023
+**Requisitos (art. 16)**
+1. Crime **sem violência ou grave ameaça à pessoa** (furto, estelionato, apropriação).
+2. Reparar o dano ou restituir a coisa.
+3. Até o **recebimento** da denúncia ou queixa.
+4. **Ato voluntário** do agente.
+
+**Oferecimento não é recebimento.** O promotor **oferece**; o juiz **recebe**. Se a denúncia foi oferecida, mas o juiz ainda não a examinou, **ainda dá tempo**.
+
+**E o comparsa?** Se um dos autores do furto devolve o bem, a redução **alcança também o outro**, mesmo que ele não soubesse. A restituição é circunstância **objetiva**, e circunstâncias objetivas se comunicam. Era esse o centro da questão.
+
+| | Quando | Efeito |
+|---|---|---|
+| Arrependimento **eficaz** | Antes da consumação | Responde só pelos atos já praticados |
+| Arrependimento **posterior** | Depois da consumação, até o recebimento | Pena reduzida de 1/3 a 2/3 |
+| Reparação **depois** do recebimento | Até o julgamento | Só **atenuante** |
+
+## Concurso de pessoas (arts. 29 a 31)
+**Requisitos:** mais de uma pessoa, conduta relevante de cada uma, **vínculo** entre elas, mesmo crime.
+- **Coautor:** executa. **Partícipe:** instiga ou ajuda.
+- **Participação de menor importância:** reduz de 1/6 a 1/3.
+- **Cooperação dolosamente distinta:** quem quis crime menos grave responde por ele; aumenta até metade se o pior era previsível.
+- Circunstância **pessoal** não se comunica, **salvo se elementar** do crime. O particular que ajuda servidor no peculato, sabendo da função, responde por **peculato**.
+
+## Dolo eventual ou culpa consciente
+Nos dois, a pessoa **prevê** o resultado.
+- **Dolo eventual:** "se acontecer, tanto faz".
+- **Culpa consciente:** "vai dar certo, eu consigo evitar".
+
+**Crime preterdoloso:** dolo no começo, culpa no resultado mais grave. Ex.: lesão seguida de morte.
+
+## Lei penal no tempo (caiu em 2017)
+Lei nova que **beneficia** retroage, até após a condenação. Lei que **piora** não retroage. *Abolitio criminis*: o fato deixa de ser crime. Lei **temporária** e **excepcional** continuam valendo para fatos da sua vigência.
+**Tempo do crime:** momento da **ação** (atividade). **Lugar:** onde agiu ou onde se deu o resultado (ubiquidade). **LUTA:** **L**ugar **U**biquidade, **T**empo **A**tividade.
+
+> Denúncia **oferecida** e não recebida: o arrependimento posterior **ainda cabe**.
+`,[
+['Lia e Téo furtaram uma bicicleta. Antes de o juiz receber a denúncia, Téo devolveu o bem, por vontade própria, sem avisar Lia. A redução de pena pelo arrependimento posterior',['alcança os dois agentes.','alcança somente Téo.','não alcança ninguém, pois já havia inquérito.','alcança somente Lia.','só caberia se o crime tivesse violência.'],'A restituição é circunstância objetiva e se comunica aos demais. O limite é o recebimento da denúncia.'],
+['Após iniciar a execução de um furto, o agente, podendo prosseguir, decide por conta própria ir embora sem levar nada. Houve',['desistência voluntária.','tentativa.','arrependimento posterior.','crime impossível.','furto consumado.'],'Ele podia continuar e não quis. Responde só pelos atos já praticados, se forem crime.'],
+['Lei nova que reduz a pena de um crime aplica-se',['também aos fatos anteriores, mesmo após condenação definitiva.','somente aos fatos futuros.','somente aos processos que ainda não tenham sentença de mérito.','apenas se o réu for primário.','apenas com autorização da vítima.'],'A lei penal mais benéfica retroage: CF, art. 5º, XL, e CP, art. 2º, parágrafo único.']]);
+
+aula('pen-1',String.raw`
+## Legítima defesa: caso resolvido
+Um policial de folga é assaltado. O ladrão foge. **Uma hora depois**, o policial o encontra a quilômetros dali e **atira**, matando-o. É legítima defesa?
+
+**Não.** A agressão **já tinha acabado**: não era atual nem iminente. Foi vingança, ou seja, **homicídio doloso**. Também não é:
+- **excesso** de legítima defesa, porque ela nem começou;
+- **estrito cumprimento do dever legal**, porque nenhuma lei manda atirar em quem foge sem oferecer risco;
+- **inexigibilidade de conduta diversa**, porque ele podia prender.
+
+Foi exatamente a armadilha de 2023. O tempo é o ponto-chave.
+
+| Momento da agressão | Cabe legítima defesa? |
+|---|---|
+| Vai acontecer agora (**iminente**) | Sim |
+| Está acontecendo (**atual**) | Sim |
+| **Já acabou** | **Não** |
+| Talvez aconteça outro dia (futura) | **Não** |
+
+## Requisitos, um a um
+1. **Injusta:** contrária ao direito. Quem resiste a prisão **legal** não está em legítima defesa.
+2. **Meio necessário:** o menos lesivo entre os disponíveis e suficientes.
+3. **Uso moderado:** parar quando a agressão cessa.
+4. **Direito próprio ou alheio.**
+
+**Tipos**
+- **Sucessiva:** o agressor inicial reage ao **excesso** da vítima. Cabe.
+- **Putativa:** a pessoa **imagina** a agressão. É erro, tratado à parte.
+- **Recíproca** real: **não** existe, porque as duas agressões não podem ser justas ao mesmo tempo.
+- **Honra:** a tese da "legítima defesa da honra" é **inconstitucional** (STF, ADPF 779).
+
+## Legítima defesa e estado de necessidade
+
+| Legítima defesa | Estado de necessidade |
+|---|---|
+| **Agressão humana** injusta | **Perigo** (animal, fogo, naufrágio) |
+| Atual ou **iminente** | **Atual** |
+| Pode reagir mesmo podendo fugir | Só se não havia **outro modo** |
+
+Cão ataca sozinho: estado de necessidade. Cão **atiçado** pelo dono: legítima defesa, porque o animal é a arma.
+
+**Dever legal de enfrentar o perigo:** o bombeiro não pode abandonar a vítima só porque há risco.
+
+## Culpabilidade
+**Imputabilidade.** Menor de 18 responde pelo **ECA**. Doença mental: precisa ser **inteiramente** incapaz ao tempo do fato para isentar; incapacidade **parcial** reduz de 1/3 a 2/3 (semi-imputável).
+
+**Embriaguez**
+
+| Tipo | Efeito |
+|---|---|
+| Voluntária ou culposa | **Não** isenta |
+| Acidental **completa** | Isenta |
+| Acidental incompleta | Reduz |
+| Preordenada (bebeu para cometer) | **Agrava** |
+
+**Coação moral irresistível:** culpável é quem coage. **Coação física** irresistível: não há sequer conduta.
+
+**Desconhecer a lei** não desculpa. Erro sobre a ilicitude **inevitável** isenta; **evitável** reduz de 1/6 a 1/3.
+
+## Contravenção
+Decreto-Lei 3.688/1941. Exemplos: **jogo do bicho**, **vias de fato** (empurrão sem lesão), perturbação do sossego, exercício irregular de profissão. Prisão simples de até **5 anos**; julgada em regra no Juizado, sempre na Justiça **Estadual**, salvo foro.
+
+> Fuga do agressor **encerra** a legítima defesa. Dali em diante, o caso é de prisão.
+`,[
+['Rex, cão sem dono, avança contra uma criança. Um homem mata o animal para salvá-la, sem outro meio disponível. Sua conduta está amparada',['pelo estado de necessidade.','pela legítima defesa.','pelo estrito cumprimento do dever legal.','pela coação irresistível.','pela obediência hierárquica.'],'Animal agindo sozinho gera perigo, não agressão humana injusta.'],
+['Após ser roubado, Caio encontra o autor no dia seguinte, desarmado, e o agride até causar lesões. Caio',['responde pelo crime, pois a agressão sofrida não era atual nem iminente.','age em legítima defesa, pois apenas reagiu a um crime anterior.','age em estado de necessidade.','age no exercício regular de direito.','fica isento por coação moral.'],'Reagir a agressão encerrada é vingança, não defesa.']]);
+
+aula('pen-2',String.raw`
+## Homicídio: classificar em três perguntas
+1. Houve **dolo**? Se não, culposo (detenção, 1 a 3 anos).
+2. Há motivo que **diminui**? Privilegiado.
+3. Há motivo ou meio que **piora**? Qualificado.
+
+## Torpe ou fútil
+
+| Torpe | Fútil |
+|---|---|
+| Repugnante, vil | Pequeno demais, desproporcional |
+| Matar por herança, por dinheiro, por preconceito | Matar por causa de som alto, por uma cerveja |
+
+**Ausência de motivo** não se confunde com motivo fútil, segundo entendimento majoritário.
+
+## Privilégio e qualificadora juntos
+Pode, se a qualificadora é **objetiva** (meio ou modo). Ex.: pai mata com veneno o estuprador da filha. O homicídio **privilegiado-qualificado** **não é hediondo**.
+
+**Atenção à emoção:** no privilégio, é "**domínio** de violenta emoção, **logo após** injusta provocação da vítima". Só **influência** da emoção é atenuante.
+
+## Feminicídio (art. 121-A)
+Matar mulher **por razões da condição do sexo feminino**: violência doméstica e familiar **ou** menosprezo ou discriminação à condição de mulher. Pena de **20 a 40 anos**.
+**Aumento de 1/3 até metade:** gestação ou três meses após o parto; vítima menor de 14, maior de 60 ou com deficiência; na presença de pais ou filhos; descumprindo **medida protetiva**.
+
+Nem todo homicídio de mulher é feminicídio. Mulher morta em assalto comum: **latrocínio**.
+
+## Induzimento ao suicídio ou à automutilação (122)
+Induzir, instigar ou auxiliar. A vítima menor de 14 ou sem discernimento que morre leva ao **homicídio**.
+
+## Infanticídio e aborto
+**Infanticídio (123):** a **mãe**, sob influência do estado **puerperal**, mata o filho durante o parto ou logo após. **Aborto (124 a 128):** permitido se não há outro meio de salvar a gestante, em gravidez de **estupro**; e, pelo STF, em **anencefalia**.
+
+## Lesão corporal: exemplos
+
+| Caso | Grau |
+|---|---|
+| Olho roxo que some em dias | Leve |
+| Braço quebrado, **40 dias** sem trabalhar | **Grave** |
+| Perdeu **parte** da visão de um olho | Grave (debilidade) |
+| **Perdeu** a visão de um olho | Grave: o outro mantém o **sentido** da visão |
+| Cegou dos **dois** olhos | **Gravíssima** (perda do sentido) |
+| Cicatriz profunda permanente no rosto | **Gravíssima** (deformidade) |
+
+A incapacidade é para **ocupações habituais**, não só trabalho.
+
+**Violência doméstica (§ 9º):** pena de 2 a 5 anos. **Contra mulher por razões do sexo feminino (§ 13):** também 2 a 5 anos. Lesão leve ou culposa comum depende de **representação**; contra a mulher em violência doméstica, a ação é **incondicionada** (Súmula 542 do STJ).
+
+## Homicídio e latrocínio
+
+| Queria | Crime |
+|---|---|
+| Matar | Homicídio, **Tribunal do Júri** |
+| Roubar, e matou por causa do roubo | **Latrocínio**, juiz comum (Súmula 603 do STF) |
+
+Latrocínio se consuma com a **morte**, mesmo sem levar o bem (Súmula 610).
+
+## Rixa
+Mínimo de **três**, com agressões **recíprocas** e confusas. Se dois grupos definidos brigam, não é rixa. Morte ou lesão grave: rixa **qualificada**, para todos que participaram.
+
+> Perder **um** olho é lesão **grave**. Perder **a visão** é **gravíssima**.
+`,[
+['Em discussão por causa de uma vaga de estacionamento, um motorista mata o outro. A qualificadora aplicável é o motivo',['fútil.','torpe.','de relevante valor moral.','de violenta emoção.','político.'],'O motivo é insignificante e desproporcional. Torpe é o motivo repugnante, como matar por dinheiro.'],
+['Da agressão resultou à vítima incapacidade para as ocupações habituais por 35 dias. A lesão corporal é',['grave.','leve.','gravíssima.','culposa.','seguida de morte.'],'Art. 129, § 1º, I: incapacidade por mais de 30 dias.']]);
+
+aula('pen-3',String.raw`
+## Constrangimento ilegal ou outro crime
+O 146 é **subsidiário**: só vale se não houver crime mais específico.
+
+| O agente obriga a vítima a | Crime |
+|---|---|
+| Entregar dinheiro ou senha | **Extorsão** (158) |
+| Praticar ato sexual | **Estupro** (213) |
+| Confessar, com sofrimento intenso | **Tortura** |
+| Sair de uma praça pública, sem direito de exigir | **Constrangimento ilegal** |
+| Ficar presa em um cômodo | **Cárcere privado** (148) |
+
+**Não é constrangimento ilegal:** intervenção médica sem consentimento em **iminente perigo de vida** e coação para **impedir suicídio**.
+
+"**Mais de três pessoas**" significa no mínimo **quatro**. Pena em dobro **e** cumulativa também com uso de **armas**. Responde ainda pela violência.
+
+## Ameaça
+**Requisitos:** mal **injusto** (contra o direito) e **grave** (capaz de intimidar).
+- "Vou te processar": **não** é ameaça, é direito.
+- "Que um raio te parta": não depende de quem fala, não é ameaça.
+- "Vou te matar", por áudio: é ameaça.
+
+É crime **formal**: consuma-se quando a vítima toma conhecimento, mesmo que não se assuste.
+
+**Ação:** pública **condicionada à representação**. Prazo de **6 meses** a partir de quando se sabe quem é o autor. **Exceção:** contra mulher por razões do sexo feminino: **incondicionada** e pena em **dobro**.
+
+## Perseguição
+Exige **reiteração** mais um destes efeitos: ameaça à integridade, restrição da locomoção ou invasão da privacidade. Vale **por qualquer meio**, inclusive redes sociais. Pena: reclusão de 6 meses a 2 anos e multa. Aumenta **metade** contra criança, adolescente, idoso, mulher pela condição feminina, com concurso de pessoas ou arma.
+
+**Violência psicológica contra a mulher (147-B):** causar dano emocional por ameaça, humilhação, isolamento, chantagem. Reclusão de 6 meses a 2 anos e multa. Pode ser um só ato, desde que cause o **dano**.
+
+## Sequestro e cárcere privado
+- **Sequestro:** a vítima tem algum espaço (um sítio). **Cárcere privado:** espaço reduzido (um quarto).
+- É crime **permanente**: enquanto dura, há **flagrante** a qualquer momento, e a polícia pode entrar na casa.
+- Se resulta grave sofrimento físico ou moral por maus-tratos: **2 a 8 anos**.
+
+## Redução a condição análoga à de escravo (149)
+Trabalho forçado, **jornada exaustiva**, condições **degradantes** ou restrição da locomoção por **dívida**. Basta **uma** das situações. Pena de 2 a 8 anos.
+
+## Tráfico de pessoas (149-A)
+Agenciar, recrutar, transportar com ameaça, violência, fraude ou abuso, para remover órgãos, trabalho escravo, servidão, adoção ilegal ou exploração sexual. Pena de 4 a 8 anos.
+
+> Reter alguém para **pedir resgate** é crime contra o **patrimônio** (159). Sem pedido de vantagem, é contra a **liberdade** (148).
+`,[
+['Um homem mantém a ex-companheira trancada em um quarto por dois dias, sem exigir nada em troca. O crime é, em tese,',['sequestro e cárcere privado.','extorsão mediante sequestro.','ameaça.','constrangimento ilegal.','perseguição.'],'Há privação da liberdade sem finalidade de resgate. O fato de ser ex-companheira pode qualificar ou agravar.'],
+['O crime de sequestro e cárcere privado, quanto à consumação, é classificado como',['permanente.','instantâneo.','culposo.','de menor potencial ofensivo em qualquer caso.','impossível.'],'A consumação se prolonga enquanto dura a privação, o que autoriza a prisão em flagrante nesse período.']]);
+
+aula('pen-4',String.raw`
+## Três perguntas para achar o crime
+1. O agente **já tinha a coisa** de forma lícita? Apropriação indébita.
+2. Usou **violência ou ameaça**? Roubo ou extorsão.
+3. Usou **engano**? Estelionato ou furto mediante fraude.
+
+## Comparações que caem
+
+| Situação | Crime |
+|---|---|
+| Puxa a carteira do bolso sem a vítima notar | **Furto** (destreza) |
+| Puxa a bolsa com força e derruba a vítima | **Roubo** |
+| Aponta estilete e toma o dinheiro | **Roubo** com arma branca |
+| Ameaça para a vítima **fazer um Pix** | **Extorsão** |
+| Alugou o carro e não devolveu | **Apropriação indébita** |
+| Vítima, enganada, **entrega** o bem | **Estelionato** |
+| Agente engana para **distrair** e pegar | **Furto mediante fraude** |
+| Compra celular sabendo que é roubado | **Receptação** |
+
+## Furto em detalhes
+**Consumação:** com a **posse** da coisa, ainda que por pouco tempo e com perseguição imediata (Súmula 582 do STJ, para o roubo; mesma lógica no furto).
+
+**Privilegiado (§ 2º):** réu **primário** e coisa de **pequeno valor**. O juiz pode trocar reclusão por detenção, reduzir de 1/3 a 2/3 ou aplicar só multa.
+
+**Princípio da insignificância:** mínima ofensividade, nenhuma periculosidade, reduzido grau de reprovação, lesão inexpressiva. Não é automático e **não se aplica ao roubo**.
+
+**Energia elétrica** equivale a coisa móvel. "**Gato**" de energia é furto.
+**Furto de uso** (pega e devolve logo, intacto, sem intenção de ficar): fato **atípico** no Código Penal comum. No **CPM**, é crime (art. 241).
+
+## Roubo
+- **Próprio:** violência **antes ou durante**.
+- **Impróprio:** violência **logo depois**, para garantir a coisa ou a fuga.
+- **Arma de brinquedo:** serve como ameaça, configura roubo, mas **não** aumenta a pena por arma.
+- **Roubo com lesão grave:** § 3º, I. **Com morte:** latrocínio, **hediondo**.
+
+## Extorsão
+- **Comum (158):** depende da colaboração da vítima. **Formal**: consuma-se com o constrangimento, mesmo sem receber (Súmula 96 do STJ).
+- **Sequestro-relâmpago (§ 3º):** restringe a liberdade para obter a vantagem.
+- **Mediante sequestro (159):** priva da liberdade para pedir **resgate**. Hediondo. **Delação** que facilita a libertação reduz de 1/3 a 2/3.
+
+## Apropriação e estelionato
+Na **apropriação**, a má intenção nasce **depois** da posse. No **estelionato** (171), já existe **antes**, e a fraude serve para obter o bem. Estelionato, em regra, depende de **representação**. Há forma qualificada por **fraude eletrônica**.
+
+## Imunidades (181 a 183)
+**Isento de pena** quem comete contra **cônjuge** na constância do casamento, ascendente ou descendente. **Não vale** com violência ou ameaça, para o estranho que participa, nem contra vítima com **60 anos ou mais**.
+
+> Levou **sem** a vítima agir: roubo. Precisou que a vítima **agisse**: extorsão.
+`,[
+['Agente rende a vítima e a obriga, sob grave ameaça, a digitar a senha e transferir dinheiro pelo celular. O enquadramento mais adequado é',['extorsão.','furto qualificado.','estelionato.','apropriação indébita.','receptação.'],'A vantagem dependia da colaboração da vítima. Se houver restrição relevante da liberdade, incide a forma qualificada.'],
+['Quem recebe licitamente um notebook emprestado e depois decide vendê-lo como se fosse seu comete',['apropriação indébita.','furto.','roubo.','receptação.','extorsão.'],'A posse inicial era lícita. O dolo surgiu depois.'],
+['Logo após subtrair um celular sem ser notado, o agente é alcançado pelo dono e o agride para fugir com o aparelho. Trata-se de',['roubo impróprio.','furto simples.','roubo próprio.','extorsão.','lesão corporal apenas.'],'A violência foi empregada depois da subtração, para assegurar a posse ou a impunidade: art. 157, § 1º.']]);
+
+aula('pen-5',String.raw`
+## Importunação, assédio ou estupro
+A história de 2023: alguém passa a mão no corpo da vítima, na rua, e foge. Use esta chave:
+
+| Pergunta | Se sim |
+|---|---|
+| Houve **violência ou grave ameaça**? | **Estupro** (213) |
+| Vítima **menor de 14** ou incapaz de consentir ou resistir? | **Estupro de vulnerável** (217-A) |
+| Agente é **superior** no trabalho e usa isso? | **Assédio sexual** (216-A) |
+| Ato libidinoso **sem consentimento** e nada disso? | **Importunação sexual** (215-A) |
+
+- Beijo roubado, toque em ônibus, masturbação diante de alguém: importunação.
+- Contato com menor de 14 é estupro de vulnerável **ainda que ela "consinta"** e mesmo com namoro (Súmula 593 do STJ).
+- Assédio exige constranger para obter **vantagem ou favorecimento sexual**. Cantada entre colegas do mesmo nível não é assédio do art. 216-A.
+- "Estupro privilegiado" **não existe**.
+
+**Divulgar cena íntima sem consentimento (218-C):** reclusão de **4 a 10 anos** e multa. **Registrar** sem autorização é o crime do art. 216-B.
+
+## Corrupção: olhe o verbo e a pessoa
+
+| Cena | Particular | Servidor |
+|---|---|---|
+| Particular **oferece**, servidor **aceita** | Corrupção **ativa** | Corrupção **passiva** |
+| Particular oferece, servidor **recusa** e prende | Corrupção ativa | Nenhum crime |
+| Servidor **solicita**, particular dá | Em regra, **nenhum** por só entregar | Corrupção passiva |
+| Servidor **exige** | **Vítima** | **Concussão** |
+
+**Corrupção passiva privilegiada (317, § 2º):** o servidor cede a **pedido ou influência**, sem vantagem. Ex.: deixar de multar porque um amigo pediu. Pena menor.
+
+**Prevaricação (319):** age por **interesse ou sentimento pessoal**: amizade, raiva, preguiça. Ninguém pediu.
+
+**Condescendência criminosa (320):** chefe, por **indulgência**, não pune subordinado nem comunica quem pode punir.
+
+Policial que recebe para não apreender máquinas de jogo: **passiva**. O dono das máquinas: **ativa**, e ainda responde pela contravenção.
+
+## Particular contra a Administração
+- **Resistência (329):** oposição a ato **legal** com violência ou ameaça.
+- **Desobediência (330):** não cumpre ordem legal, **sem** violência.
+- **Desacato (331):** humilha o servidor no exercício ou em razão da função.
+
+Fugir correndo, sem agredir, **não** é resistência.
+
+## Tortura, inciso por inciso
+**Quem comete:** qualquer pessoa, nas modalidades de constrangimento; quem tem **guarda, poder ou autoridade**, no castigo.
+
+| Resultado ou causa | Pena |
+|---|---|
+| Básica | 2 a 8 anos |
+| Lesão grave ou gravíssima | **4 a 10** |
+| Morte | **8 a 16** |
+| Agente público; vítima criança, gestante, pessoa com deficiência, adolescente, maior de 60; mediante **sequestro** | **+1/6 a 1/3** |
+| **Omissão** de quem devia evitar ou apurar | **Detenção**, 1 a 4 |
+
+**Trocas da banca**
+- "Aumenta **até o dobro** se mediante sequestro": falso, é **1/6 a 1/3**.
+- "Cumprimento **integralmente** em regime fechado": falso. A lei diz que **iniciará** em regime fechado, e admite progressão. O STF ainda afasta a obrigatoriedade do regime inicial fechado em casos hediondos.
+- A **perda do cargo** é efeito **automático** da condenação, e a interdição é pelo **dobro** da pena.
+- A lei vale para fato **fora do Brasil**, se a vítima é brasileira ou o agente está sob jurisdição brasileira.
+
+**Tortura ou maus-tratos (136)?** Maus-tratos: abuso de meio de correção que **expõe a perigo**. Tortura: **intenso sofrimento** como castigo.
+
+> Racismo prescreve? **Não**. Tortura prescreve? A Constituição **não** a incluiu entre os imprescritíveis.
+`,[
+['Em um ônibus lotado, um homem encosta-se propositalmente em uma passageira, com fim libidinoso e sem consentimento, sem usar violência ou ameaça. Trata-se, em tese, de',['importunação sexual.','estupro.','assédio sexual.','estupro de vulnerável.','ameaça.'],'Art. 215-A: ato libidinoso sem anuência, sem violência ou grave ameaça.'],
+['Conforme a Lei nº 9.455/1997, se da tortura resulta morte, a pena é de reclusão de',['8 a 16 anos.','4 a 10 anos.','2 a 8 anos.','12 a 30 anos.','20 a 40 anos.'],'Art. 1º, § 3º. Com lesão grave ou gravíssima, a pena é de 4 a 10 anos.'],
+['Servidor que deixa de praticar ato de ofício para satisfazer sentimento pessoal, sem pedido de ninguém e sem vantagem, comete',['prevaricação.','corrupção passiva.','concussão.','peculato.','desobediência.'],'Art. 319. Se cedesse a pedido de outrem, seria corrupção passiva privilegiada.']]);
+
+aula('igu-0',String.raw`
+## Por que essa matéria soma pontos fáceis
+Parte dela **repete Constitucional**. Em 2023, uma das cinco questões pedia os **objetivos** da República, com a inclusão falsa de "permitido o anonimato". Quem sabe o art. 3º e o art. 5º, IV, já responde.
+
+## Discriminação que a Constituição proíbe
+
+| Artigo | Regra |
+|---|---|
+| 3º, IV | Origem, raça, sexo, cor, idade e **quaisquer outras formas** de discriminação |
+| 5º, XLI | A lei punirá discriminação que atente contra direitos |
+| 7º, XX | Proteção do mercado de trabalho da **mulher** |
+| 7º, XXX | Proibida diferença de salário, função ou admissão por **sexo, idade, cor ou estado civil** |
+| 7º, XXXI | Proibida discriminação do trabalhador com **deficiência** |
+| 226, § 5º | Direitos iguais do homem e da mulher na sociedade conjugal |
+| 226, § 8º | O Estado coíbe a **violência** no âmbito da família |
+| 215, § 1º | Protege culturas populares, indígenas e **afro-brasileiras** |
+| 216, § 5º | **Tombados** documentos e sítios de antigos **quilombos** |
+| ADCT, 68 | Propriedade definitiva aos **remanescentes de quilombos** |
+
+## Crimes e fiança: tabela que resolve
+"É afiançável o crime de..." Risque os inafiançáveis da Constituição:
+- **racismo**;
+- **grupos armados** contra a ordem constitucional;
+- **tortura, tráfico, terrorismo e hediondos**.
+
+O que sobrar é, em princípio, **afiançável**. A **ameaça** em contexto doméstico admite fiança. Na prova de 2023, foi a resposta. O **descumprimento de medida protetiva** também admite, mas só concedida pelo **juiz**.
+
+## Igualdade formal e material
+- **Formal:** a mesma regra para todos.
+- **Material:** regra diferente para situação diferente.
+
+**Exemplos de igualdade material:** vagas reservadas em concurso (**Lei 15.142/2025**, que elevou para **30%** a cota federal para negros, indígenas e quilombolas), licença-maternidade, teste físico com índices distintos.
+
+A distinção é válida se tiver **motivo razoável** ligado à finalidade. Altura mínima para policial, por exemplo, precisa estar em **lei** e ser justificada pela função.
+
+## Constituição da Bahia: detalhes que viram questão
+- **286:** racismo é inafiançável e imprescritível, com pena de reclusão.
+- **287:** vedadas **licitação** e intercâmbio cultural ou desportivo **oficial** com países de política oficial de discriminação racial.
+- **288:** disciplina sobre a participação do **negro** na formação histórica, na rede estadual **e** nos cursos de formação do servidor **civil e militar**. O **seu** curso de formação está incluído.
+- **289:** publicidade com **mais de duas pessoas** inclui uma da raça negra. Caiu em 2017.
+- **290:** 20 de novembro.
+
+> "Livre manifestação do pensamento, **vedado** o anonimato." Trocar por "permitido" foi pegadinha de prova.
+`,[
+['Nos termos da Constituição Federal, é vedada diferença de salários, de exercício de funções e de critério de admissão por motivo de',['sexo, idade, cor ou estado civil.','qualificação técnica.','tempo de serviço.','carga horária.','escolaridade exigida em lei.'],'Art. 7º, XXX.'],
+['Entre os crimes abaixo, admite fiança, segundo a Constituição Federal,',['o furto simples.','o racismo.','a tortura.','o tráfico ilícito de entorpecentes.','a ação de grupos armados contra a ordem constitucional.'],'Os outros quatro são inafiançáveis: art. 5º, XLII, XLIII e XLIV.']]);
+
+aula('igu-1',String.raw`
+## Educação: caiu em 2023
+**Art. 11:** nos estabelecimentos de ensino **fundamental e médio**, **públicos e privados**, é **obrigatório** o estudo da **história geral da África** e da **história da população negra no Brasil**.
+- O conteúdo entra em **todo o currículo**, não numa disciplina isolada.
+- O Poder Executivo fomenta a **formação de professores** e material didático.
+
+As alternativas erradas trocaram "obrigatório" por "facultativo" ou limitaram a **escola pública** ou ao **ensino médio**.
+
+## Treine os conceitos com exemplos
+
+| Exemplo | Conceito |
+|---|---|
+| Loja impede a entrada de pessoa negra | **Discriminação racial** |
+| Negros têm renda média menor sem justificativa | **Desigualdade racial** |
+| Mulheres negras ganham menos que os demais grupos | **Desigualdade de gênero e raça** |
+| Reserva de vagas em universidade | **Ação afirmativa** |
+| Programa estadual de saúde para doença falciforme | **Política pública** |
+
+**Autodeclaração** é a base para definir população negra: **pretos e pardos**, conforme o IBGE.
+
+## Direitos: o essencial de cada capítulo
+**Saúde.** Acesso universal e igualitário ao SUS; participação de movimentos negros no controle social; dados por **cor**.
+
+**Cultura.** Reconhecimento de clubes e sociedades negras; comemoração de personalidades; proteção à **capoeira**, que pode ser ensinada em escola pública e privada por **mestres reconhecidos**.
+
+**Religião (arts. 23 a 26).** Inviolável a liberdade de crença. Compreende culto, festas, objetos religiosos, publicação, doações e **denúncia** de violações. Há direito a **assistência religiosa** em hospitais e unidades de internação, **inclusive** para quem cumpre pena. O poder público combate a **intolerância**, inclusive a difusão de ódio na mídia.
+
+**Terra e moradia.** Remanescentes de **quilombos** que ocupam suas terras têm **propriedade definitiva**, com títulos emitidos pelo Estado.
+
+**Trabalho.** Igualdade de oportunidades é responsabilidade do **poder público**, com incentivo ao setor privado. Pode haver critérios para ampliar a participação negra em **cargos em comissão**.
+
+**Comunicação.** Filmes e programas devem dar oportunidade a atores e técnicos negros; vedada discriminação.
+
+**Segurança.** O Estado adota medidas para coibir a **violência policial** incidente sobre a população negra (art. 53). Tema direto para a sua profissão.
+
+## Sinapir e ouvidorias
+- **Sinapir:** organiza as políticas contra as desigualdades étnicas. Estados, DF e Municípios entram por **adesão**; a iniciativa privada é incentivada.
+- **Ouvidorias Permanentes:** no Legislativo e no Executivo federais.
+- As vítimas têm acesso à Ouvidoria, à **Defensoria**, ao **Ministério Público** e ao Judiciário.
+
+O Estatuto **não** criou cotas numéricas para universidades. Isso veio na **Lei 12.711/2012**.
+
+> **Obrigatório, fundamental e médio, público e privado.** Quatro palavras que resolvem o art. 11.
+`,[
+['Segundo o Estatuto da Igualdade Racial, os conteúdos referentes à história da população negra no Brasil serão ministrados',['no âmbito de todo o currículo escolar.','apenas em disciplina optativa.','somente na semana de 20 de novembro.','só no ensino superior.','apenas em escolas públicas.'],'Art. 11, § 1º.'],
+['Toda situação injustificada de diferenciação de acesso e fruição de bens, serviços e oportunidades, em virtude de raça, cor, descendência ou origem, corresponde ao conceito legal de',['desigualdade racial.','discriminação racial.','ação afirmativa.','política pública.','população negra.'],'A discriminação é a distinção ou exclusão; a desigualdade é a situação resultante.']]);
+
+aula('igu-2',String.raw`
+## Racismo ou injúria racial: ainda importa?
+Sim. As duas estão na mesma lei e são inafiançáveis e imprescritíveis, mas o **artigo** muda.
+
+| | Injúria racial (2º-A) | Racismo (20) |
+|---|---|---|
+| Alvo | **Pessoa determinada** | **Grupo**, coletividade |
+| Exemplo | Xingar um torcedor pela cor | Post dizendo que negros são inferiores |
+| Pena | 2 a 5 anos | 1 a 3; em rede social, **2 a 5** |
+
+**Origem:** a injúria racial ficava no Código Penal (140, § 3º). Desde **11/01/2023**, está na Lei 7.716. Questão antiga pode dizer que ela depende de representação: hoje, a ação é **pública incondicionada**.
+
+## Condutas dos arts. 3º a 14
+A lei pune **impedir, negar, recusar ou obstar** acesso por preconceito:
+
+| Lugar | Pena |
+|---|---|
+| Cargo público (3º); emprego em empresa privada (4º) | 2 a 5 anos |
+| Estabelecimento comercial (5º) | 1 a 3 |
+| **Escola** (6º) | **3 a 5**; +1/3 se vítima menor de 18 |
+| Hotel, pensão (7º) | 3 a 5 |
+| Restaurante, bar (8º); clube e casa de diversão (9º); salão, barbearia (10) | 1 a 3 |
+| Entrada social e **elevador** (11); transporte público (12) | 1 a 3 |
+| Ingresso nas **Forças Armadas** (13) | **2 a 4** |
+| Casamento e convivência familiar (14) | 2 a 4 |
+
+As maiores penas mínimas estão em **escola** e **hospedagem**.
+
+## Art. 20 completo
+- **Caput:** praticar, induzir ou incitar.
+- **§ 1º:** fabricar ou divulgar a **suástica** para propaganda nazista: 2 a 5 anos.
+- **§ 2º:** por meio de comunicação ou **redes sociais**: 2 a 5 anos.
+- **§ 2º-A:** em atividades **esportivas, religiosas, artísticas ou culturais** destinadas ao público: 2 a 5 anos **e proibição de frequentar** esses locais por **3 anos**.
+- **§ 2º-B:** impedir ou usar violência contra **manifestação ou prática religiosa**.
+
+## Como o juiz interpreta (20-C)
+É discriminatório o tratamento que cause **constrangimento, humilhação, vergonha, medo ou exposição indevida** e que normalmente não se daria a outros grupos. A vítima tem direito a **advogado ou defensor** em todos os atos (20-D).
+
+## Lei Caó
+**Lei 7.437/1985:** contravenções por preconceito de **raça, cor, sexo ou estado civil**. O nome homenageia o deputado **Carlos Alberto Caó**, baiano. A Constituição de 1988 tornou o racismo **crime**; a Lei 7.716/1989 o regulou. A Lei Caó continua citada em edital, sobretudo em razão de **sexo e estado civil**.
+
+## Genocídio (Lei 2.889/1956)
+Caiu em 2017. Intenção de **destruir, no todo ou em parte**, grupo **nacional, étnico, racial ou religioso**, por: matar membros; causar lesão grave; impor condições de existência destrutivas; **impedir nascimentos**; **transferir crianças** à força. Não exige que o grupo inteiro seja destruído. **Hediondo**.
+
+## Exemplo profissional
+Você atende ocorrência em que o gerente impediu a entrada de um cliente negro. É crime do **art. 5º**. Cabe **prisão em flagrante**, condução e preservação de testemunhas e imagens. Não cabe fiança.
+
+> Perda do cargo público pela Lei 7.716: **não automática**. Pela Lei de Tortura: **automática**.
+`,[
+['Postar em rede social mensagem que afirma a inferioridade de um grupo por sua cor configura, em tese,',['crime do art. 20 da Lei nº 7.716/1989, na forma mais grave prevista para redes sociais.','contravenção penal prevista na Lei Caó, punida com prisão simples e multa.','mero ilícito civil.','injúria comum do Código Penal.','fato atípico, pela liberdade de expressão.'],'A ofensa é ao grupo e foi feita em rede social: § 2º, com pena de 2 a 5 anos.'],
+['Matar membros de um grupo religioso com a intenção de destruí-lo, no todo ou em parte, configura crime de',['genocídio.','injúria racial.','motim.','rixa qualificada.','terrorismo, necessariamente.'],'Lei nº 2.889/1956: o traço decisivo é a intenção de destruir o grupo nacional, étnico, racial ou religioso.']]);
+
+aula('igu-3',String.raw`
+## Como ouvir a vítima: caiu em 2023
+**Art. 10-A.** Atendimento policial e pericial **especializado, ininterrupto**, prestado **preferencialmente** por servidoras previamente capacitadas.
+
+**Diretrizes da inquirição**
+1. Proteger a integridade física, psíquica e emocional da mulher.
+2. **Em nenhuma hipótese** contato direto dela, de familiares ou testemunhas com investigados ou suspeitos.
+3. **Não revitimizar:** evitar perguntas **repetidas** sobre o mesmo fato em esferas diferentes e perguntas sobre a **vida privada**.
+
+**Procedimento preferencial:** recinto adequado; profissional especializado, quando for o caso; depoimento **registrado em meio eletrônico ou magnético**.
+
+A banca inverteu dois desses pontos: disse que **não** se pode registrar em meio eletrônico e que ela pode ser ouvida **sucessivas vezes**.
+
+"**Preferencialmente** do sexo feminino" não é "exclusivamente".
+
+## O que a polícia deve fazer (art. 11)
+- Garantir proteção, comunicando de imediato ao **Ministério Público e ao Judiciário**.
+- Encaminhar ao hospital e ao **IML**.
+- Fornecer **transporte** para abrigo, se houver risco de vida.
+- **Acompanhar** a retirada de pertences.
+- Informar direitos e serviços, inclusive assistência judiciária.
+
+## Quem é protegida
+**Mulher**, incluindo **trans** (STJ). O agressor pode ser homem **ou mulher**. Exemplos: marido, namorado, ex, filho, irmão, sogro, **companheira**, patrão da empregada doméstica no âmbito doméstico.
+
+Não precisa morar junto. Não precisa ser casada. Namoro já basta.
+
+## Medidas protetivas
+
+| Contra o agressor (art. 22) | Para a mulher (arts. 23 e 24) |
+|---|---|
+| Suspender posse ou restringir porte de **arma** | Abrigo, programa de proteção |
+| **Afastamento** do lar | Retorno ao lar após o afastamento dele |
+| Proibição de **aproximação** e contato | Separação de corpos |
+| Restrição de **visitas** aos filhos | Matrícula dos dependentes em escola próxima |
+| Alimentos provisórios | Restituição de bens |
+| Reeducação e acompanhamento | **Auxílio-aluguel** por até 6 meses |
+| **Monitoração eletrônica** | |
+
+- Podem ser dadas **de imediato**, sem ouvir o agressor nem o Ministério Público, que é comunicado depois.
+- **Não dependem** de inquérito, boletim de ocorrência ou ação penal, e duram **enquanto houver risco** (art. 19, §§ 5º e 6º).
+- Pedem: a **ofendida** ou o **Ministério Público**.
+
+## Trabalho
+O juiz pode garantir a **manutenção do vínculo** por até **seis meses** de afastamento e **remoção prioritária** à servidora pública.
+
+## Descumprimento (24-A)
+2 a 5 anos. Vale mesmo se a medida veio de **juiz cível**. Com violação da área da tornozeleira ou do aparelho, aumenta de **1/3 até metade**.
+
+## Violência moral e patrimonial: caiu em 2017
+**Moral:** calúnia, difamação, injúria. **Patrimonial:** reter, subtrair, **destruir** objetos, documentos, instrumentos de trabalho, bens. Quebrar o celular dela é violência **patrimonial**.
+
+**Patrulha Maria da Penha:** na Bahia, a **Ronda Maria da Penha** da PM existe desde **2015** e acompanha mulheres com medida protetiva.
+
+> Perguntar de novo o que ela já contou, ou sobre sua vida íntima, é **revitimizar**. A lei manda evitar.
+`,[
+['Na inquirição de mulher em situação de violência doméstica, a Lei Maria da Penha determina',['que seja evitada a repetição de perguntas sobre o mesmo fato em diferentes âmbitos.','que ela seja ouvida na presença do investigado, para confronto das versões.','que o depoimento não seja gravado.','que se pergunte sobre sua vida privada.','que ela seja ouvida apenas por juiz.'],'Art. 10-A, § 1º, III: não revitimização.'],
+['O marido quebra o celular e rasga os documentos da esposa durante uma discussão. A conduta caracteriza violência',['patrimonial.','moral.','sexual.','física.','institucional.'],'Art. 7º, IV: destruição de objetos e documentos.'],
+['As medidas protetivas de urgência da Lei Maria da Penha',['podem ser concedidas de imediato, sem audiência das partes.','exigem inquérito policial concluído e relatado.','só valem entre pessoas casadas.','duram sempre 30 dias.','dependem de concordância do agressor.'],'Art. 19, § 1º. O Ministério Público é comunicado em seguida.']]);
+
+aula('igu-4',String.raw`
+## CEDAW: os compromissos dos Estados (art. 2º)
+Caiu em 2023. Os Estados se obrigam a:
+1. pôr a **igualdade** na Constituição ou em lei;
+2. adotar medidas **legislativas**, com **sanções**, que proíbam a discriminação;
+3. garantir **proteção jurídica** por tribunais;
+4. **abster-se** de discriminar e zelar para que órgãos públicos façam o mesmo;
+5. eliminar a discriminação praticada por **qualquer pessoa, organização ou empresa**;
+6. modificar ou derrogar **leis, regulamentos, usos e práticas** discriminatórios;
+7. derrogar **disposições penais** discriminatórias.
+
+A assertiva falsa dizia "**mas não em relação às empresas**". O texto **inclui** as empresas.
+
+## O que não é discriminação
+- **Medidas especiais temporárias** para acelerar a igualdade, como cotas de candidatura. Cessam quando o objetivo é alcançado.
+- Medidas de proteção à **maternidade**.
+
+## Direitos tratados
+Política e vida pública; nacionalidade (casar **não** muda automaticamente a da mulher); educação; emprego, com proibição de **demissão por gravidez**; saúde; crédito; **mulher rural**; capacidade jurídica; casamento e família, inclusive decidir o **número de filhos**.
+
+Compromisso de suprimir o **tráfico de mulheres** e a exploração da prostituição.
+
+**Protocolo Facultativo (1999):** permite que mulheres ou grupos levem **queixas** ao Comitê.
+
+## Convenção contra a Discriminação Racial
+**Definição:** distinção, exclusão, restrição ou **preferência** por raça, cor, descendência ou origem nacional ou étnica, que anule ou restrinja direitos em igualdade de condição.
+- **Não** se aplica a distinções entre **cidadãos e não cidadãos**.
+- Ações afirmativas são válidas se não criarem direitos **separados** permanentes.
+- Os Estados devem **punir** a difusão de ideias de superioridade racial e **proibir** organizações racistas.
+
+## Convenção Interamericana contra o Racismo (2013)
+Promulgada pelo **Decreto 10.932/2022**, com **status de emenda constitucional**, porque foi aprovada pelo rito do art. 5º, § 3º. Define discriminação **indireta** e **múltipla**. Não estava no edital anterior, mas pode entrar no próximo.
+
+## Quadro para não trocar
+
+| Documento | Organização | Ano | Tema |
+|---|---|---|---|
+| Convenção Racial | ONU | 1965 | Raça |
+| CEDAW | ONU | 1979 | Discriminação contra a mulher |
+| **Belém do Pará** | **OEA** | 1994 | **Violência** contra a mulher |
+| Pequim | ONU | 1995 | Igualdade; não é tratado |
+
+## Órgãos na Bahia
+**SEPROMI:** planeja e executa políticas de igualdade racial. **Secretaria de Políticas para as Mulheres.** **Conselho de Desenvolvimento da Comunidade Negra (CDCN)**. **Centro de Referência de Combate ao Racismo e à Intolerância Religiosa Nelson Mandela**, em Salvador, recebe denúncias.
+
+> CEDAW fala em **discriminação**. Belém do Pará fala em **violência**.
+`,[
+['Pela Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher, os Estados devem combater a discriminação praticada',['por qualquer pessoa, organização ou empresa.','somente por órgãos públicos.','apenas no ambiente familiar.','somente por empresas estatais.','apenas em tempo de paz.'],'Art. 2º, alínea "e".'],
+['Medidas especiais de caráter temporário destinadas a acelerar a igualdade de fato entre homens e mulheres, segundo a CEDAW,',['não são consideradas discriminação.','são proibidas.','devem ser permanentes.','dependem de autorização da OEA.','valem apenas para cargos militares.'],'Art. 4º: cessam quando os objetivos forem alcançados.']]);
+
+aula('mil-0',String.raw`
+## É crime militar? Três perguntas
+1. **Quem** praticou? Militar da ativa, da reserva, civil?
+2. O fato está no **CPM** ou na lei comum?
+3. **Em que situação?** Em serviço, em lugar sob administração militar, contra outro militar?
+
+**Exemplos**
+
+| Fato | É militar? |
+|---|---|
+| Dois PMs da ativa brigam no alojamento | **Sim** (militar contra militar) |
+| PM **em serviço** agride civil sem motivo | **Sim** (art. 9º, II, "c") |
+| PM **de folga**, em festa, agride civil por motivo particular | **Não**, crime comum |
+| PM abandona o posto | **Sim** (só existe no CPM) |
+| Civil furta arma de quartel da PM | Justiça **comum**: a Justiça Militar **estadual** não julga civil |
+
+Desde a **Lei 13.491/2017**, também são militares os crimes previstos **só na lei comum**, se praticados nas situações do art. 9º, II. Ex.: abuso de autoridade e tortura em serviço.
+
+## Quem julga
+
+| Caso | Competência |
+|---|---|
+| Crime militar de PM contra **civil**, não doloso contra a vida | **Juiz de direito** do juízo militar, **sozinho** |
+| Demais crimes militares de PM | **Conselho de Justiça**, presidido por juiz de direito |
+| Crime **doloso contra a vida de civil** | **Tribunal do Júri** |
+| Crime militar de integrante das **Forças Armadas** | Justiça Militar da **União** |
+
+Se a vítima do homicídio é **outro militar**, em situação do art. 9º, a competência é da Justiça **Militar**.
+
+## Propriamente militar: por que importa
+A Constituição permite prisão **sem flagrante e sem ordem judicial** na transgressão e no crime **propriamente** militar (art. 5º, LXI). E esses crimes não geram **reincidência** para a lei comum (CP, art. 64, II).
+
+## Superior e assemelhado
+Superior é quem tem **posto ou graduação maior**, ou autoridade **em razão da função** sobre alguém de igual grau. A figura do **assemelhado** saiu do CPM com a reforma de 2023.
+
+## Diferenças do CPM para o Código Penal
+
+| Ponto | CPM | Código Penal |
+|---|---|---|
+| Multa | **Não prevê** como pena principal | Prevê |
+| Tentativa | Pode aplicar a pena do **consumado** em caso de excepcional gravidade | Em regra, sempre reduz |
+| Furto de uso | **Crime** | Atípico |
+| Pena de morte | Só em **guerra declarada**, por fuzilamento | Não |
+
+## Penas principais do CPM
+Morte, reclusão, detenção, **prisão**, **impedimento**. A reforma de 2023 **retirou** a suspensão do exercício do posto e a **reforma** como penas principais.
+
+> Vítima **civil** + crime **doloso** + contra a **vida** = júri. Falta um dos três? Justiça Militar, se for crime militar.
+`,[
+['Policial militar em serviço, em abordagem, agride dolosamente um civil e causa lesão leve. O crime é, em tese,',['militar, julgado pela Justiça Militar estadual.','comum, julgado pelo Tribunal do Júri.','militar, julgado pela Justiça Militar da União.','mera contravenção.','comum, julgado pela Justiça Federal.'],'Art. 9º, II, "c". Não é crime doloso contra a vida, logo não vai a júri; julga o juiz de direito do juízo militar.'],
+['A Justiça Militar estadual, segundo a Constituição, tem competência para julgar',['militares dos Estados nos crimes militares definidos em lei.','civis que furtam bens de quartel estadual.','militares das Forças Armadas.','qualquer crime cometido por policial.','crimes eleitorais de militares.'],'Art. 125, § 4º. Ela não julga civis.']]);
+
+aula('mil-1',String.raw`
+## Motim: as quatro formas (art. 149)
+**Reunirem-se** militares:
+1. agindo **contra a ordem** recebida de superior ou **negando-se** a cumpri-la;
+2. **recusando obediência** a superior, quando agem sem ordem ou praticam violência;
+3. assentindo em recusa conjunta de obediência, ou em **resistência ou violência**, em comum, contra superior;
+4. **ocupando** quartel, estabelecimento, aeronave, navio ou viatura, ou usando-os para ação militar ou violência, contra ordem superior ou em prejuízo da ordem ou da disciplina.
+
+Com os agentes **armados**: **revolta**. A pergunta mais repetida, em 2017 inclusive, é essa.
+
+Exige **mais de um** militar. Um soldado sozinho que desobedece comete **recusa de obediência**.
+
+**Cabeças** (art. 53, §§ 4º e 5º): quem dirige, provoca, instiga ou excita a ação. Quando há **oficiais** entre os autores, eles são considerados cabeças, assim como os inferiores que exercem função de oficial.
+
+## Situações
+
+| Situação | Crime |
+|---|---|
+| Dez soldados, desarmados, ocupam o pátio e recusam a ordem de formar | **Motim** |
+| Os mesmos, com fuzis | **Revolta** |
+| Quatro militares **combinam**, por mensagem, um motim para amanhã | **Conspiração** |
+| Um cabo chama colegas para aderir | **Aliciação** |
+| Militar faz discurso para a tropa desobedecer | **Incitamento** |
+| Sargento sabe do plano e **não conta** | **Omissão de lealdade militar** |
+| Dois PMs, com armamento da corporação, saem praticando violência | **Organização de grupo para a prática de violência** |
+
+## Conspiração (152)
+Consuma-se com o **acordo**, ainda que o motim **não aconteça**. Se acontece, prevalece o crime de motim.
+
+**Isenção de pena:** quem **denuncia** o ajuste **antes** da execução e quando ainda se podem evitar as consequências.
+
+## Aliciação e incitamento
+- **Aliciação (154):** convidar, atrair **militar** para motim, revolta e crimes do capítulo.
+- **Incitamento (155):** incitar à **desobediência**, à **indisciplina** ou à prática de crime militar. Vale também para quem **introduz ou distribui**, em lugar sob administração militar, material impresso ou gravação com esse conteúdo.
+
+**Apologia** (156): elogiar fato que a lei militar considera crime, ou seu autor, em lugar sujeito à administração militar.
+
+## Greve de policiais
+Movimento **paredista** de militares pode configurar motim ou revolta. A Constituição proíbe greve. Houve leis de **anistia** para paralisações anteriores, inclusive a da Bahia em **2012**.
+
+## Penas em ordem
+
+| Crime | Reclusão |
+|---|---|
+| Aliciação, incitamento | 2 a 4 |
+| Conspiração, omissão de lealdade | 3 a 5 |
+| Motim, grupo armado (150) | 4 a 8 |
+| **Revolta** | **8 a 20** |
+
+> **C**onspirar = **c**ombinar. **A**liciar = **a**trair. **I**ncitar = **i**nflamar.
+`,[
+['Três militares combinam, em reunião, um motim que acaba não acontecendo. Em tese, eles respondem por',['conspiração.','motim tentado.','revolta.','deserção.','nenhum crime, pois o motim não ocorreu.'],'Art. 152: o crime se consuma com o ajuste, ainda que o motim não se realize.'],
+['Sargento toma conhecimento de que colegas preparam um motim e não leva o fato à autoridade superior. Comete, em tese,',['omissão de lealdade militar.','conspiração.','aliciação.','insubmissão.','prevaricação.'],'Art. 151 do CPM.'],
+['Oito militares armados recusam, em conjunto, obediência a superior e ocupam o quartel. O crime é de',['revolta.','motim.','conspiração.','reunião ilícita.','deserção.'],'É o motim qualificado pelo fato de os agentes estarem armados.']]);
+
+aula('mil-2',String.raw`
+## Violência contra superior: decore os números
+Em 2023 a banca trocou **todas** as frações. Texto do art. 157:
+
+| Situação | Consequência |
+|---|---|
+| Simples | Detenção, 3 meses a 2 anos |
+| Superior é **comandante** da unidade ou **oficial-general** | **Reclusão, 3 a 9 anos** (não é aumento de fração) |
+| Com **arma** | + **1/3** |
+| Resulta **lesão** | **Soma** a pena do crime contra a pessoa |
+| Resulta **morte** | Reclusão, **12 a 30 anos** (não é "pena em dobro") |
+| Em **serviço** | + **1/6** |
+
+**Arma, um terço. Serviço, um sexto.**
+
+## Recusa, resistência ou desobediência
+
+| Crime | Quem desobedece | O que caracteriza |
+|---|---|---|
+| **Recusa de obediência** (163) | Subordinado | Ordem do **superior** sobre assunto de **serviço** ou dever legal |
+| **Desobediência** (301) | Militar ou civil, em regra | Ordem **legal** de autoridade militar |
+| **Resistência** (177) | Qualquer um | **Ameaça ou violência** contra quem **executa** ato legal, ou quem o auxilia |
+| **Oposição a ordem de sentinela** (164) | Qualquer um | Opor-se às ordens da **sentinela** |
+
+O nome do art. 177 é "**Resistência mediante ameaça ou violência**". Basta a **ameaça**; não precisa das duas. Alcança também quem **ajuda** o executor.
+
+Se o ato **não se executa** por causa da resistência: reclusão de 2 a 4 anos.
+
+## Desrespeito ou desacato
+
+| Desrespeito (160) | Desacato a superior (298) |
+|---|---|
+| Falta de consideração, **diante de outro militar** | Ofende **dignidade ou decoro**, ou deprime a autoridade |
+| Detenção, 3 meses a 1 ano | **Reclusão**, até 4 anos |
+| Crime **subsidiário** | Mais grave |
+
+Contra comandante, oficial-general ou oficial de serviço, a pena do desrespeito aumenta de **metade**.
+
+## Violência contra militar de serviço (158)
+Alvo: **oficial de dia, de serviço ou de quarto, sentinela, vigia ou plantão**. Não importa a graduação da vítima: importa a **função**. Reclusão de 3 a 8 anos.
+
+## Violência contra inferior (175)
+O superior também comete crime se agride o subordinado. **Ofensa aviltante a inferior (176):** violência que, pela natureza ou pelo meio, é humilhante.
+
+## Reunião ilícita e crítica indevida
+**Reunião ilícita (165):** discutir **ato de superior** ou assunto de **disciplina**. Pena maior para quem **promove**. Reunião para tratar de churrasco não é crime.
+
+**Publicação ou crítica indevida (166):** publicar, sem licença, documento oficial, ou criticar **publicamente** ato de superior, assunto de disciplina ou resolução do Governo. O STF analisou a norma e a manteve (ADPF 475). Rede social é meio público.
+
+## Insubordinação no Estatuto
+Além do crime, os arts. 163 a 166 podem levar à **demissão** (art. 57, VII, do Estatuto).
+
+> Um **só** militar que recusa ordem: **recusa de obediência**. **Vários reunidos**: **motim**.
+`,[
+['No crime de violência contra superior, se a violência é praticada com arma, a pena é',['aumentada de um terço.','aumentada da sexta parte.','aplicada em dobro.','reduzida de um terço.','substituída por reforma.'],'Art. 157, § 2º. O aumento de um sexto vale para o crime em serviço.'],
+['Soldado, sozinho, recusa-se a cumprir ordem legítima de seu superior sobre assunto de serviço, sem violência ou ameaça. O crime é de',['recusa de obediência.','motim.','resistência.','conspiração.','desacato.'],'Art. 163. O motim exige reunião de militares.'],
+['Ofender a dignidade de superior, procurando deprimir-lhe a autoridade, configura',['desacato a superior.','desrespeito a superior.','publicação indevida.','resistência.','reunião ilícita.'],'Art. 298. O desrespeito é menos grave e exige a presença de outro militar.']]);
+
+aula('mil-3',String.raw`
+## Deserção: conte os dias
+**Mais de oito dias.** O oitavo dia ainda não basta.
+**Exemplo.** O soldado devia se apresentar no dia 1º, à zero hora, e não veio. Os oito dias de graça se completam, e a deserção se consuma quando passa o oitavo dia. Antes disso, é **ausente** e responde na esfera **disciplinar**.
+
+É crime **propriamente militar** e **permanente**: o desertor pode ser preso a qualquer momento enquanto não volta.
+
+**Casos assimilados (188):** mesma pena para quem
+- não se apresenta, em 8 dias, findo o prazo de **trânsito ou férias**;
+- não se apresenta, em 8 dias, quando termina ou é **cassada a licença** ou agregação;
+- cumprida a **pena**, não se apresenta em 8 dias;
+- consegue **exclusão** do serviço ou inatividade criando ou **simulando incapacidade**. Aqui não há prazo.
+
+**Deserção especial (190):** não se apresentar na hora da **partida** ou do **deslocamento** da unidade ou força em que serve. A pena cresce conforme a demora em se apresentar.
+
+## Prazos de redução e aumento (189)
+
+| Situação | Efeito |
+|---|---|
+| Volta por conta própria até **8 dias** após a consumação | − **metade** |
+| Mais de 8 até **60 dias** | − **um terço** |
+| Em **fronteira** ou país estrangeiro | + **um terço** |
+
+## Abandono, descumprimento ou dormir
+
+| Cena | Crime |
+|---|---|
+| Sai do posto uma hora antes do fim para ver um amigo | **Abandono de posto** (195) |
+| Recebe missão de escoltar e não escolta | **Descumprimento de missão** (196) |
+| Vigia dorme na guarita | **Dormir em serviço** (203) |
+| Chega bêbado para assumir | **Embriaguez em serviço** (202) |
+| Assume e bebe depois | **Embriaguez em serviço** |
+| Deixa a viatura aberta e a chave no contato, e ela é furtada | **Peculato culposo** |
+
+**Abandono de posto:** consuma-se **no momento** em que sai sem ordem. Não precisa haver dano. Três verbos do texto: abandonar o **posto**, o **lugar** de serviço ou o **serviço**.
+
+**Dormir em serviço:** exige dolo. Quem é vencido pelo sono, sem intenção, por exaustão, pode não responder pelo crime.
+
+**Embriaguez:** o crime é estar embriagado **em serviço** ou se **apresentar** assim para prestá-lo. Beber de folga não é crime militar.
+
+**Descumprimento de missão** é o único desse grupo com forma **culposa** expressa.
+
+## Penas para comparar
+
+| Crime | Detenção |
+|---|---|
+| Deserção | 6 meses a 2 anos |
+| Descumprimento de missão | 6 meses a 2 anos |
+| Embriaguez em serviço | 6 meses a 2 anos |
+| **Abandono de posto** | **3 meses a 1 ano** |
+| **Dormir em serviço** | **3 meses a 1 ano** |
+
+> Três meses a um ano: **abandonar** e **dormir**. Os outros: seis meses a dois anos.
+`,[
+['Militar ausenta-se sem licença da unidade em que serve por cinco dias e se apresenta. Quanto ao crime de deserção,',['não se consumou, pois a ausência não ultrapassou oito dias.','consumou-se em 24 horas.','consumou-se no primeiro dia.','é punível na forma culposa.','transforma-se em abandono de posto qualificado.'],'O art. 187 exige mais de oito dias. A falta pode ser punida na esfera disciplinar.'],
+['Policial escalado como sentinela deixa o local antes do término do serviço, sem ordem superior, e nada de grave acontece. Ele',['praticou abandono de posto, crime que independe de dano.','não praticou crime, pois não houve prejuízo.','praticou deserção.','praticou motim.','praticou peculato culposo.'],'Art. 195: o crime se consuma com a saída.']]);
+
+aula('mil-4',String.raw`
+## A viatura furtada: caiu em 2023
+O policial estaciona, **deixa a chave no veículo**, vai lanchar, e alguém leva a viatura. Ele não quis o furto, mas sua **negligência permitiu** o crime de outro. É **peculato culposo**.
+
+- Não é **peculato-furto**: ele não subtraiu nem ajudou de propósito.
+- "Desobediência culposa" **não existe**.
+
+**Reparou o dano?**
+
+| Quando | Efeito |
+|---|---|
+| **Antes** da sentença irrecorrível | **Extingue** a punibilidade |
+| **Depois** | Reduz a pena de **metade** |
+
+Vale **só** para o peculato **culposo**.
+
+## Os peculatos lado a lado
+
+| Forma | Marca | Exemplo |
+|---|---|---|
+| Apropriação | **Tem a posse** pelo cargo e fica com o bem | Fica com dinheiro apreendido |
+| Desvio | Tem a posse e dá **outro destino** | Usa combustível oficial em carro de parente |
+| **Furto** (§ 2º) | **Não tem a posse**, usa a facilidade | Tira peça do almoxarifado de outro setor |
+| **Culposo** (§ 3º) | Descuido que permite crime alheio | A viatura aberta |
+| Por erro de outrem (304) | Recebeu por engano e não devolve | Depósito errado |
+
+O bem pode ser **público ou particular**, desde que esteja sob guarda da administração em razão do cargo.
+
+## Prevaricação: também caiu
+O policial vê colegas embriagados em serviço e **não comunica por amizade**. Deixou de praticar **ato de ofício** por **sentimento pessoal**: **prevaricação** (319). Não é "mera infração administrativa", nem desobediência.
+
+**Condescendência criminosa (322):** o **superior** que, por indulgência, deixa de responsabilizar o **subordinado** ou de levar o fato a quem pode punir. Se o autor é o chefe, pense nela; se é colega de mesmo nível, em prevaricação.
+
+## Desacato: superior, militar, servidor
+
+| | Superior (298) | Militar (299) | Servidor (300) |
+|---|---|---|---|
+| Vítima | Superior | Militar **em função** ou em razão dela | Servidor público, em lugar sob administração militar |
+| Pena | **Reclusão, até 4 anos** | **Detenção, 6 meses a 2 anos** | Detenção |
+| Agravada | Se **oficial-general** ou **comandante** da unidade | | |
+
+As penas de 298 e 299 **não são iguais**. A banca afirmou que eram.
+
+**Desobediência (301):** só existe diante de ordem **legal**. Ordem ilegal não gera o crime.
+
+## Corrupção e concussão no CPM
+
+| Crime | Verbo | Pena |
+|---|---|---|
+| **Concussão** (305) | **Exigir** | 2 a 8 anos |
+| **Corrupção passiva** (308) | Solicitar, receber, aceitar | **2 a 12 anos** desde 2023 |
+| **Corrupção ativa** (309) | Dar, oferecer, prometer | até 8 anos |
+
+Diferença do Código Penal: na ativa do CPM, também se pune quem **dá**.
+
+## Outros do capítulo
+**Extravio, sonegação ou inutilização de documento** (321), **inobservância de lei** (324), **violação de sigilo** (326), **ingresso clandestino** (302).
+
+> Agiu por **amizade**: prevaricação. Recebeu **vantagem**: corrupção. **Exigiu**: concussão. **Descuidou** do bem: peculato culposo.
+`,[
+['No peculato culposo do Código Penal Militar, a reparação do dano antes da sentença irrecorrível',['extingue a punibilidade.','reduz a pena de um terço.','não produz efeito.','converte a pena em advertência.','aumenta a pena.'],'Art. 303, § 4º. Se posterior, reduz a pena de metade.'],
+['Policial militar, por amizade, deixa de comunicar ao comando que um colega de mesma graduação furtou combustível da corporação. Comete, em tese,',['prevaricação.','peculato-furto.','corrupção passiva.','desacato.','motim.'],'Deixou de praticar ato de ofício para satisfazer sentimento pessoal.'],
+['Militar que, sem ter a posse do bem, vale-se da facilidade do cargo para subtraí-lo comete',['peculato-furto.','peculato culposo.','peculato por erro de outrem.','furto de uso.','concussão.'],'Art. 303, § 2º do CPM.']]);
+
+;
 const TEMAS_REDACAO=[
+['Saúde pública: desafios do SUS','O sistema atende a todos, mas há filas e desigualdade entre regiões. O que priorizar?'],
+['Evasão escolar e violência','Por que o jovem sai da escola, e o que isso tem a ver com a segurança?'],
+['Superlotação carcerária e reintegração','Como punir sem produzir mais crime? Pense em Estado, trabalho e estudo.'],
 ['Segurança pública e participação da comunidade','A Constituição diz que a segurança é dever do Estado e responsabilidade de todos. Como a comunidade pode participar sem substituir o Estado?'],
 ['Violência contra a mulher: por que ela persiste','A lei ficou mais rígida, mas os casos continuam. O que falta além da punição?'],
 ['Tecnologia e reconhecimento facial na segurança','A tecnologia ajuda a localizar foragidos, mas pode errar e invadir a privacidade. Como equilibrar?'],
@@ -2289,8 +6411,92 @@ const FONTES=[
 ['Código Penal Militar atualizado','https://www2.camara.leg.br/legin/fed/declei/1960-1969/decreto-lei-1001-21-outubro-1969-376258-normaatualizada-pe.html'],
 ['Lei Maria da Penha','https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html'],
 ['Estatuto da Igualdade Racial','https://www2.camara.leg.br/legin/fed/lei/2010/lei-12288-20-julho-2010-607324-normaatualizada-pl.html'],
-['Provas da FCC (site da banca)','https://www.concursosfcc.com.br'],
+['Prova e gabarito de 2023 (site da banca)','https://www.concursosfcc.com.br/concursos/govba222/index.html'],
+['Lista das provas anteriores da PMBA','https://blog.projetobravo.com.br/provas-gabaritos-pmba-soldado/'],
 ['Notícias do próximo concurso (Gran)','https://blog.grancursosonline.com.br/concurso-pm-ba/']];
+// Prova de 2023 (caderno tipo 001): nº da questão, tema do site, assunto em palavras próprias.
+const CAIU=[
+[1, "port-0", "Leitura de um diálogo e do que se acusa o personagem"],
+[2, "port-0", "Função de uma expressão que retifica o que foi dito"],
+[3, "port-10", "Sentido da palavra no contexto"],
+[4, "port-4", "A quem o pronome relativo se refere"],
+[5, "port-4", "Palavra invariável"],
+[6, "port-7", "Vírgula do vocativo"],
+[7, "port-6", "Sujeito depois do verbo"],
+[8, "port-4", "Passagem para a voz passiva"],
+[9, "port-5", "Crase"],
+[10, "port-6", "Relação de causa em oração reduzida"],
+[11, "mat-2", "Problema de 1º grau"],
+[12, "mat-2", "Preços em sistema de equações"],
+[13, "mat-1", "Palitos em sequência de figuras"],
+[14, "mat-5", "Permutação"],
+[15, "mat-2", "Produto igual a zero e raízes"],
+[16, "mat-9", "Rampa com ângulo de 30 graus"],
+[17, "mat-7", "Áreas de figuras"],
+[18, "mat-7", "Volume de cubo e pirâmide"],
+[19, "his-1", "Capitanias hereditárias"],
+[20, "his-6", "Coluna Prestes"],
+[21, "his-10", "Sabinada"],
+[22, "his-7", "Estado Novo"],
+[23, "his-3", "Escravidão indígena e africana"],
+[24, "his-4", "Revolução do Porto e independência"],
+[25, "his-10", "Revolta dos Malês"],
+[26, "his-8", "Presidentes eleitos pelo voto direto"],
+[27, "geo-0", "Planície e planalto"],
+[28, "geo-1", "Cidades com mais de 1 milhão de habitantes"],
+[29, "geo-5", "Rios de Contas e Paraguaçu"],
+[30, "geo-5", "Agricultura no oeste baiano"],
+[31, "geo-2", "Principal fonte da matriz energética"],
+[32, "geo-4", "Brisa marítima e terrestre"],
+[33, "geo-3", "Cerrado e Pantanal"],
+[34, "geo-4", "Clima semiárido"],
+[35, "atu-2", "Jovens e o \"telefone burro\""],
+[36, "atu-1", "Liniker no Grammy Latino"],
+[37, "atu-2", "Compra do Twitter por Elon Musk"],
+[38, "atu-1", "Braçadeira contra a discriminação na Copa de 2022"],
+[39, "atu-1", "Festival Afropunk em Salvador"],
+[40, "atu-0", "Refugiados"],
+[41, "atu-0", "Parceiros comerciais do Brasil"],
+[42, "atu-0", "Epidemias e circulação de pessoas"],
+[43, "inf-2", "Slide mestre"],
+[44, "inf-1", "Separar texto em colunas"],
+[45, "inf-0", "Níveis de lista com Tab"],
+[46, "inf-3", "Programa travado e Gerenciador de Tarefas"],
+[47, "inf-1", "SOMA e MÉDIA com intervalo"],
+[48, "inf-3", "Criar pasta no Linux"],
+[49, "inf-3", "Alt + F4"],
+[50, "inf-3", "Ipconfig"],
+[51, "con-0", "Objetivos da República"],
+[52, "con-4", "Órgãos de segurança pública"],
+[53, "con-1", "Prisão civil por dívida"],
+[54, "con-3", "Princípios da Administração"],
+[55, "con-2", "Conselho de Defesa Nacional (questão anulada)"],
+[56, "dh-0", "Proibição da escravidão"],
+[57, "dh-1", "Direitos da criança"],
+[58, "dh-1", "Circulação e residência"],
+[59, "dh-2", "Educação e cultura"],
+[60, "dh-3", "Compromissos de Pequim"],
+[61, "adm-0", "Objetivo da Administração"],
+[62, "adm-1", "Poder de polícia"],
+[63, "adm-0", "Legalidade"],
+[64, "adm-1", "Polícia administrativa e abuso"],
+[65, "adm-3", "Formas de provimento"],
+[66, "pen-0", "Arrependimento posterior com dois autores"],
+[67, "pen-1", "Reação depois que a agressão acabou"],
+[68, "pen-5", "Tortura"],
+[69, "pen-5", "Corrupção ativa e passiva"],
+[70, "pen-5", "Importunação sexual"],
+[71, "igu-1", "História da África nas escolas"],
+[72, "igu-3", "Como ouvir a vítima"],
+[73, "igu-0", "Crimes inafiançáveis"],
+[74, "igu-4", "Deveres dos Estados na CEDAW"],
+[75, "igu-0", "Objetivos da República"],
+[76, "mil-2", "Violência contra superior"],
+[77, "mil-2", "Resistência"],
+[78, "mil-4", "Prevaricação"],
+[79, "mil-4", "Desacato"],
+[80, "mil-4", "Peculato culposo"]];
+const REPETE=[["Declaração Universal dos Direitos Humanos", "dh-0"], ["Pacto dos direitos econômicos, sociais e culturais", "dh-2"], ["Remédios constitucionais, nacionalidade e idades mínimas", "con-1"], ["Atos administrativos: anulação e revogação", "adm-0"], ["Ingresso e hierarquia no Estatuto da PM", "adm-3"], ["Tentativa, desistência e crime impossível", "pen-0"], ["Imputabilidade", "pen-1"], ["Tortura", "pen-5"], ["Racismo, Lei Caó e genocídio", "igu-2"], ["Tipos de violência na Lei Maria da Penha", "igu-3"], ["Publicidade e o negro na Constituição da Bahia", "igu-0"], ["Sinapir", "igu-1"], ["Motim, revolta, conspiração e aliciação", "mil-1"], ["Recusa de obediência e resistência", "mil-2"], ["Deserção e abandono de posto", "mil-3"], ["Desacato e peculato militares", "mil-4"], ["Escravidão e economia colonial", "his-3"], ["Era Vargas", "his-7"], ["Canudos e revoltas baianas", "his-10"], ["Relevo brasileiro", "geo-0"]];
 
 ;
 const CHAVE='pmba1',$=s=>document.querySelector(s),tela=$('#tela');
@@ -2310,6 +6516,7 @@ function frase(s,it=true){s=h(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
 function md(t){const L=t.trim().split('\n');let o='',i=0;const cel=l=>l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>frase(c.trim().replace(/\\\|/g,'|')));
   while(i<L.length){const l=L[i];
     if(/^\|/.test(l)&&/^\|[\s:|-]+$/.test(L[i+1]||'')){const c=cel(l);i+=2;let b='';while(/^\|/.test(L[i]||''))b+='<tr>'+cel(L[i++]).map(x=>`<td>${x}</td>`).join('')+'</tr>';o+=`<div class="rol" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`;continue}
+    if(/^## /.test(l)){o+=`<h3>${frase(l.slice(3))}</h3>`;i++;continue}
     if(/^- /.test(l)){o+='<ul>';while(/^- /.test(L[i]||''))o+=`<li>${frase(L[i++].slice(2))}</li>`;o+='</ul>';continue}
     if(/^\d+\. /.test(l)){o+='<ol>';while(/^\d+\. /.test(L[i]||''))o+=`<li>${frase(L[i++].replace(/^\d+\. /,''))}</li>`;o+='</ol>';continue}
     if(/^> /.test(l)){o+=`<blockquote><p>${frase(l.slice(2))}</p></blockquote>`;i++;continue}
@@ -2331,14 +6538,14 @@ function lerTema(k,on){if(on){st.temas[k]={lido:dia(),rev:0,prox:mais(dia(),1)};
 /* Navegação */
 const ICO={hoje:'<path d="M3 11 12 4l9 7v9H3z"/>',cronograma:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/>',mat:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',tre:'<path d="M3 6l2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/>',simulado:'<path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l3 2M9 2h6"/>',rev:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',desempenho:'<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>',redacao:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',taf:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',edital:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/>',mais:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
-const ICM={'':'hoje',materias:'mat',questoes:'tre',revisao:'rev'};
+const ICM={'':'hoje',caiu:'edital',materias:'mat',questoes:'tre',revisao:'rev'};
 const CC={by:['CC BY 2.0','https://creativecommons.org/licenses/by/2.0/deed.pt-br'],sa:['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br']},CM='https://commons.wikimedia.org/wiki/File:';
 const FOTOS={viatura:['Viatura da PM da Bahia ao entardecer','Ixocactus','sa','Cambur%C3%A3o_da_PM_da_Bahia,_2023_05.jpg','55% 60%'],
  aereo:['Helicóptero do Grupamento Aéreo da PM da Bahia','Secom Bahia','by','Helic%C3%B3ptero_da_Pol%C3%ADcia_Militar_da_Bahia.jpg','45% 72%'],
  tropa:['Soldados da PM da Bahia em formação','Fotos GOVBA','by','Comemora%C3%A7%C3%A3o_pelos_185_Anos_de_Cria%C3%A7%C3%A3o_da_PM_-_4389966358.jpg','50% 12%'],
  patrulha:['Patrulha noturna da PM em Feira de Santana','Jaques Wagner Governador','by','Opera%C3%A7%C3%A3o_de_Prote%C3%A7%C3%A3o_ao_Cidad%C3%A3o_da_Pol%C3%ADcia_Militar_em_Feira_de_Santana_(4786613132).jpg','50% 12%']};
 const capa=(f,corpo,g='')=>`<header class="capa ${g}"><div>${corpo}</div><figure><img src="foto-${f}.webp" alt="${FOTOS[f][0]}" style="object-position:${FOTOS[f][4]}"><figcaption><a href="#/creditos">Foto: ${FOTOS[f][1]}</a></figcaption></figure></header>`;
-const MENU=[['','Hoje'],['cronograma','Cronograma'],['materias','Matérias e resumos'],['questoes','Questões'],['simulado','Simulados'],['revisao','Revisão'],['desempenho','Desempenho'],['redacao','Redação'],['taf','Teste físico'],['edital','Edital'],['ajustes','Ajustes']];
+const MENU=[['','Hoje'],['cronograma','Cronograma'],['materias','Matérias e aulas'],['caiu','O que já caiu'],['questoes','Questões'],['simulado','Simulados'],['revisao','Revisão'],['desempenho','Desempenho'],['redacao','Redação'],['taf','Teste físico'],['edital','Edital'],['ajustes','Ajustes']];
 const BARRA=[['','Hoje','hoje'],['materias','Matérias','mat'],['questoes','Questões','tre'],['revisao','Revisão','rev'],['mais','Mais','mais']];
 const rota=()=>location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
 function menu(r){$('#menu').innerHTML=MENU.map(([u,n])=>`<a href="#/${u}"${r===u?' aria-current="page"':''}>${ic(ICM[u]||u)}${n}</a>`).join('');
@@ -2391,18 +6598,24 @@ T.cronograma=()=>{if(!st.perfil)return irPerfil();const p=plano();let sem=0,o=''
  +`<div class="faixa"><div><b>${porDia(st.perfil.horas)}</b><span>${porDia(st.perfil.horas)===1?'tema novo':'temas novos'} por dia</span></div><div><b>${st.perfil.dias.length}</b><span>dias por semana</span></div><div><b>${p.fim?br(p.fim):'Fora do prazo'}</b><span>fim da primeira volta</span></div></div>`
  +(p.sobra?`<div class="bloco"><strong>Atenção:</strong> até a prova, ${pl(p.sobra,'tema fica','temas ficam')} sem estudo nesse ritmo.</div>`:'')
  +`<section class="bloco"><h2>Como dividir cada dia</h2>${divisao()}</section>`+o+(ate===4&&p.dias.length>24?'<a class="bt" href="#/cronograma/tudo">Ver todas as semanas</a>':'')};
-function divisao(){const H=st.perfil.horas,n=porDia(H),m=H*60;const r=Math.round(m*.15/5)*5,q=Math.round(m*.3/5)*5,e=Math.round((m-r-q)/n/5)*5;return `<div class="rol"><table><thead><tr><th>Etapa</th><th class="n">Tempo</th><th>O que fazer</th></tr></thead><tbody><tr><td>Revisão</td><td class="n">${r} min</td><td>Temas vencidos e cartões de memória</td></tr><tr><td>${n===1?'Tema novo':n+' temas novos'}</td><td class="n">${n>1?n+' × ':''}${e} min</td><td>Ler o resumo, anotar com suas palavras, conferir a lei</td></tr><tr><td>Questões</td><td class="n">${q} min</td><td>20 ou mais, com leitura do comentário</td></tr></tbody></table></div>`}
+function divisao(){const H=st.perfil.horas,n=porDia(H),m=H*60;const r=Math.round(m*.15/5)*5,q=Math.round(m*.3/5)*5,e=Math.round((m-r-q)/n/5)*5;return `<div class="rol"><table><thead><tr><th>Etapa</th><th class="n">Tempo</th><th>O que fazer</th></tr></thead><tbody><tr><td>Revisão</td><td class="n">${r} min</td><td>Temas vencidos e cartões de memória</td></tr><tr><td>${n===1?'Tema novo':n+' temas novos'}</td><td class="n">${n>1?n+' × ':''}${e} min</td><td>Ler a aula, anotar com suas palavras, conferir a lei</td></tr><tr><td>Questões</td><td class="n">${q} min</td><td>20 ou mais, com leitura do comentário</td></tr></tbody></table></div>`}
 const irPerfil=()=>topo('Primeiro, monte seu plano','Preencha seus dados para liberar esta parte.')+formPerfil();
 
 T.materias=(id,k)=>{
  if(k&&tema(k))return telaTema(tema(k));const m=id&&mat(id);
  if(m)return topo(h(m.nome),`${pl(m.peso,'questão','questões')} na última prova, ${num(m.peso*1.25,2)} pontos.`,`<a class="bt p" href="#/questoes/treino/${m.id}">Treinar esta matéria</a>`)+`<section class="bloco">${m.temas.map(t=>tarTema(t.k)).join('')}</section>`;
  const g=b=>`<div class="mats">${MATERIAS.filter(m=>m.bloco===b).map(m=>{const n=m.temas.filter(t=>st.temas[t.k]?.lido).length;return `<a href="#/materias/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${num(n/m.temas.length*100)}%</span></div><small>${m.peso} questões na prova, ${n} de ${m.temas.length} temas</small><div class="prog" role="img" aria-label="${n} de ${m.temas.length} temas estudados"><i style="width:${n/m.temas.length*100}%"></i></div></a>`}).join('')}</div>`;
- return topo('Matérias e resumos','Resumos escritos a partir do edital, com a legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}`};
-function telaTema(t){const m=mat(t.mat),i=m.temas.indexOf(t),pr=m.temas[i+1],f=!!st.temas[t.k]?.lido,mu=MUDANCAS.filter(x=>x[3]===t.k);
+ return topo('Matérias e aulas','Cada tema tem resumo rápido, aula completa, cartões e questões. Legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}`};
+function telaTema(t){const m=mat(t.mat),i=m.temas.indexOf(t),pr=m.temas[i+1],f=!!st.temas[t.k]?.lido,mu=MUDANCAS.filter(x=>x[3]===t.k),ca=CAIU.filter(x=>x[1]===t.k);
  return `<p><a href="#/materias/${m.id}">${h(m.nome)}</a></p>`+topo(h(t.t))+(mu.length?`<div class="bloco"><h3>Mudou depois do edital de 2022</h3><ul>${mu.map(x=>`<li><strong>${h(x[1])}</strong> (${h(x[0])}). ${h(x[2])}</li>`).join('')}</ul></div>`:'')
- +`<article class="bloco resumo">${md(t.r)}</article><section class="bloco"><h2>Teste sua memória</h2>${t.c.map(c=>`<details><summary>${h(c[0])}</summary><p>${h(c[1])}</p></details>`).join('')}</section>
+ +(ca.length?`<p class="caiu"><strong>Caiu em 2023:</strong> ${ca.map(x=>`${h(x[2])} (questão ${x[0]})`).join('; ')}. <a href="#/caiu">Ver a prova inteira</a></p>`:'')
+ +`<article class="bloco resumo"><h2>Resumo rápido</h2>${md(t.r)}</article><article class="bloco resumo aula"><h2>Aula completa</h2>${md(t.a)}</article><section class="bloco"><h2>Teste sua memória</h2>${t.c.map(c=>`<details><summary>${h(c[0])}</summary><p>${h(c[1])}</p></details>`).join('')}</section>
  <div class="linha"><button class="bt${f?'':' p'}" data-a="lido" data-k="${t.k}" aria-pressed="${f}">${f?'Estudado. Desfazer':'Marcar como estudado'}</button><a class="bt${f?' p':''}" href="#/questoes/treino/${t.k}">Resolver ${t.q.length} questões</a>${pr?`<a class="bt" href="#/materias/${m.id}/${pr.k}">Próximo tema</a>`:''}</div>`}
+
+T.caiu=()=>topo('O que já caiu',`A prova de 2023, da FCC, assunto por assunto. Toque no tema para abrir a aula que cobre cada questão.`,'<a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_prova/91481/fcc-2023-pm-ba-soldado-prova.pdf" target="_blank" rel="noopener">Abrir a prova</a><a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_gabarito/91481/fcc-2023-pm-ba-soldado-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a>')
+ +`<section class="bloco"><h2>Como usar</h2><ol class="passos"><li>Estude o tema aqui no site.</li><li>Resolva a questão no caderno original, sem olhar o gabarito.</li><li>Errou? Volte à aula e anote o motivo.</li></ol><p>Guarde a prova inteira para um simulado de verdade, depois da primeira volta no edital.</p></section>`
+ +MATERIAS.map(m=>`<section class="bloco"><h2>${h(m.nome)}</h2><div class="rol"><table class="tcaiu"><thead><tr><th class="n">Questão</th><th>O que foi cobrado</th><th>Onde estudar</th></tr></thead><tbody>${CAIU.filter(x=>tema(x[1]).mat===m.id).map(x=>`<tr><td class="n">${x[0]}</td><td>${h(x[2])}</td><td><a href="#/materias/${m.id}/${x[1]}">${h(tema(x[1]).t)}</a></td></tr>`).join('')}</tbody></table></div></section>`).join('')
+ +`<section class="bloco"><h2>O que se repete desde 2017</h2><p>Nas provas de 2017 e 2019, feitas pelo IBFC, estes assuntos também apareceram. São os mais seguros para priorizar.</p><ul>${REPETE.map(([t,k])=>`<li><a href="#/materias/${tema(k).mat}/${k}">${h(t)}</a></li>`).join('')}</ul><p>Aquelas provas tinham raciocínio lógico, que não entrou no edital de 2022. Se a banca mudar, o próximo edital pode trazê-lo de volta.</p></section>`;
 
 /* Questões */
 let tr=null;
@@ -2416,11 +6629,11 @@ T.questoes=(sub,filtro)=>{
 function novoTreino(f){let q;const r=Math.random;if(f==='erros')q=embaralhar(erradas(),r).slice(0,30);else if(f==='mistas')q=embaralhar(montarSimulado('rapido',String(r())),r);else if(f==='novas'){const u=ultimas();q=embaralhar(questoes().filter(x=>!(x.k in u)).map(x=>x.k),r).slice(0,20)}else if(mat(f))q=embaralhar(mat(f).temas.flatMap(t=>t.q.map(x=>x.k)),r);else q=tema(f)?.q.map(x=>x.k)||[];return{f,ks:q,i:0,esc:null,conf:false,ac:0}}
 function alts(q,esc,conf,acao){return ordemAlts(q).map((o,i)=>{const c=conf?(o===0?' certa':o===esc?' errada':''):o===esc?' sel':'';return `<button class="alt${c}" data-a="${acao}" data-o="${o}"${conf?' disabled':''} aria-pressed="${o===esc}"><b>${'ABCDE'[i]}</b><span>${frase(q.alts[o],false)}</span>${conf&&o===0?'<em>Correta</em>':conf&&o===esc?'<em>Sua resposta</em>':''}</button>`}).join('')}
 function telaTreino(){if(!tr.ks.length)return topo('Nada por aqui','Não há questões nesse filtro agora.','<a class="bt p" href="#/questoes">Voltar</a>');
- if(tr.i>=tr.ks.length)return topo('Treino concluído')+`<section class="bloco"><div class="nota">${tr.ac} de ${tr.ks.length}</div><p>${tr.ac/tr.ks.length>=.6?'Acima do corte de 60%. Continue nesse ritmo.':'Abaixo de 60%. Releia o resumo e refaça os erros amanhã.'}</p><div class="linha"><button class="bt p" data-a="denovo">Treinar de novo</button><a class="bt" href="#/questoes/treino/erros">Ver caderno de erros</a><a class="bt" href="#/questoes">Escolher outra</a></div></section>`;
+ if(tr.i>=tr.ks.length)return topo('Treino concluído')+`<section class="bloco"><div class="nota">${tr.ac} de ${tr.ks.length}</div><p>${tr.ac/tr.ks.length>=.6?'Acima do corte de 60%. Continue nesse ritmo.':'Abaixo de 60%. Releia a aula e refaça os erros amanhã.'}</p><div class="linha"><button class="bt p" data-a="denovo">Treinar de novo</button><a class="bt" href="#/questoes/treino/erros">Ver caderno de erros</a><a class="bt" href="#/questoes">Escolher outra</a></div></section>`;
  const q=questao(tr.ks[tr.i]),t=tema(q.tema);
  return `<div class="linha entre"><span><span class="selo">${h(mat(q.mat).nome)}</span> <small>${h(t.t)}</small></span><small>${tr.i+1} de ${tr.ks.length}, ${pl(tr.ac,'acerto','acertos')}</small></div><h1 style="position:absolute;left:-999px">Questão ${tr.i+1}</h1>
  <p class="enun">${frase(q.enun,false)}</p>${alts(q,tr.esc,tr.conf,'esc')}
- ${tr.conf?`<div class="exp" role="status"><strong>${tr.esc===0?'Você acertou.':'Você errou.'}</strong><p>${frase(q.exp,false)}</p></div><div class="linha"><button class="bt p" data-a="prox">${tr.i+1<tr.ks.length?'Próxima questão':'Ver resultado'}</button><a class="bt" href="#/materias/${q.mat}/${q.tema}">Abrir o resumo</a></div>`:`<div class="linha"><button class="bt p" data-a="conf"${tr.esc==null?' disabled':''}>Responder</button><a class="bt" href="#/questoes">Sair</a></div>`}`}
+ ${tr.conf?`<div class="exp" role="status"><strong>${tr.esc===0?'Você acertou.':'Você errou.'}</strong><p>${frase(q.exp,false)}</p></div><div class="linha"><button class="bt p" data-a="prox">${tr.i+1<tr.ks.length?'Próxima questão':'Ver resultado'}</button><a class="bt" href="#/materias/${q.mat}/${q.tema}">Abrir a aula</a></div>`:`<div class="linha"><button class="bt p" data-a="conf"${tr.esc==null?' disabled':''}>Responder</button><a class="bt" href="#/questoes">Sair</a></div>`}`}
 
 /* Simulado */
 T.simulado=(sub,sem)=>{
