@@ -70,3 +70,7 @@ details{border-top:1px solid var(--linha);padding:12px 0}summary{cursor:pointer;
 .dia{grid-template-columns:1fr;gap:4px}.faixa{grid-template-columns:1fr 1fr}.faixa>div{padding:12px 15px;box-shadow:-1px -1px 0 var(--linha)}table{font-size:.92rem}th,td{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.lateral,#barra,.bt{transition:background .15s,border-color .15s;display:none}.casca{display:block}}
+
+.ideia{padding:14px 0;border-top:1px solid var(--linha);max-width:74ch}.ideia:first-of-type{border-top:0}.ideia h3{margin:0 0 .3em;font-size:1.06rem}.ideia p{margin:0 0 .4em}.uso{color:var(--suave)}
+.modelo section{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--linha)}.modelo section:first-child{border-top:0;padding-top:0}.modelo p{margin:0}.modelo .txt{text-indent:2em;line-height:1.75}.modelo .nota-m{background:var(--amar);color:var(--amar-t);border-radius:8px;padding:12px 15px;font-size:.95rem;align-self:start}
+@media(max-width:860px){.modelo section{grid-template-columns:minmax(0,1fr);gap:12px}}

@@ -7362,6 +7362,211 @@ const CAIU=[
 const REPETE=[["Declaração Universal dos Direitos Humanos", "dh-0"], ["Pacto dos direitos econômicos, sociais e culturais", "dh-2"], ["Remédios constitucionais, nacionalidade e idades mínimas", "con-1"], ["Atos administrativos: anulação e revogação", "adm-0"], ["Ingresso e hierarquia no Estatuto da PM", "adm-3"], ["Tentativa, desistência e crime impossível", "pen-0"], ["Imputabilidade", "pen-1"], ["Tortura", "pen-5"], ["Racismo, Lei Caó e genocídio", "igu-2"], ["Tipos de violência na Lei Maria da Penha", "igu-3"], ["Publicidade e o negro na Constituição da Bahia", "igu-0"], ["Sinapir", "igu-1"], ["Motim, revolta, conspiração e aliciação", "mil-1"], ["Recusa de obediência e resistência", "mil-2"], ["Deserção e abandono de posto", "mil-3"], ["Desacato e peculato militares", "mil-4"], ["Escravidão e economia colonial", "his-3"], ["Era Vargas", "his-7"], ["Canudos e revoltas baianas", "his-10"], ["Relevo brasileiro", "geo-0"]];
 
 ;
+// Redação: textos e propostas nossos. Números conferidos em 27/12/2026 nas fontes citadas em cada item.
+// Acrescentar temas só no fim: as redações salvas guardam a posição do tema.
+TEMAS_REDACAO.push(
+['Efeitos das redes sociais na realidade','O que se publica muda a segurança, a autoestima e as relações fora da tela?'],
+['Cooperação em um tempo de competição','Como cooperar quando estudo, trabalho e redes valorizam vencer o outro?'],
+['A violência urbana e as escolhas das pessoas','O medo muda horários, trajetos, moradia e lazer. O que se perde com isso?'],
+['O excesso de imagens e a relação com a realidade','Ver tanto ajuda a entender o mundo ou transforma tudo em espetáculo?'],
+['A importância da arte na sociedade de hoje','Para que serve a arte em um país com tantas urgências?'],
+['O cuidado com o corpo e a mente e o trabalho','Como produzir sem adoecer? A quem cabe esse cuidado?']);
+// posição do tema → prova em que ele caiu
+const CAIU_RED={0:'FCC, 2023',1:'FCC, 2023',2:'FCC, 2023',18:'IBFC, 2017',19:'IBFC, 2017',20:'IBFC, 2017',21:'IBFC, 2020',22:'IBFC, 2020',23:'IBFC, 2020'};
+
+// tema → [[parágrafo, o que ele faz]]
+const MODELOS={
+1:[
+['No romance Capitães da Areia, publicado em 1937, Jorge Amado retrata meninos de Salvador que vivem na rua, longe da escola e perto do crime. Quase um século depois, a ficção ainda encontra eco na realidade: milhões de jovens brasileiros deixam os estudos antes de concluir o ensino médio. Essa evasão, causada sobretudo pela pobreza, enfraquece a proteção do jovem e exige ação conjunta do Estado e da sociedade.','**Introdução.** Abre com um livro baiano, liga a obra ao presente e fecha com a tese. Repare que a última frase já anuncia os dois argumentos: pobreza e perda de proteção.'],
+['Em primeiro lugar, muitos estudantes não abandonam a escola por vontade própria. Segundo a PNAD Contínua de 2025, do IBGE, a necessidade de trabalhar foi o motivo mais citado pelos jovens que deixaram os estudos. Quando a renda da família depende do adolescente, a sala de aula perde espaço para o emprego informal. Sem diploma, ele tende a ocupar vagas precárias, o que mantém o ciclo de pobreza que o afastou da escola.','**Argumento 1: a causa.** Afirma, prova com um dado, explica e mostra a consequência. O dado não fica solto: a frase seguinte diz o que ele significa.'],
+['Além disso, a saída da escola retira do jovem uma rede de proteção. Esse espaço não oferece apenas conteúdo: garante convivência, rotina, alimentação e contato com adultos capazes de perceber situações de risco. Fora dele, o adolescente fica mais exposto ao crime organizado, que promete dinheiro rápido e pertencimento. Isso não significa que quem deixa de estudar se torne criminoso, mas que a sociedade perde uma forma valiosa de prevenção.','**Argumento 2: a ligação com a violência.** A última frase é uma ressalva. Ela evita o preconceito de tratar todo aluno evadido como criminoso e mostra senso crítico.'],
+['Portanto, enfrentar a evasão escolar é também uma política de segurança. Cabe ao poder público ampliar o auxílio financeiro ao estudante, as vagas em tempo integral e a busca de quem parou de frequentar as aulas. À família e à comunidade compete acompanhar a frequência e valorizar o estudo. Assim, o país poderá oferecer a seus jovens um destino diferente daquele narrado por Jorge Amado.','**Conclusão.** Retoma a tese, diz quem faz o quê e volta ao livro da abertura. Esse retorno dá sensação de texto planejado.']],
+2:[
+['A Constituição Federal assegura a todos a razoável duração do processo e, aos presos, o respeito à integridade física e moral. No Brasil, porém, essas duas garantias falham juntas: a Justiça acumula processos, e os presídios recebem mais pessoas do que comportam. A lentidão dos julgamentos agrava a superlotação, e a superlotação, por sua vez, dificulta a recuperação de quem cumpre pena.','**Introdução.** Parte de duas garantias da Constituição e mostra a distância entre a lei e a realidade. A tese liga as **duas** partes do tema, que é o ponto em que muita gente se perde.'],
+['A sobrecarga do Judiciário tem efeito direto nas prisões. Quando faltam juízes, servidores e defensores para a quantidade de casos, pessoas sem condenação esperam meses ou anos atrás das grades. De acordo com o Anuário Brasileiro de Segurança Pública de 2026, cerca de um quarto dos presos do país é provisório. Manter alguém detido antes da sentença pode ser necessário, mas, quando a exceção vira rotina, ocupam-se vagas que deveriam ser reservadas aos casos mais graves.','**Argumento 1: da Justiça para a prisão.** "Cerca de um quarto" é mais seguro do que decorar 25,7%. A última frase reconhece o outro lado antes de criticar.'],
+['Como resultado, o sistema prisional deixa de cumprir sua função. O mesmo Anuário aponta mais de 960 mil presos para menos de 680 mil vagas. Em celas lotadas, torna-se difícil separar detentos por gravidade do crime, oferecer estudo e garantir trabalho. Esse ambiente favorece as facções, que recrutam quem o Estado não consegue proteger. A pena, então, pune sem recuperar e devolve à sociedade alguém mais próximo do crime.','**Argumento 2: da prisão para a sociedade.** Mostra por que o problema interessa a todos, e não só aos presos. "Como resultado" costura os dois parágrafos.'],
+['Diante disso, é necessário atacar as duas pontas do problema. O Judiciário deve ampliar os mutirões de revisão de prisões e o uso de tecnologia nos processos simples. O Poder Executivo, por sua vez, precisa investir em vagas dignas, estudo e trabalho nos presídios, além de fortalecer a Defensoria Pública. Punir com rapidez e dentro da lei não é favorecer o criminoso, mas proteger a sociedade.','**Conclusão.** Uma medida para cada parte do tema, sempre com o responsável. A frase final responde a uma crítica comum e fecha com força.']],
+0:[
+['Antes da Constituição de 1988, o atendimento público de saúde era voltado principalmente a quem tinha emprego formal. Com a criação do Sistema Único de Saúde, o SUS, esse cuidado passou a ser direito de todos e dever do Estado. Apesar desse avanço, garantir o acesso a cada brasileiro ainda é um desafio, seja pela distribuição desigual de profissionais, seja pela demora no atendimento.','**Introdução.** Compara o antes e o depois, o que valoriza o SUS sem esconder as falhas. A tese aponta dois problemas, um para cada argumento.'],
+['A desigualdade entre as regiões é o primeiro obstáculo. Médicos especialistas e hospitais bem equipados concentram-se nas capitais, enquanto moradores do interior e da zona rural percorrem longas distâncias em busca de um exame. Para quem depende apenas da rede pública, essa viagem custa dinheiro, dias de trabalho e, em casos graves, a própria vida. Dessa forma, um direito universal no papel torna-se limitado pelo endereço do paciente.','**Argumento 1: o lugar.** Não usa número nenhum e funciona, porque explica e dá exemplo concreto. Você não precisa de estatística em todo parágrafo.'],
+['Soma-se a isso a dificuldade de atender a uma procura cada vez maior. A população brasileira envelhece: segundo o Censo de 2022, do IBGE, quase 11% dos habitantes têm 65 anos ou mais. Doenças crônicas, como hipertensão e diabetes, exigem acompanhamento constante. Quando a unidade básica não consegue prevenir e controlar esses casos, eles chegam agravados aos hospitais, aumentam as filas e encarecem o sistema.','**Argumento 2: a procura.** Traz uma causa que poucos candidatos lembram, o envelhecimento. O caminho é lógico: mais idosos, mais doença crônica, mais fila.'],
+['Logo, fortalecer o SUS requer planejamento e investimento contínuo. O Ministério da Saúde, em parceria com estados e municípios, deve incentivar a fixação de profissionais no interior, ampliar a consulta a distância e priorizar a atenção básica. À população cabe participar dos conselhos de saúde e fiscalizar os gastos. Com isso, o direito criado em 1988 poderá alcançar, de fato, todos os brasileiros.','**Conclusão.** As medidas respondem aos dois argumentos: interior e prevenção. Citar os conselhos de saúde mostra conhecimento do sistema.']],
+20:[
+['Evitar uma rua, voltar cedo para casa, esconder o celular no ônibus: para muitos brasileiros, esses gestos já são automáticos. A violência urbana não atinge apenas quem sofre um crime, pois também orienta as decisões de quem teme sofrê-lo. Esse medo limita a liberdade de ir e vir e aprofunda a desigualdade entre os moradores da mesma cidade.','**Introdução.** Começa com uma cena que todo leitor reconhece. É uma boa saída quando não vem nenhum dado ou livro à cabeça.'],
+['O primeiro efeito é a perda de liberdade no dia a dia. Por receio de assalto, estudantes desistem de cursos noturnos, trabalhadores recusam vagas em bairros distantes, e famílias deixam de frequentar praças. As mulheres fazem um cálculo ainda maior, pois somam ao medo do roubo o da violência sexual. Embora a Constituição garanta a livre locomoção, na prática o relógio e o mapa da cidade passam a ser definidos pela insegurança.','**Argumento 1: a liberdade.** Três exemplos curtos e um recorte por gênero. "Embora" introduz o contraste entre a lei e a prática.'],
+['Além de restringir, o medo separa. Quem tem recursos compra proteção em condomínios fechados, carros blindados e segurança particular. Quem não tem adapta a rotina e convive com o risco. As ruas, por sua vez, esvaziam-se, e espaços vazios tendem a ser ainda mais perigosos. Forma-se, assim, um círculo em que a escolha individual de se isolar, embora compreensível, enfraquece a convivência e a segurança coletiva.','**Argumento 2: a desigualdade.** Mostra um círculo vicioso, que é uma forma forte de análise. "Embora compreensível" evita culpar quem tem medo.'],
+['Portanto, devolver ao cidadão o poder de escolha depende de ocupar a cidade, e não de abandoná-la. O poder público deve unir policiamento próximo da comunidade a iluminação, transporte noturno e opções de esporte e cultura nos bairros. A população pode colaborar por meio dos conselhos de segurança e do uso dos espaços públicos. Uma cidade segura não é a que se fecha, mas a que permite a todos circular sem medo.','**Conclusão.** A ideia de "ocupar a cidade" responde ao isolamento do argumento 2. A frase final usa contraste (não é... mas...) e fica na memória.']],
+18:[
+['Anunciar na porta de casa que a família viajou pareceria uma imprudência. Nas redes sociais, porém, muita gente faz isso todos os dias, com foto e localização. O exemplo mostra que o mundo virtual não está separado do real: o que se publica na tela interfere na segurança, na saúde emocional e na forma como as pessoas se relacionam.','**Introdução.** Uma comparação simples prende a atenção. A tese diz com clareza que o virtual interfere no real, que é o centro do tema.'],
+['Um dos efeitos mais concretos é a exposição a riscos. Informações sobre rotina, escola dos filhos e bens permitem que criminosos planejem golpes e furtos sem sair de casa. A Lei Geral de Proteção de Dados estabelece regras para empresas e órgãos públicos, mas não impede que o próprio usuário entregue sua intimidade a desconhecidos. Nesse caso, a falta de cuidado digital transforma-se em vulnerabilidade fora da internet.','**Argumento 1: segurança.** Cita uma lei e explica o limite dela. Mostrar o que a lei **não** resolve é um sinal de análise, e não de decoreba.'],
+['Outro impacto recai sobre a autoestima, principalmente a dos mais jovens. As plataformas exibem viagens, corpos e conquistas cuidadosamente selecionados, e quem assiste compara os bastidores da própria vida com o palco da vida alheia. A busca por curtidas pode gerar ansiedade e isolamento. É verdade que as redes também aproximam famílias e divulgam causas importantes, mas esses benefícios dependem de um uso consciente.','**Argumento 2: saúde emocional.** "É verdade que..., mas..." reconhece o lado bom e volta para a tese. A imagem dos bastidores e do palco deixa a ideia fácil de ver.'],
+['Em síntese, as redes sociais produzem efeitos reais e, por isso, exigem responsabilidade real. As escolas devem incluir a educação digital em suas atividades, e as famílias precisam acompanhar e dar o exemplo. Às empresas cabe oferecer mais proteção a crianças e adolescentes, sob fiscalização do Estado. Dessa maneira, a tecnologia poderá ampliar a vida fora da tela, em vez de colocá-la em risco.','**Conclusão.** Divide a responsabilidade entre quatro atores, cada um com uma tarefa. "Em vez de" retoma os riscos apontados no texto.']],
+23:[
+['O filósofo Byung-Chul Han chama de sociedade do cansaço o tempo em que as pessoas cobram de si mesmas um desempenho sem limites. A descrição ajuda a entender por que tantos trabalhadores adoecem. Cuidar do corpo e da mente não é luxo nem perda de tempo, mas condição para uma vida digna e para um trabalho de qualidade.','**Introdução.** Usa um conceito e explica o que ele significa. Nunca cite um autor sem dizer, com suas palavras, qual é a ideia.'],
+['Em primeiro lugar, o excesso de trabalho cobra um preço da saúde. Jornadas longas, metas abusivas e mensagens fora do horário reduzem o sono, a prática de exercícios e o convívio familiar. A Organização Mundial da Saúde estima que a depressão e a ansiedade façam o mundo perder bilhões de dias de trabalho por ano. O número revela uma contradição: a cobrança que pretende aumentar a produção acaba por diminuí-la.','**Argumento 1: o problema.** Escreveu "bilhões de dias", sem arriscar o número exato. Depois, tirou do dado uma conclusão própria: a contradição.'],
+['Esse desgaste é ainda mais grave em profissões que lidam com o perigo. Policiais, bombeiros e profissionais da saúde enfrentam pressão, noites mal dormidas e contato frequente com a morte. Muitos evitam pedir ajuda por medo de parecerem fracos. Quando o sofrimento é escondido, o risco não é só do trabalhador, já que uma pessoa esgotada decide pior e pode falhar justamente no momento em que a população mais precisa dela.','**Argumento 2: o recorte.** Traz o tema para a realidade da segurança pública sem fugir dele. Um exemplo específico vale mais do que repetir a ideia geral.'],
+['Portanto, o cuidado precisa deixar de ser visto como responsabilidade apenas individual. As empresas e os órgãos públicos devem respeitar a jornada, oferecer apoio psicológico sigiloso e incentivar a atividade física. Ao trabalhador cabe reconhecer seus limites e procurar ajuda. Afinal, produzir bem e viver bem não são objetivos opostos: um depende do outro.','**Conclusão.** Responde à pergunta escondida no tema: de quem é o dever de cuidar? O fecho resume a tese em uma linha.']],
+4:[
+['A Lei Maria da Penha, de 2006, é um marco na proteção das mulheres brasileiras. Mesmo assim, segundo o Anuário Brasileiro de Segurança Pública, o país registrou 1.571 feminicídios em 2025. A violência persiste porque nasce de uma cultura que trata a mulher como propriedade e porque a rede de proteção ainda não chega a tempo a todas as vítimas.','**Introdução.** Lei e dado em sentidos opostos criam o problema. A tese traz duas causas, ligadas por "porque... e porque...".'],
+['A raiz do problema está na desigualdade aprendida desde a infância. Quando meninos ouvem que devem mandar e meninas, que devem suportar, o controle passa a ser confundido com amor. Por isso, o perigo costuma estar perto: ainda de acordo com o Anuário, a maior parte dos feminicídios ocorre dentro da residência, e quase oito em cada dez autores identificados são companheiros ou ex-companheiros. Não se trata, portanto, de casos isolados, mas de um padrão.','**Argumento 1: a cultura.** Explica a causa antes de mostrar o dado. "Quase oito em cada dez" é fácil de lembrar e correto (79,8%).'],
+['Além disso, denunciar nem sempre significa estar protegida. Muitas vítimas dependem financeiramente do agressor, temem perder os filhos ou vivem longe de uma delegacia especializada. Outras conseguem a medida protetiva, mas não há fiscalização suficiente para que ela seja cumprida. Nessas situações, a punição mais severa, embora necessária, chega depois da agressão, quando o ideal seria impedi-la.','**Argumento 2: a proteção.** Discute o que falta além da pena, exatamente o que a proposta pede. "Embora necessária" mostra equilíbrio.'],
+['Fica claro, assim, que a lei precisa vir acompanhada de prevenção e acolhimento. As escolas devem debater respeito e igualdade; o Estado, ampliar as delegacias especializadas, as casas de abrigo e o acompanhamento das medidas protetivas, a exemplo das rondas policiais voltadas a esse fim. À sociedade cabe denunciar, sem silenciar diante do vizinho violento. Proteger a mulher é dever de todos, e não assunto particular de um casal.','**Conclusão.** Cita as rondas policiais, ligadas ao trabalho da PM. O fecho combate o ditado de que "em briga de marido e mulher não se mete a colher", sem precisar citá-lo.']],
+6:[
+['Em 1888, a Lei Áurea aboliu a escravidão no Brasil, mas não garantiu terra, escola nem trabalho digno aos libertos. Essa omissão ajudou a construir uma desigualdade que atravessa gerações. O racismo, hoje, não se limita à ofensa direta: está também na forma como as instituições distribuem oportunidades e proteção.','**Introdução.** Volta à história para explicar o presente. A tese já define racismo estrutural sem precisar de frase complicada.'],
+['No campo das oportunidades, o ponto de partida ainda é desigual. Crianças negras são maioria em bairros com menos saneamento, transporte e escolas de qualidade, o que dificulta o acesso à universidade e aos cargos de chefia. Quando poucas pessoas negras ocupam posições de decisão, a ausência parece natural e raramente é questionada. É nesse silêncio que a discriminação se mantém, mesmo sem uma ofensa declarada.','**Argumento 1: oportunidades.** Mostra **como** o racismo funciona por dentro das instituições. É isso que separa análise de opinião solta.'],
+['A desigualdade também aparece no direito à vida. Segundo o Anuário Brasileiro de Segurança Pública de 2026, pessoas negras representam quase 80% das vítimas de mortes violentas no país. Na Bahia, estado com a maior proporção de pretos do Brasil, conforme o Censo de 2022, o tema é ainda mais urgente. As forças de segurança têm papel decisivo nesse quadro, pois uma abordagem baseada em conduta, e não em aparência, fortalece a confiança da população.','**Argumento 2: proteção.** Dado nacional, depois a Bahia, depois o papel da polícia. O tom é firme e respeitoso, sem atacar a instituição.'],
+['Por conseguinte, combater o racismo exige mais do que punir ofensas. O Estado deve aplicar o Estatuto da Igualdade Racial, manter políticas de acesso ao ensino e ao serviço público e qualificar seus agentes. As escolas, por sua vez, precisam cumprir a lei que determina o ensino da história e da cultura afro-brasileira. Só assim a liberdade anunciada em 1888 deixará de ser incompleta.','**Conclusão.** Cita leis que já existem e pede que sejam cumpridas, o que é uma proposta realista. A última frase retoma a abertura.']],
+5:[
+['Câmeras capazes de identificar rostos na multidão já fazem parte da segurança pública em várias cidades brasileiras, inclusive na Bahia. A ferramenta pode localizar foragidos em segundos, mas também pode errar e vigiar quem nada deve. Seu uso é legítimo, desde que tenha regras claras, controle e respeito aos direitos fundamentais.','**Introdução.** Apresenta os dois lados e **escolhe uma posição**: sim, com regras. Ficar em cima do muro é um erro comum em temas polêmicos.'],
+['É inegável que a tecnologia amplia a capacidade do Estado. Em grandes eventos, como o Carnaval, seria impossível que os agentes conferissem, um a um, milhares de rostos. Com o auxílio das câmeras, a polícia concentra esforços em alertas específicos, reduz a necessidade de abordagens aleatórias e pode cumprir mandados sem confronto. Bem empregada, portanto, a ferramenta protege tanto a população quanto o próprio policial.','**Argumento 1: a favor.** O Carnaval aproxima o texto da Bahia. O benefício ao policial é um ângulo que poucos lembram.'],
+['Contudo, a eficiência não dispensa limites. Sistemas desse tipo podem confundir pessoas parecidas, e o risco cresce quando foram desenvolvidos com poucas imagens de determinados grupos, como o de pessoas negras. Uma identificação errada pode levar um inocente à delegacia e marcar sua vida. Há, ainda, o direito à proteção dos dados pessoais, incluído na Constituição em 2022, que impede o uso de imagens sem finalidade definida.','**Argumento 2: o limite.** "Contudo" marca a virada. A proteção de dados entrou no art. 5º, inciso LXXIX, pela Emenda 115/2022.'],
+['Dessa forma, o equilíbrio está em tratar o alerta como ponto de partida, e não como prova. O Congresso Nacional deve aprovar regras específicas sobre o tema, e as secretarias de segurança precisam exigir a conferência humana antes de qualquer prisão, além de divulgar os índices de erro. A tecnologia pode apontar um rosto, mas a decisão de restringir a liberdade de alguém deve continuar a ser humana e responsável.','**Conclusão.** A proposta é específica: conferência humana e divulgação dos erros. O fecho resume a posição tomada lá na introdução.']]
+};
+
+const REPERTORIO=[
+['seguranca','Segurança pública e violência',[3,14,20,5],[
+['Constituição, art. 144','Segurança pública é **dever do Estado, direito e responsabilidade de todos**.','Serve para quase todo tema de segurança: mostra que o Estado lidera, mas a sociedade participa.'],
+['Queda das mortes violentas','O Brasil teve **40.775 mortes violentas intencionais em 2025**, 8,2% a menos que em 2024 e a menor taxa desde 2012. (Anuário Brasileiro de Segurança Pública 2026)','Para dizer que há avanço, mas o número ainda é alto. Escreva "mais de 40 mil mortes".'],
+['Uso da força','A Lei 13.060/2014 manda dar **prioridade a instrumentos de menor potencial ofensivo**, conforme legalidade, necessidade, razoabilidade e proporcionalidade.','Para defender que a autoridade nasce do respeito à lei, e não do medo.'],
+['Milton Santos','O geógrafo, nascido na Bahia, mostrou que o espaço da cidade é **desigual**: nem todos têm acesso aos mesmos serviços e direitos.','Para ligar violência a bairros sem transporte, luz, escola e lazer.']]],
+['prisoes','Prisões e Justiça',[2],[
+['Constituição, art. 5º, XLIX','É assegurado aos presos o respeito à **integridade física e moral**.','Para lembrar que a pena tira a liberdade, e não a dignidade.'],
+['Constituição, art. 5º, LXXVIII','Todos têm direito à **razoável duração do processo**.','Para falar da lentidão da Justiça.'],
+['Superlotação','Em 2025, eram cerca de **961 mil presos para 680 mil vagas**. Cerca de **um quarto** era de provisórios. (Anuário 2026)','Escreva "mais de 960 mil presos para menos de 680 mil vagas".'],
+['Lei de Execução Penal (7.210/1984)','A execução da pena deve **cumprir a sentença e dar condições para a integração social** do condenado.','Para defender estudo e trabalho no presídio como forma de reduzir o crime.']]],
+['juventude','Educação e juventude',[1,8,9],[
+['Constituição, arts. 205 e 227','A educação é dever do **Estado e da família**, com a colaboração da sociedade. Criança, adolescente e jovem têm **prioridade absoluta**.','Para dividir a responsabilidade na conclusão.'],
+['Por que o jovem para de estudar','A **necessidade de trabalhar** foi o motivo mais citado em 2025, por 43% das pessoas de 14 a 29 anos que abandonaram ou nunca frequentaram a escola. (IBGE, PNAD Contínua)','Para mostrar que a evasão é problema social, e não preguiça.'],
+['Capitães da Areia, de Jorge Amado (1937)','Meninos abandonados sobrevivem nas ruas de Salvador, entre furtos, afeto e falta de futuro.','Ótimo para temas de juventude, abandono e violência, com cara baiana.'],
+['Paulo Freire','Defendia que a educação deve partir da **realidade do aluno** e formar pessoas críticas, e não apenas transmitir conteúdo.','Para propor uma escola mais ligada à vida do jovem.'],
+['Celular na escola','A Lei 15.100/2025 **restringe** o uso de aparelhos pessoais nas escolas da educação básica, salvo para fins pedagógicos e outras exceções.','Para temas de telas, atenção e convivência.']]],
+['mulher','Violência contra a mulher',[4],[
+['Lei Maria da Penha (11.340/2006)','Reconhece violência **física, psicológica, sexual, patrimonial e moral**, e cria medidas protetivas.','Para mostrar que violência não é só agressão física.'],
+['Feminicídio em números','Foram **1.571 vítimas em 2025**, maior número da série. Mais de **60%** dos casos ocorreram na residência, e quase **80%** dos autores identificados eram companheiros ou ex. (Anuário 2026)','Escolha **um** desses números, não os três.'],
+['Mudança na lei','Desde 2024, o feminicídio é **crime autônomo**, com pena de 20 a 40 anos (Lei 14.994).','Para argumentar que a pena já é alta e que falta prevenir.'],
+['Ligue 180','Central de Atendimento à Mulher, que orienta e recebe denúncias.','Para propostas concretas: divulgar o canal em escolas, ônibus e unidades de saúde.']]],
+['racismo','Racismo, cultura e religião',[6,13,17,22],[
+['Racismo na Constituição','A prática do racismo é crime **inafiançável e imprescritível** (art. 5º, XLII). Desde 2023, a injúria racial também é tratada como racismo.','Para afirmar que não é "brincadeira", mas crime.'],
+['Bahia no Censo de 2022','Tem a **maior proporção de pretos** do país, 22,4%. Em Salvador, pretos e pardos são cerca de **83%** da população. (IBGE)','Para trazer o tema à realidade do estado.'],
+['Violência desigual','Pessoas negras são **quase 80%** das vítimas de mortes violentas. (Anuário 2026)','Para mostrar que o racismo atinge o direito à vida.'],
+['Lei 10.639/2003','Tornou obrigatório o ensino da **história e da cultura afro-brasileira**.','Para propor que a lei existente seja cumprida.'],
+['Liberdade de crença','O art. 5º, VI, protege a crença, o culto e os **locais de culto**. Ataque a terreiro viola a Constituição.','Para intolerância religiosa.'],
+['Patrimônio baiano','O samba de roda do Recôncavo e a roda de capoeira são reconhecidos pela **Unesco**. O ofício das baianas de acarajé é patrimônio registrado pelo Iphan.','Para arte, cultura e identidade: preservar gera memória, renda e orgulho.']]],
+['tecnologia','Tecnologia, redes e imagens',[5,7,9,18,21],[
+['Constituição, art. 5º, LXXIX','A **proteção dos dados pessoais** é direito fundamental desde a Emenda 115/2022.','Para reconhecimento facial, golpes e exposição.'],
+['Lei Geral de Proteção de Dados (13.709/2018)','Dados só podem ser usados com **finalidade** definida e segurança.','Para cobrar responsabilidade de empresas e do poder público.'],
+['A sociedade do espetáculo, de Guy Debord (1967)','A vida passa a ser vivida como **imagem**: parecer vale mais do que ser.','Para redes sociais e excesso de imagens.'],
+['Desinformação','A mentira circula depressa porque provoca **medo ou raiva** e é repassada sem conferência.','Para propor educação digital e checagem antes de compartilhar.'],
+['ECA Digital (Lei 15.211/2025)','Criou deveres para as plataformas na **proteção de crianças e adolescentes** na internet.','Para telas na infância: a responsabilidade não é só da família.']]],
+['saude','Saúde, corpo e mente',[0,10,9,23],[
+['Constituição, art. 196','A saúde é **direito de todos e dever do Estado**.','Abertura segura para qualquer tema de saúde.'],
+['Quem depende do SUS','Em 2019, só **28,5%** da população tinha plano médico ou odontológico. (IBGE, Pesquisa Nacional de Saúde)','Escreva "cerca de sete em cada dez brasileiros não têm plano".'],
+['Trabalho e mente','Depressão e ansiedade fazem o mundo perder cerca de **12 bilhões de dias de trabalho** por ano. (OMS e OIT)','Para mostrar que cuidar também é bom para a economia.'],
+['Quem cuida da segurança','Em 2025, **110 policiais** tiraram a própria vida no Brasil, número próximo ao dos 139 mortos pela violência. (Anuário 2026)','Para defender apoio psicológico sigiloso. Trate com respeito, sem detalhes. Se você ou alguém próximo precisar conversar, o CVV atende no 188, de graça, 24 horas.'],
+['Sociedade do cansaço, de Byung-Chul Han','A pessoa cobra de si mesma um **desempenho sem limite** e adoece.','Para trabalho, corpo e mente.']]],
+['trabalho','Trabalho, cooperação e envelhecimento',[15,16,19],[
+['Constituição, art. 1º','A **dignidade da pessoa humana** e os **valores sociais do trabalho e da livre iniciativa** são fundamentos da República.','Para aplicativos: conciliar liberdade de empreender e proteção.'],
+['Constituição, art. 3º','É objetivo da República construir uma sociedade **livre, justa e solidária**.','Para o tema da cooperação.'],
+['Milton Santos, Por uma outra globalização','Critica a **competitividade** sem limite, que enfraquece a solidariedade.','Perfeito para cooperação e competição, com autor baiano.'],
+['Brasil mais velho','No Censo de 2022, **10,9%** da população tinha 65 anos ou mais, contra 7,4% em 2010. (IBGE)','Escreva "quase 11%". Mostra que o país envelhece depressa.'],
+['Constituição, art. 230','Família, sociedade e Estado devem **amparar as pessoas idosas**.','Para dividir tarefas na conclusão.']]],
+['cidade','Cidade e meio ambiente',[11,12],[
+['Constituição, art. 225','Todos têm direito ao **meio ambiente equilibrado**, com dever de preservá-lo para as gerações presentes e futuras.','Abertura segura para qualquer tema ambiental.'],
+['Defesa civil','A Lei 12.608/2012 manda agir também na **prevenção** de desastres, e não só no socorro.','Para dizer que enchente se combate antes da chuva.'],
+['Mobilidade','O **transporte** é direito social (art. 6º), e a Lei 12.587/2012 dá prioridade ao transporte coletivo e ao não motorizado.','Para tratar o ônibus como direito, e não como favor.'],
+['Quem sofre mais','Moradores de encostas e margens de rios costumam ter **menos renda** e menos opção de moradia.','Para ligar ambiente e desigualdade.']]]
+];
+
+const ESCREVER=[
+['Roteiro de 60 minutos',`
+1. **5 min:** leia os três temas e escolha aquele em que você tem **dois argumentos**, e não o mais bonito.
+2. **10 min:** anote a tese em uma frase, dois argumentos e a solução.
+3. **25 min:** escreva o rascunho.
+4. **5 min:** releia procurando erros, um tipo por vez.
+5. **15 min:** passe a limpo com letra legível.
+
+O rascunho não vale nota. Se o tempo apertar, garanta a folha definitiva.
+
+> São 4h30 para 80 questões e a redação. Reserve esta hora e decida antes se vai escrever no começo ou no meio da prova.`],
+['Como escrever a tese',`
+A tese é a sua resposta ao tema, em uma frase, com os dois motivos que você vai defender.
+
+**Fórmula para treinar:** [problema] **persiste porque** [motivo 1] **e** [motivo 2].
+
+| Fraca | Forte |
+|---|---|
+| A violência é um problema muito sério hoje em dia. | A violência afasta o morador das ruas e aprofunda a desigualdade entre os bairros. |
+| Existem pontos positivos e negativos. | A tecnologia é útil à polícia, desde que tenha regras e controle humano. |
+
+> Se a frase serve para qualquer tema, ela não é uma tese.`],
+['Antes e depois de um parágrafo',`
+**Antes:** "Hoje em dia a educação está muito ruim, os jovens não querem saber de nada e ficam na rua, aí acabam entrando no crime, isso é culpa do governo que não faz nada."
+
+O que derruba a nota: generalização, frases emendadas só com vírgula, "aí" (linguagem falada) e acusação sem explicação.
+
+**Depois:** "A falta de interesse pela escola nem sempre é sinal de descaso do jovem. Muitas vezes, ele não vê relação entre as aulas e o emprego de que precisa. Sem esse vínculo, abandona os estudos e perde o contato com professores que poderiam orientá-lo. Por isso, aproximar o ensino da formação profissional é uma forma de mantê-lo em sala e longe do crime."
+
+**A receita:** afirmação, explicação, consequência e fechamento. Quatro frases, cada uma com uma função.`],
+['Conectivos que ligam as ideias',`
+| Para | Use |
+|---|---|
+| Começar o 1º argumento | Em primeiro lugar; O primeiro obstáculo é; Uma das causas é |
+| Acrescentar | Além disso; Soma-se a isso; Outro fator é |
+| Contrariar | No entanto; Contudo; Porém; Embora; Apesar de |
+| Explicar a causa | porque; já que; uma vez que; devido a |
+| Mostrar o resultado | Por isso; Como resultado; Dessa forma |
+| Dar exemplo | por exemplo; como; a exemplo de |
+| Concluir | Portanto; Logo; Diante disso; Em síntese |
+
+**Embora** pede verbo no subjuntivo: "embora **seja** necessário". **Apesar de** pede infinitivo ou nome: "apesar **de ser** necessário".
+
+> Evite repetir o mesmo conectivo. E não use "outrossim" ou "destarte" só para impressionar.`],
+['Erros que mais tiram pontos',`
+| Errado | Certo | Por quê |
+|---|---|---|
+| Fazem dez anos que a lei existe | **Faz** dez anos | "Fazer" indicando tempo não vai ao plural |
+| Houveram avanços | **Houve** avanços | "Haver" no sentido de existir fica no singular |
+| Existe muitos problemas | **Existem** muitos problemas | "Existir" concorda com o sujeito |
+| A maioria tem medo, eles evitam a rua | A maioria tem medo **e evita** a rua | Vírgula não emenda duas frases completas |
+| Os jovens, abandonam a escola | Os jovens abandonam a escola | Não se separa sujeito e verbo com vírgula |
+| Onde a lei diz que... (sem ser lugar) | **Em que**, **na qual** | "Onde" só para lugar |
+| O problema aonde o Estado falha | O problema **em que** o Estado falha | "Aonde" indica movimento |
+| Mais, isso não basta | **Mas** isso não basta | "Mais" soma; "mas" contraria |
+| A nível de Brasil | **No Brasil** | Expressão condenada pela norma culta |
+| Visa o bem comum | Visa **ao** bem comum | "Visar" no sentido de objetivar pede "a" |
+| À partir de hoje | **A** partir de hoje | Não há crase antes de verbo |
+| Todos tem direitos | Todos **têm** direitos | Plural leva acento |
+
+**Fuja também de:** "hoje em dia", "desde os primórdios", "cada um fazer a sua parte", gírias, "você", perguntas demais e frases com mais de três linhas.
+
+> Releia uma vez só para os verbos. Pergunte a cada um: quem é o seu sujeito?`],
+['Conclusão que soluciona',`
+Responda a quatro perguntas: **quem** faz, **o quê**, **como** e **para quê**.
+
+**Vaga:** "O governo precisa melhorar a segurança."
+
+**Completa:** "As secretarias de segurança (quem) devem ampliar as rondas de proteção à mulher (o quê), com visitas às vítimas que têm medida protetiva (como), para impedir novas agressões (para quê)."
+
+A FCC não exigiu proposta de solução no edital de 2022. Mesmo assim, ela é um jeito seguro de encerrar, porque mostra consequência prática. Não traga argumento novo no último parágrafo.`],
+['Como a banca corrige',`
+| Critério | Vale | O que olha |
+|---|---|---|
+| Conteúdo | 40 | Posição sobre o tema, análise, senso crítico, argumentos coerentes |
+| Estrutura | 30 | Gênero certo, ideias que avançam, frases e parágrafos ligados |
+| Expressão | 30 | Norma culta: concordância, pontuação, regência, pronomes, grafia |
+
+**Mínimo: 60 de 100.** Fonte: edital SAEB/05/2022, item 10.6. O próximo edital pode mudar os critérios.
+
+**Também perde ponto:** tratar só uma parte do tema, encher de frases vazias ou **copiar trechos dos textos de apoio e das questões**. Escrever menos de 20 ou mais de 30 linhas também desconta.
+
+**Zera:** fugir do tema ou do tipo de texto, assinar fora do lugar, deixar marca que identifique você, escrever em versos ou fora do espaço, letra ilegível, folha em branco.
+
+> Título não é exigência do edital. Se a proposta não pedir, você pode deixar sem.`]
+];
+const CHECAR=['Respondi ao tema inteiro, e não só a uma parte?','A tese aparece na introdução, em uma frase?','Cada argumento tem explicação e exemplo ou dado?','Os parágrafos começam ligados ao anterior?','Conferi os verbos com seus sujeitos?','Li procurando vírgula entre sujeito e verbo?','A conclusão diz quem faz o quê?','Ficou entre 20 e 30 linhas, sem nome nem marca?'];
+if(typeof module!=='undefined')module.exports={MODELOS,REPERTORIO,ESCREVER,CAIU_RED};
+
+;
 // Videoaulas públicas do YouTube, conferidas em 27/12/2026: [id, assunto, canal, minutos, ano, aviso?]
 // Regra do dono do site: sempre aulas para a PMBA. Exceção só quando não existe, com aviso começando por "Aula geral".
 const VIDEOS={
@@ -7863,12 +8068,24 @@ T.desempenho=()=>{const d=desempenho(),pr=projecao(),s=st.sims.filter(x=>x.tipo=
 
 /* Redação */
 let red=null;
-T.redacao=i=>{
+const voltaRed='<p><a href="#/redacao">Redação</a></p>',caiuRed=i=>CAIU_RED[i]?`Caiu na prova: ${CAIU_RED[i]}. `:'';
+const itensRep=r=>r[3].map(([a,b,c])=>`<div class="ideia"><h3>${h(a)}</h3><p>${frase(b)}</p><p class="uso"><strong>Como usar:</strong> ${frase(c)}</p></div>`).join('');
+const EXTRA_RED={
+ modelos:i=>{const M=MODELOS[i];
+  if(M)return `<p><a href="#/redacao/modelos">Redações modelo</a></p>`+topo(h(TEMAS_REDACAO[i][0]),caiuRed(i)+'Leia o texto e veja, em cada parágrafo, por que ele funciona.',`<a class="bt p" href="#/redacao/${i}">Escrever sobre este tema</a>`)+`<article class="bloco modelo">${M.map(([t,c])=>`<section><p class="txt">${h(t)}</p><p class="nota-m">${frase(c)}</p></section>`).join('')}</article><p><small>Texto nosso, com ${contaRed(M.map(p=>p[0]).join('\n')).match(/\d+/)[0]} linhas manuscritas, aproximadamente. Use a estrutura, não decore: a banca desconta texto pronto que não responde ao tema.</small></p>`;
+  return voltaRed+topo('Redações modelo',`${Object.keys(MODELOS).length} textos completos, comentados parágrafo por parágrafo. Escreva o seu antes de ler o modelo.`)+`<div class="mats">${Object.keys(MODELOS).sort((a,b)=>(CAIU_RED[b]||'').slice(-4)-(CAIU_RED[a]||'').slice(-4)||a-b).map(k=>`<a href="#/redacao/modelos/${k}"><h3>${h(TEMAS_REDACAO[k][0])}</h3><small>${CAIU_RED[k]?'Caiu na prova: '+CAIU_RED[k]:'Tema para treinar'}</small></a>`).join('')}</div>`},
+ repertorio:e=>{const r=REPERTORIO.find(x=>x[0]===e);
+  if(r)return `<p><a href="#/redacao/repertorio">Repertório</a></p>`+topo(h(r[1]),'Escolha uma ou duas ideias. Mais do que isso vira lista.')+`<section class="bloco">${itensRep(r)}</section><section class="bloco"><h2>Temas em que serve</h2>${r[2].map(j=>`<div class="tarefa"><div><a class="t" href="#/redacao/${j}">${h(TEMAS_REDACAO[j][0])}</a></div></div>`).join('')}</section>`;
+  return voltaRed+topo('Repertório por assunto','Leis, dados, livros e autores para sustentar seus argumentos, com a explicação de como usar.')+`<div class="mats">${REPERTORIO.map(r=>`<a href="#/redacao/repertorio/${r[0]}"><h3>${h(r[1])}</h3><small>${pl(r[3].length,'ideia','ideias')}</small></a>`).join('')}</div><section class="bloco"><h2>Regras de ouro</h2><ul><li>Sempre explique o que o dado ou o autor prova. Citação solta não conta como argumento.</li><li>Não lembra o número exato? Escreva "quase", "cerca de" ou "a maior parte". Nunca invente.</li><li>Dois repertórios bem explicados valem mais do que cinco citados.</li></ul><p><small>Números conferidos em dezembro de 2026. Fontes: <a href="https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf" target="_blank" rel="noopener">Anuário Brasileiro de Segurança Pública 2026</a>, <a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv102286_informativo.pdf" target="_blank" rel="noopener">IBGE, PNAD Contínua Educação 2025</a>, Censo 2022 e <a href="https://www.paho.org/pt/noticias/28-9-2022-oms-e-oit-fazem-chamado-para-novas-medidas-enfrentamento-das-questoes-saude" target="_blank" rel="noopener">OMS e OIT</a>.</small></p></section>`},
+ guia:()=>voltaRed+topo('Como escrever bem','Do plano à revisão: tese, parágrafo, conectivos, erros comuns e o que a banca olha.')+`<article class="bloco resumo guia">${ESCREVER.map(([t,x],n)=>`<details${n?'':' open'}><summary>${h(t)}</summary>${md(x)}</details>`).join('')}</article>`
+};
+T.redacao=(i,sub)=>{
+ if(Object.hasOwn(EXTRA_RED,i))return EXTRA_RED[i](sub);
  if(i!=null&&TEMAS_REDACAO[i]){const t=TEMAS_REDACAO[i];red=red?.i==i?red:{i:+i,txt:''};
-  return `<p><a href="#/redacao">Redação</a></p>`+topo(h(t[0]),h(t[1]))+`<form data-form="red"><textarea class="folha" name="txt" aria-label="Seu texto" placeholder="Escreva aqui" maxlength="6000">${h(red.txt)}</textarea><p id="cont"><small>${contaRed(red.txt)}</small></p>
+  return `<p><a href="#/redacao">Redação</a></p>`+topo(h(t[0]),caiuRed(i)+h(t[1]))+`<section class="bloco"><h2>Antes de começar</h2>${REPERTORIO.filter(r=>r[2].includes(+i)).map(r=>`<details><summary>Ideias: ${h(r[1])}</summary>${itensRep(r)}</details>`).join('')}<details><summary>Lista de conferência</summary><ul>${CHECAR.map(c=>`<li>${h(c)}</li>`).join('')}</ul></details>${MODELOS[i]?`<p style="margin-top:12px"><a href="#/redacao/modelos/${i}">Ver a redação modelo deste tema</a>. Escreva a sua primeiro.</p>`:''}</section><form data-form="red"><textarea class="folha" name="txt" aria-label="Seu texto" placeholder="Escreva aqui" maxlength="6000">${h(red.txt)}</textarea><p id="cont"><small>${contaRed(red.txt)}</small></p>
   <section class="bloco"><h2>Corrija com os critérios do edital</h2><div class="iguais">${[['c','Conteúdo, até 40',40,'Tema bem tratado, argumentos fortes e coerentes?'],['e','Estrutura, até 30',30,'Gênero respeitado, parágrafos ligados entre si?'],['x','Expressão, até 30',30,'Concordância, pontuação, regência, grafia?']].map(([n,l,m,s])=>`<label class="campo">${l}<input type="number" name="${n}" min="0" max="${m}" required inputmode="numeric"><small>${s}</small></label>`).join('')}</div><button class="bt p">Salvar redação</button></section></form>`}
  return topo('Redação','Texto dissertativo-argumentativo de 20 a 30 linhas. Vale 100 pontos e exige pelo menos 60. Na prova há três temas e você escolhe um.')
- +`<div class="duas"><section class="bloco"><h2>Temas para treinar</h2><p><small>Propostas nossas, sobre assuntos de interesse geral.</small></p>${TEMAS_REDACAO.map((t,j)=>`<div class="tarefa"><div><a class="t" href="#/redacao/${j}">${h(t[0])}</a><small>${st.red.some(r=>r.i===j)?'Já escrita. ':''}${h(t[1])}</small></div></div>`).join('')}</section>
+ +`<div class="mats"><a href="#/redacao/guia"><h3>Como escrever bem</h3><small>Tese, parágrafos, conectivos e erros comuns</small></a><a href="#/redacao/modelos"><h3>Redações modelo</h3><small>${Object.keys(MODELOS).length} textos comentados</small></a><a href="#/redacao/repertorio"><h3>Repertório por assunto</h3><small>Leis, dados e livros prontos para usar</small></a></div><div class="duas"><section class="bloco"><h2>Temas para treinar</h2><p><small>Primeiro, os nove que caíram em 2017, 2020 e 2023. Depois, propostas nossas.</small></p>${TEMAS_REDACAO.map((t,j)=>[t,j]).sort((a,b)=>(CAIU_RED[b[1]]||'').slice(-4)-(CAIU_RED[a[1]]||'').slice(-4)||a[1]-b[1]).map(([t,j])=>`<div class="tarefa"><div><a class="t" href="#/redacao/${j}">${h(t[0])}</a><small>${st.red.some(r=>r.i===j)?'Já escrita. ':''}${CAIU_RED[j]?`<strong>${CAIU_RED[j]}.</strong> `:''}${h(t[1])}</small></div></div>`).join('')}</section>
  <div><section class="bloco"><h2>Estrutura segura</h2><ol><li><strong>Introdução, 5 linhas:</strong> apresente o tema e diga sua tese.</li><li><strong>Argumento 1, 7 linhas:</strong> causa, explicação e exemplo.</li><li><strong>Argumento 2, 7 linhas:</strong> consequência ou outro ângulo.</li><li><strong>Conclusão, 5 linhas:</strong> retome a tese e feche com uma saída.</li></ol></section>
  <section class="bloco"><h2>O que zera</h2><ul><li>Fugir do tema ou do gênero.</li><li>Assinar ou deixar marca que identifique você.</li><li>Letra ilegível.</li><li>Texto em branco ou em versos.</li></ul></section>
  <section class="bloco"><h2>Suas redações</h2>${st.red.length?[...st.red].reverse().map(r=>`<details><summary>${h(TEMAS_REDACAO[r.i]?.[0])} <small>${br(r.d)}, ${r.n} pontos</small></summary><p style="white-space:pre-wrap">${h(r.txt)}</p></details>`).join(''):'<p class="vazio">Nenhuma ainda.</p>'}</section></div></div>`};
