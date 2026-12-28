@@ -1864,6 +1864,10 @@ q:[
 | **Gravíssima** (§ 2º) | Incapacidade permanente, enfermidade incurável, **perda ou inutilização**, deformidade permanente, **aborto** |
 | Seguida de morte (§ 3º) | Dolo na lesão, culpa na morte |
 
+**Também mudou**
+- **Abandono de incapaz** (133) e **maus-tratos** (136): agora **reclusão de 2 a 5 anos**; com morte, **8 a 14** (Lei 15.163/2025).
+- Homicídio ou lesão seguida de morte por integrante de **organização criminosa ultraviolenta, grupo paramilitar ou milícia**, no contexto da Lei 15.358/2026: **20 a 40 anos**.
+
 **Rixa (art. 137):** briga generalizada, a partir de **3 pessoas**. Quem entra só para **separar** não comete o crime.
 
 > **D**ebilidade é grave; **p**erda é gravíssima. Aceleração é grave; aborto é gravíssima.`,
@@ -1882,6 +1886,8 @@ q:[
 | **Sequestro e cárcere privado** (148) | Privar da liberdade | 1 a 3 anos |
 
 **Ameaça contra a mulher por razões do sexo feminino:** pena **em dobro** e **sem** necessidade de representação (Lei 14.994/2024).
+
+**Ameaça no contexto do crime organizado (147-C, novo):** reclusão de **1 a 3 anos** (Lei 15.358/2026).
 
 **Stalking: aumento de metade** se contra criança, adolescente ou idoso; contra mulher por razões da condição feminina; com 2 ou mais pessoas ou com arma.
 
@@ -1914,22 +1920,28 @@ q:[
 | Furto qualificado (§ 4º) | Rompimento, abuso de confiança, chave falsa, 2 ou mais pessoas | 2 a 8 anos |
 | **Roubo** (157) | Subtrair **com** violência ou grave ameaça | **6 a 10 anos** |
 | Roubo com morte (latrocínio) | § 3º, II | **24 a 30 anos** |
+| Furto de **celular, computador**, animal ou **arma de fogo** (§§ 6º e 7º) | Mesmo sem violência | **4 a 10 anos** |
+| Furto de **fios e cabos** de energia, telefonia ou dados (§ 8º) | | 2 a 8 anos |
+| Furto de **combustível** de dutos, tanques e transporte (§ 10) | Lei 15.517/2026 | **4 a 10 anos** |
+| **Estelionato** (171) | Obter vantagem **enganando** | 1 a 5 anos; fraude eletrônica, **4 a 8** |
 | **Extorsão** (158) | **Constranger a vítima** a fazer algo | 4 a 10 anos |
 | **Apropriação indébita** (168) | Já tinha a **posse lícita** e não devolve | 1 a 4 anos |
 | **Receptação** (180) | Adquirir ou ocultar produto de crime | **2 a 6 anos** |
 
 **Roubo: aumentos**
-- **1/3 até metade:** 2 ou mais pessoas, restrição da liberdade, arma **branca**, e agora também **celular ou eletrônico** e subtração de **arma de fogo**.
+- **1/3 até metade:** 2 ou mais pessoas, restrição da liberdade, arma **branca**, e agora também subtração de **celular ou eletrônico**, **arma de fogo**, **fios e cabos** e **combustível**.
 - **2/3:** emprego de **arma de fogo**. **Dobro:** arma de uso restrito ou proibido.
 
 **Furto noturno (§ 1º):** agora aumenta de **metade** (antes, 1/3).
+
+**Estelionato:** com a Lei 15.397/2026, a ação é **pública incondicionada**. A regra da representação (§ 5º) foi **revogada**.
 
 **Roubo impróprio (§ 1º):** a violência vem **depois** da subtração, para garantir a coisa ou a impunidade.
 
 **Roubo x extorsão:** no roubo, o agente **toma**. Na extorsão, precisa da **colaboração** da vítima, como fornecer a senha.
 
 > Latrocínio é crime contra o **patrimônio**, não contra a vida.`,
-c:[['Pena do furto simples hoje','Reclusão de 1 a 6 anos (Lei 15.397/2026)'],['Pena do roubo simples hoje','Reclusão de 6 a 10 anos (Lei 15.397/2026)'],['Roubo x extorsão','Roubo: o agente toma. Extorsão: depende de ato da vítima.'],['Roubo impróprio','Violência logo após a subtração, para assegurar a coisa ou a impunidade'],['Pena da receptação simples hoje','Reclusão de 2 a 6 anos (Lei 15.397/2026)']],
+c:[['Pena do furto simples hoje','Reclusão de 1 a 6 anos (Lei 15.397/2026)'],['Pena do roubo simples hoje','Reclusão de 6 a 10 anos (Lei 15.397/2026)'],['Roubo x extorsão','Roubo: o agente toma. Extorsão: depende de ato da vítima.'],['Roubo impróprio','Violência logo após a subtração, para assegurar a coisa ou a impunidade'],['Pena do furto de celular hoje','Reclusão de 4 a 10 anos (art. 155, § 6º, II)'],['Estelionato depende de representação?','Não mais. O § 5º do art. 171 foi revogado pela Lei 15.397/2026'],['Pena da receptação simples hoje','Reclusão de 2 a 6 anos (Lei 15.397/2026)']],
 q:[
 ['Depois de pegar a bolsa sem violência, o agente ameaça a vítima com uma faca para garantir a fuga com o objeto. Há',['roubo impróprio.','furto qualificado.','extorsão.','apropriação indébita.','receptação.'],'Art. 157, § 1º: a grave ameaça ocorre logo depois da subtração.'],
 ['Quem obriga a vítima, sob ameaça, a informar a senha e fazer uma transferência bancária comete',['extorsão.','furto mediante fraude.','apropriação indébita.','receptação.','estelionato.'],'Art. 158: a colaboração da vítima é indispensável para a vantagem.'],
@@ -2082,10 +2094,10 @@ Nos casos 2 e 3, o juiz é comunicado em até **24 horas**.
 **Prazos e regras**
 - Juiz decide as medidas protetivas em **48 horas** (art. 18).
 - **Descumprir medida protetiva** (24-A): **reclusão de 2 a 5 anos** e multa; em flagrante, só o **juiz** concede fiança.
-- Renúncia à representação: só **perante o juiz**, em audiência, antes do recebimento da denúncia (art. 16).
+- Renúncia à representação: só **perante o juiz**, em audiência, antes do recebimento da denúncia (art. 16). Prazo para **representar**: **12 meses** (art. 16-A, de 2026).
 - **Vedada** pena de cesta básica ou só multa (art. 17).
 - **Não se aplica a Lei 9.099/1995** (art. 41).
-- **Monitoração eletrônica** é medida protetiva (art. 22, VIII).
+- **Monitoração eletrônica** é medida protetiva (art. 22, VIII). Com risco atual, é **imediata**: juiz ou, sem comarca, **delegado** (art. 12-D).
 
 > O policial **pode** afastar o agressor, mas só com os **dois** requisitos: sem comarca **e** sem delegado.`,
 c:[['Policial pode afastar o agressor quando','O Município não é sede de comarca e não há delegado disponível'],['Pena por descumprir medida protetiva','Reclusão de 2 a 5 anos e multa'],['Violência vicária','Contra filhos, parentes ou rede de apoio, para atingir a mulher'],['Prazo do juiz para as medidas protetivas','48 horas']],
@@ -5688,12 +5700,12 @@ O 146 é **subsidiário**: só vale se não houver crime mais específico.
 
 É crime **formal**: consuma-se quando a vítima toma conhecimento, mesmo que não se assuste.
 
-**Ação:** pública **condicionada à representação**. Prazo de **6 meses** a partir de quando se sabe quem é o autor. **Exceção:** contra mulher por razões do sexo feminino: **incondicionada** e pena em **dobro**.
+**Ação:** pública **condicionada à representação**. Prazo de **6 meses** a partir de quando se sabe quem é o autor; em **violência doméstica contra a mulher**, **12 meses** (Lei 15.438/2026). **Exceção:** contra mulher por razões do sexo feminino: **incondicionada** e pena em **dobro**.
 
 ## Perseguição
 Exige **reiteração** mais um destes efeitos: ameaça à integridade, restrição da locomoção ou invasão da privacidade. Vale **por qualquer meio**, inclusive redes sociais. Pena: reclusão de 6 meses a 2 anos e multa. Aumenta **metade** contra criança, adolescente, idoso, mulher pela condição feminina, com concurso de pessoas ou arma.
 
-**Violência psicológica contra a mulher (147-B):** causar dano emocional por ameaça, humilhação, isolamento, chantagem. Reclusão de 6 meses a 2 anos e multa. Pode ser um só ato, desde que cause o **dano**.
+**Violência psicológica contra a mulher (147-B):** causar dano emocional por ameaça, humilhação, isolamento, chantagem. Reclusão de 6 meses a 2 anos e multa. Pode ser um só ato, desde que cause o **dano**. Com **inteligência artificial** ou recurso que altere imagem ou som da vítima, aumenta de **metade** (Lei 15.123/2025).
 
 ## Sequestro e cárcere privado
 - **Sequestro:** a vítima tem algum espaço (um sítio). **Cárcere privado:** espaço reduzido (um quarto).
@@ -5728,6 +5740,7 @@ aula('pen-4',String.raw`
 | Alugou o carro e não devolveu | **Apropriação indébita** |
 | Vítima, enganada, **entrega** o bem | **Estelionato** |
 | Agente engana para **distrair** e pegar | **Furto mediante fraude** |
+| Leva o celular da mesa sem ninguém ver | **Furto**, com pena de **4 a 10 anos** |
 | Compra celular sabendo que é roubado | **Receptação** |
 
 ## Furto em detalhes
@@ -5736,6 +5749,9 @@ aula('pen-4',String.raw`
 **Privilegiado (§ 2º):** réu **primário** e coisa de **pequeno valor**. O juiz pode trocar reclusão por detenção, reduzir de 1/3 a 2/3 ou aplicar só multa.
 
 **Princípio da insignificância:** mínima ofensividade, nenhuma periculosidade, reduzido grau de reprovação, lesão inexpressiva. Não é automático e **não se aplica ao roubo**.
+
+**Furto que já começa em 4 a 10 anos:** explosivo usado no crime; fraude por meio eletrônico; veículo levado a outro Estado ou ao exterior; animal; **celular, computador ou semelhante**; explosivos ou **arma de fogo**; **combustível** de dutos, tanques e transporte.
+**2 a 8 anos:** fios, cabos e equipamentos de energia, telefonia ou dados, e bens cuja falta comprometa **serviço essencial**.
 
 **Energia elétrica** equivale a coisa móvel. "**Gato**" de energia é furto.
 **Furto de uso** (pega e devolve logo, intacto, sem intenção de ficar): fato **atípico** no Código Penal comum. No **CPM**, é crime (art. 241).
@@ -5752,13 +5768,19 @@ aula('pen-4',String.raw`
 - **Mediante sequestro (159):** priva da liberdade para pedir **resgate**. Hediondo. **Delação** que facilita a libertação reduz de 1/3 a 2/3.
 
 ## Apropriação e estelionato
-Na **apropriação**, a má intenção nasce **depois** da posse. No **estelionato** (171), já existe **antes**, e a fraude serve para obter o bem. Estelionato, em regra, depende de **representação**. Há forma qualificada por **fraude eletrônica**.
+Na **apropriação**, a má intenção nasce **depois** da posse. No **estelionato** (171), já existe **antes**, e a fraude serve para obter o bem. Há forma qualificada por **fraude eletrônica**: 4 a 8 anos.
+
+**Mudou em 2026 (Lei 15.397):**
+- O estelionato **não depende mais de representação**. Entre 2019 e abril de 2026, dependia em regra; questão antiga pode trazer o gabarito contrário.
+- **Conta laranja (§ 2º, VII):** ceder conta bancária, de graça ou por dinheiro, para circular recurso de atividade criminosa é punido com as penas do estelionato.
 
 ## Imunidades (181 a 183)
 **Isento de pena** quem comete contra **cônjuge** na constância do casamento, ascendente ou descendente. **Não vale** com violência ou ameaça, para o estranho que participa, nem contra vítima com **60 anos ou mais**.
 
 > Levou **sem** a vítima agir: roubo. Precisou que a vítima **agisse**: extorsão.
 `,[
+['Após a Lei nº 15.397/2026, a ação penal no crime de estelionato é, em regra,',['pública incondicionada.','pública condicionada à representação.','privada.','pública condicionada à requisição do Ministro da Justiça.','privada subsidiária da pública.'],'A lei revogou o § 5º do art. 171, que exigia representação.'],
+['O agente subtrai, sem violência, o celular que a vítima deixou sobre a mesa. Conforme a redação de 2026 do art. 155 do Código Penal, a pena de reclusão é de',['4 a 10 anos.','1 a 4 anos.','1 a 6 anos.','2 a 8 anos.','6 a 10 anos.'],'Art. 155, § 6º, II, com redação da Lei 15.397/2026. O furto simples tem pena de 1 a 6 anos.'],
 ['Agente rende a vítima e a obriga, sob grave ameaça, a digitar a senha e transferir dinheiro pelo celular. O enquadramento mais adequado é',['extorsão.','furto qualificado.','estelionato.','apropriação indébita.','receptação.'],'A vantagem dependia da colaboração da vítima. Se houver restrição relevante da liberdade, incide a forma qualificada.'],
 ['Quem recebe licitamente um notebook emprestado e depois decide vendê-lo como se fosse seu comete',['apropriação indébita.','furto.','roubo.','receptação.','extorsão.'],'A posse inicial era lícita. O dolo surgiu depois.'],
 ['Logo após subtrair um celular sem ser notado, o agente é alcançado pelo dono e o agride para fugir com o aparelho. Trata-se de',['roubo impróprio.','furto simples.','roubo próprio.','extorsão.','lesão corporal apenas.'],'A violência foi empregada depois da subtração, para assegurar a posse ou a impunidade: art. 157, § 1º.']]);
@@ -5775,7 +5797,7 @@ A história de 2023: alguém passa a mão no corpo da vítima, na rua, e foge. U
 | Ato libidinoso **sem consentimento** e nada disso? | **Importunação sexual** (215-A) |
 
 - Beijo roubado, toque em ônibus, masturbação diante de alguém: importunação.
-- Contato com menor de 14 é estupro de vulnerável **ainda que ela "consinta"** e mesmo com namoro (Súmula 593 do STJ).
+- Contato com menor de 14 é estupro de vulnerável **ainda que ela "consinta"** e mesmo com namoro (Súmula 593 do STJ). Desde a Lei 15.353/2026, o Código diz que a presunção é **absoluta** (§ 4º-A).
 - Assédio exige constranger para obter **vantagem ou favorecimento sexual**. Cantada entre colegas do mesmo nível não é assédio do art. 216-A.
 - "Estupro privilegiado" **não existe**.
 
@@ -5822,7 +5844,7 @@ Fugir correndo, sem agredir, **não** é resistência.
 - A **perda do cargo** é efeito **automático** da condenação, e a interdição é pelo **dobro** da pena.
 - A lei vale para fato **fora do Brasil**, se a vítima é brasileira ou o agente está sob jurisdição brasileira.
 
-**Tortura ou maus-tratos (136)?** Maus-tratos: abuso de meio de correção que **expõe a perigo**. Tortura: **intenso sofrimento** como castigo.
+**Tortura ou maus-tratos (136)?** Maus-tratos: abuso de meio de correção que **expõe a perigo**. Tortura: **intenso sofrimento** como castigo. Os maus-tratos hoje têm **reclusão de 2 a 5 anos** (Lei 15.163/2025).
 
 > Racismo prescreve? **Não**. Tortura prescreve? A Constituição **não** a incluiu entre os imprescritíveis.
 `,[
@@ -6025,6 +6047,13 @@ O juiz pode garantir a **manutenção do vínculo** por até **seis meses** de a
 ## Descumprimento (24-A)
 2 a 5 anos. Vale mesmo se a medida veio de **juiz cível**. Com violação da área da tornozeleira ou do aparelho, aumenta de **1/3 até metade**.
 
+## Novidades de 2026
+- **Monitoração eletrônica imediata (12-D):** havendo risco à vida ou à integridade, quem determina é o **juiz** ou, se o Município não for sede de comarca, o **delegado**. Aqui o **policial não está na lista**, diferente do afastamento do lar (12-C).
+- **Afastamento do lar (12-C):** o risco agora inclui também a integridade **sexual, moral e patrimonial**.
+- **Audiência do art. 16:** serve para confirmar a **retratação**, e só é marcada se a vítima **pedir para se retratar** antes do recebimento da denúncia.
+- **Prazo para representar (16-A):** **12 meses**, e não 6.
+- **Alerta:** se o agressor romper a área proibida, a tornozeleira avisa **a vítima e a polícia** ao mesmo tempo.
+
 ## Violência moral e patrimonial: caiu em 2017
 **Moral:** calúnia, difamação, injúria. **Patrimonial:** reter, subtrair, **destruir** objetos, documentos, instrumentos de trabalho, bens. Quebrar o celular dela é violência **patrimonial**.
 
@@ -6033,6 +6062,7 @@ O juiz pode garantir a **manutenção do vínculo** por até **seis meses** de a
 > Perguntar de novo o que ela já contou, ou sobre sua vida íntima, é **revitimizar**. A lei manda evitar.
 `,[
 ['Na inquirição de mulher em situação de violência doméstica, a Lei Maria da Penha determina',['que seja evitada a repetição de perguntas sobre o mesmo fato em diferentes âmbitos.','que ela seja ouvida na presença do investigado, para confronto das versões.','que o depoimento não seja gravado.','que se pergunte sobre sua vida privada.','que ela seja ouvida apenas por juiz.'],'Art. 10-A, § 1º, III: não revitimização.'],
+['Nos crimes de violência doméstica e familiar contra a mulher que dependem de representação, o prazo para a ofendida exercê-la, contado de quando soube quem é o autor, é de',['doze meses.','seis meses.','três meses.','trinta dias.','vinte e quatro meses.'],'Art. 16-A da Lei Maria da Penha, incluído pela Lei 15.438/2026. Na regra geral do Código Penal são seis meses.'],
 ['O marido quebra o celular e rasga os documentos da esposa durante uma discussão. A conduta caracteriza violência',['patrimonial.','moral.','sexual.','física.','institucional.'],'Art. 7º, IV: destruição de objetos e documentos.'],
 ['As medidas protetivas de urgência da Lei Maria da Penha',['podem ser concedidas de imediato, sem audiência das partes.','exigem inquérito policial concluído e relatado.','só valem entre pessoas casadas.','duram sempre 30 dias.','dependem de concordância do agressor.'],'Art. 19, § 1º. O Ministério Público é comunicado em seguida.']]);
 
@@ -6395,10 +6425,15 @@ const TEMAS_REDACAO=[
 const MUDANCAS=[
 ['3 dez 2026','EC 142: novo art. 144','Polícia ferroviária federal sai do rol; polícias municipais entram. A PRF passa a atuar também em ferrovias e hidrovias federais. A função da PM não muda.','con-4'],
 ['2026','EC 141: jornada de trabalho','O art. 7º passa a prever até 40 horas semanais e dois dias de repouso, com regras de transição.','con-1'],
+['22 set 2026','Lei 15.517: furto e roubo de combustível','Furto de petróleo, gás e combustíveis: 4 a 10 anos. No roubo, vira causa de aumento.','pen-4'],
+['18 jun 2026','Lei 15.438: prazo para representar','Na violência doméstica contra a mulher, o prazo passa de 6 para 12 meses.','igu-3'],
 ['20 mai 2026','Lei 15.410: tortura','Submeter mulher, reiteradamente, a intenso sofrimento no contexto doméstico entra na Lei de Tortura.','pen-5'],
-['30 abr 2026','Lei 15.397: furto, roubo e receptação','Furto simples: 1 a 6 anos. Roubo simples: 6 a 10 anos. Latrocínio: 24 a 30 anos. Receptação: 2 a 6 anos.','pen-4'],
+['30 abr 2026','Lei 15.397: furto, roubo, estelionato e receptação','Estelionato deixa de depender de representação. Furto de celular: 4 a 10 anos. Furto simples: 1 a 6 anos. Roubo simples: 6 a 10 anos. Latrocínio: 24 a 30 anos. Receptação: 2 a 6 anos.','pen-4'],
+['9 abr 2026','Lei 15.383: tornozeleira na Maria da Penha','Com risco atual, a monitoração eletrônica é imediata, por juiz ou, sem comarca, delegado.','igu-3'],
 ['9 abr 2026','Lei 15.384: vicaricídio','Novo crime (art. 121-B): matar filho, parente ou dependente para atingir a mulher. 20 a 40 anos.','pen-2'],
+['24 mar 2026','Lei 15.358: crime organizado','Penas maiores para homicídio, roubo, extorsão e sequestro ligados a facções e milícias. Cria a ameaça do art. 147-C.','pen-2'],
 ['5 dez 2025','Lei 15.280: estupro de vulnerável','Pena passa a ser de 10 a 18 anos e multa.','pen-5'],
+['3 jul 2025','Lei 15.163: maus-tratos e abandono','Maus-tratos e abandono de incapaz: reclusão de 2 a 5 anos.','pen-2'],
 ['9 out 2024','Lei 14.994: feminicídio','Vira crime autônomo (art. 121-A), com pena de 20 a 40 anos. Descumprir medida protetiva: 2 a 5 anos.','pen-2'],
 ['20 set 2023','Lei 14.688: Código Penal Militar','Atualiza o CPM para alinhá-lo ao Código Penal e à Constituição.','mil-0'],
 ['11 jan 2023','Lei 14.532: injúria racial','Passa para a Lei do Racismo, com pena de 2 a 5 anos.','igu-2']];
