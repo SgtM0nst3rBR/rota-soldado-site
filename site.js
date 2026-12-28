@@ -6755,8 +6755,9 @@ const VIDEOS={
  ["xkUTxqPuxPw", "Bullying e cyberbullying, art. 146-A", "RUMO | Concursos Públicos", 7, 2026],
  ["CjX1TdZfdQg", "Crimes contra a liberdade individual", "Fórmula da Aprovação - Prof. Gabriela Xavier", 14, 2025, "Aula geral: ainda não há aqui uma feita para a PMBA sobre este assunto."]],
 "pen-4":[
- ["o7N32L4en8s", "Crimes contra o patrimônio", "Monster Concursos", 24, 2022, "Gravado antes da Lei 15.397/2026. Use as penas da aula escrita."],
- ["qsX9WNGNCks", "Diferença entre furto, roubo e extorsão", "Monster Concursos", 27, 2022, "Gravado antes da Lei 15.397/2026. Use as penas da aula escrita."]],
+ ["q1pd4AFYgBw", "Furto: características e furto privilegiado", "Eu na polícia cursos", 22, 2026],
+ ["JOJF2iLfeuc", "Roubo próprio e impróprio", "Eu na polícia cursos", 9, 2026],
+ ["qsX9WNGNCks", "Diferença entre furto, roubo e extorsão", "Monster Concursos", 27, 2022, "Vale para entender a diferença entre os crimes. As penas de furto e roubo mudaram em 2026: use as da aula escrita."]],
 "pen-5":[
  ["3fMcXof-O-I", "Crimes contra a liberdade sexual", "Monster Concursos", 44, 2026],
  ["608h1YD-A6k", "Lei de Tortura", "Prof. Kim Nunes", 19, 2026, "A lei mudou em maio de 2026. Confira a mudança na aula escrita."],
