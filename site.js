@@ -7,6 +7,8 @@ function aula(k,texto,l=[]){const t=tema(k);if(!t)throw Error('Tema inexistente:
 function novoTema(id,t){const m=mat(id),k=id+'-'+m.temas.length;m.temas.push({...t,k,mat:id,q:qs(k,t.q,0)})}
 // Questões adaptadas de provas anteriores: q.o guarda banca, ano e número no caderno.
 function provas(b,a,o){for(const k in o){const t=tema(k);if(!t)throw Error('Tema inexistente: '+k);t.q.push(...qs(k,o[k],t.q.length).map((q,i)=>({...q,o:{b,a,n:o[k][i][3]}})))}}
+// Matérias 'extra' ficam fora do plano, dos simulados e da contagem do edital.
+const noEdital=()=>MATERIAS.filter(m=>m.bloco!=='extra');
 const mat=id=>MATERIAS.find(m=>m.id===id);
 const temas=()=>MATERIAS.flatMap(m=>m.temas);
 const tema=k=>temas().find(t=>t.k===k);
@@ -26,13 +28,13 @@ const mais=(s,n)=>{const d=data(s);d.setDate(d.getDate()+n);return dia(d)};
 const entre=(a,b)=>Math.round((data(b)-data(a))/864e5);
 
 // Temas intercalados: cada matéria se espalha por todo o ciclo.
-function trilha(){return MATERIAS.flatMap((m,mi)=>m.temas.map((t,i)=>({k:t.k,p:(i+.5)/m.temas.length+mi*1e-4}))).sort((a,b)=>a.p-b.p).map(x=>x.k)}
+function trilha(){return noEdital().flatMap((m,mi)=>m.temas.map((t,i)=>({k:t.k,p:(i+.5)/m.temas.length+mi*1e-4}))).sort((a,b)=>a.p-b.p).map(x=>x.k)}
 const porDia=h=>h<=2?1:h<4.5?2:3;
 const INTERVALOS=[1,7,30];
 
 // Plano a partir de hoje, só com o que falta: atrasou, ele se reorganiza sozinho.
 function planejar({hoje,horas,dias,prova,lidos,semanas=26}){
-  const n=porDia(horas),fila=trilha().filter(k=>!lidos[k]),feitosHoje=Object.keys(lidos).filter(k=>lidos[k]===hoje);
+  const n=porDia(horas),fila=trilha().filter(k=>!lidos[k]),feitosHoje=Object.keys(lidos).filter(k=>lidos[k]===hoje&&tema(k)&&mat(tema(k).mat).bloco!=='extra');
   const dSim=dias.length>1?dias[dias.length-1]:null,saida=[];let volta=1,f=[...fila],fim=null,seg=[];
   const limite=prova&&prova>hoje?Math.min(entre(hoje,prova),365):semanas*7;
   for(let i=0;i<limite;i++){
@@ -54,14 +56,14 @@ const FORMATOS={
 function montarSimulado(tipo,semente,semProvas){
   const r=sorteador(tipo+semente),f=FORMATOS[tipo];
   // Percorre os temas em rodízio para o simulado cobrir o máximo do edital.
-  return MATERIAS.flatMap(m=>{const p=embaralhar(m.temas,r).map(t=>embaralhar(semProvas?t.q.filter(q=>!q.o):t.q,r)),s=[];let i=0;while(s.length<f.q(m)){const l=p[i++%p.length];if(l.length)s.push(l.shift().k)}return s});
+  return noEdital().flatMap(m=>{const p=embaralhar(m.temas,r).map(t=>embaralhar(semProvas?t.q.filter(q=>!q.o):t.q,r)),s=[];let i=0;while(s.length<f.q(m)){const l=p[i++%p.length];if(l.length)s.push(l.shift().k)}return s});
 }
 function corrigir(ks,resp){
   const r={ac:0,n:ks.length,mats:{}};
   ks.forEach((k,i)=>{const q=questao(k),m=r.mats[q.mat]=r.mats[q.mat]||{ac:0,n:0};m.n++;if(resp[i]===0){m.ac++;r.ac++}});
   r.nota=Math.round(r.ac/r.n*1e4)/100;return r;
 }
-if(typeof module!=='undefined'){Object.assign(global,{D,aula,novoTema,provas});module.exports={MATERIAS,temas,questoes,questao,ordemAlts,planejar,montarSimulado,corrigir,trilha,mais,entre,data}}
+if(typeof module!=='undefined'){Object.assign(global,{D,aula,novoTema,provas});module.exports={MATERIAS,noEdital,temas,questoes,questao,ordemAlts,planejar,montarSimulado,corrigir,trilha,mais,entre,data}}
 
 ;
 // Formato da questão: [enunciado, [CORRETA, errada, errada, errada, errada], explicação]
@@ -1718,7 +1720,7 @@ q:[
 
 **Base institucional:** **hierarquia e disciplina** (art. 3º), que valem em **todas** as circunstâncias da vida.
 
-**Requisitos de ingresso (art. 5º):** brasileiro nato ou naturalizado; **18 a 30 anos**; altura mínima **1,60 m (homem) e 1,55 m (mulher)**; **CNH categoria B**; idoneidade; aptidão física e mental; quitação militar e eleitoral.
+**Requisitos de ingresso (art. 5º):** brasileiro nato ou naturalizado; **18 a 30 anos** (texto do Estatuto; a Lei federal 15.598/2026 fixou o máximo em 35); altura mínima **1,60 m (homem) e 1,55 m (mulher)**; **CNH categoria B**; idoneidade; aptidão física e mental; quitação militar e eleitoral.
 
 **Escala hierárquica (art. 9º)**
 
@@ -2271,6 +2273,460 @@ q:[
 ['Militar que exige dinheiro de comerciante, em razão da função, para não fiscalizá-lo pratica',['concussão.','corrupção ativa.','prevaricação.','peculato.','resistência.'],'Art. 305: o verbo é "exigir". A corrupção ativa é de quem oferece.'],
 ['Ofender a dignidade ou o decoro de superior, ou procurar deprimir-lhe a autoridade, configura',['desacato a superior.','desrespeito a superior.','desobediência.','recusa de obediência.','crítica indevida.'],'Art. 298. O desrespeito (art. 160) é subsidiário e exige a presença de outro militar.']]}
 ]);
+
+;
+// Área extra: não estava no edital de 2022, mas caiu em 2017 e 2020. Peso 0 = fora do plano e do simulado.
+D('log','Raciocínio Lógico','extra',0,[
+{t:'Proposições e conectivos',r:`
+**Proposição** é uma frase declarativa que pode ser julgada verdadeira (V) ou falsa (F). Pergunta, ordem, exclamação e frase com incógnita não são proposições.
+
+| Conectivo | Símbolo | Nome |
+|---|---|---|
+| e | p ∧ q | conjunção |
+| ou | p ∨ q | disjunção |
+| ou... ou | p ⊻ q | disjunção exclusiva |
+| se..., então | p → q | condicional |
+| se e somente se | p ↔ q | bicondicional |
+| não | ~p | negação |
+
+**Linhas da tabela-verdade:** 2 elevado ao número de proposições simples.
+
+> "Mas" e "porém" valem como **e** na lógica.`,
+c:[['O que é proposição?','Frase declarativa que pode ser julgada V ou F'],['Quantas linhas tem a tabela com 3 proposições?','2³ = 8'],['Símbolo da condicional','p → q'],['"Mas" equivale a qual conectivo?','Ao "e" (conjunção)']],
+q:[
+['Assinale a alternativa que é uma proposição lógica.',['Salvador é a capital da Bahia.','Feche o portão!','Que horas começa a prova?','x + 2 = 5','Boa sorte a todos!'],'É frase declarativa com valor lógico definido. Ordem, pergunta e exclamação não são julgadas V ou F, e "x + 2 = 5" depende do valor de x.'],
+['Sendo p: "Ana estuda" e q: "Bia trabalha", a frase "Ana não estuda e Bia trabalha" é escrita como',['~p ∧ q','p ∧ ~q','~p ∨ q','~(p ∧ q)','~p → q'],'O "não" afeta só a primeira parte, e o conectivo é "e".'],
+['A tabela-verdade de uma proposição composta por 4 proposições simples distintas tem',['16 linhas.','8 linhas.','4 linhas.','12 linhas.','32 linhas.'],'2 elevado a 4 = 16.'],
+['"Ou vou à praia, ou fico em casa, mas não as duas coisas" é um exemplo de',['disjunção exclusiva.','disjunção inclusiva.','conjunção.','condicional.','bicondicional.'],'O "ou... ou" exclui a possibilidade de as duas partes serem verdadeiras.'],
+['Na frase "Se chove, então a rua alaga e o trânsito para", a estrutura lógica é',['p → (q ∧ r)','(p → q) ∨ r','(p ∧ q) → r','p ∧ (q → r)','p ↔ (q ∧ r)'],'São três proposições simples. A chuva é a condição, e as duas consequências vêm unidas por "e".']]},
+{t:'Tabela-verdade e condicional',r:`
+| p | q | p ∧ q | p ∨ q | p ⊻ q | p → q | p ↔ q |
+|---|---|---|---|---|---|---|
+| V | V | V | V | F | V | V |
+| V | F | F | V | V | **F** | F |
+| F | V | F | V | V | V | F |
+| F | F | F | F | F | V | V |
+
+- **E:** só é V se tudo for V. **Ou:** só é F se tudo for F.
+- **Se, então:** só é F quando a primeira é V e a segunda é F.
+- **Se e somente se:** V quando os valores são iguais.
+
+Em p → q: **p é suficiente** para q; **q é necessária** para p.
+
+> Decore só o caso falso: **V → F = F**. Todo o resto é V.`,
+c:[['Quando p → q é falsa?','Só quando p é V e q é F'],['Quando p ∧ q é verdadeira?','Só quando as duas são V'],['Em p → q, quem é a condição suficiente?','p, a parte do "se"'],['O que é tautologia?','Proposição verdadeira em todas as linhas']],
+q:[
+['Sendo p verdadeira e q falsa, é verdadeira a proposição',['p ∨ q','p ∧ q','p → q','p ↔ q','~p ∨ q'],'No "ou", basta uma parte verdadeira. Em ~p ∨ q, as duas partes são falsas.'],
+['A frase "Se passo na prova, então viajo" só é falsa quando',['passo na prova e não viajo.','não passo na prova e viajo.','não passo na prova e não viajo.','passo na prova e viajo.','deixo de fazer a prova.'],'A condicional só falha no caso V → F: a condição aconteceu e o resultado não.'],
+['É uma tautologia:',['p ∨ ~p','p ∧ ~p','p → ~p','p ∨ q','p ↔ ~p'],'Ou p é verdadeira, ou sua negação é. Já p ∧ ~p é sempre falsa: **contradição**.'],
+['"Se é soldado, então concluiu o curso de formação." Segundo essa frase, concluir o curso é',['condição necessária para ser soldado.','condição suficiente para ser soldado.','condição necessária e suficiente para ser soldado.','consequência impossível para quem é soldado.','condição sem relação com ser soldado.'],'O que vem depois do "então" é a condição **necessária**. Sem o curso, não é soldado; mas concluir o curso, só por essa frase, não garante ser soldado.'],
+['Em quantas linhas da tabela-verdade a proposição (p ∧ q) → r é verdadeira?',['7','1','4','6','8'],'São 8 linhas. Só é falsa quando p ∧ q é V e r é F, o que ocorre em uma única linha.'],
+['Se p é V, q é F e r é V, então é verdadeira a proposição',['(p ∧ ~q) → r','(p ∨ q) ∧ ~r','p → (q ∧ r)','(p ∧ r) → q','~p ∨ q'],'p ∧ ~q é V, e V → V = V. Nas outras, sempre aparece V → F ou partes falsas.']]},
+{t:'Negação de proposições',r:`
+| Frase | Negação |
+|---|---|
+| p e q | não p **ou** não q |
+| p ou q | não p **e** não q |
+| se p, então q | p **e** não q |
+| p se e somente se q | ou p, ou q |
+| Todo A é B | Algum A **não** é B |
+| Nenhum A é B | **Algum** A é B |
+| Algum A é B | **Nenhum** A é B |
+| Algum A não é B | **Todo** A é B |
+
+**Leis de De Morgan:** nega as duas partes e troca o "e" pelo "ou".
+
+> A negação de "Todo" **nunca** é "Nenhum". Foi a pegadinha da prova de 2020.`,
+c:[['Negação de "p e q"','não p ou não q'],['Negação de "se p, então q"','p e não q'],['Negação de "Todo A é B"','Algum A não é B'],['Negação de "Nenhum A é B"','Algum A é B'],['Negação de "maior que"','Menor ou igual a']],
+q:[
+['A negação de "O candidato correu e nadou" é',['O candidato não correu ou não nadou.','O candidato não correu e não nadou.','O candidato correu ou nadou.','O candidato correu e não nadou.','Se o candidato correu, então nadou.'],'De Morgan: nega as duas partes e troca "e" por "ou". Basta ter falhado em uma para a frase original ser falsa.'],
+['A negação de "Se estudo, então passo" é',['Estudo e não passo.','Se não estudo, então não passo.','Não estudo e passo.','Se não passo, então não estudo.','Não estudo ou passo.'],'Mantém a primeira, troca por "e" e nega a segunda. A negação da condicional **não** começa com "se".'],
+['A negação de "Nenhum candidato faltou" é',['Algum candidato faltou.','Todos os candidatos faltaram.','Algum candidato não faltou.','Nem todos os candidatos faltaram.','Todos os candidatos compareceram.'],'Para desmentir "nenhum", basta um caso.'],
+['A negação de "Algum policial está de férias" é',['Nenhum policial está de férias.','Algum policial não está de férias.','Todo policial está de férias.','Nem todo policial está de férias.','Muitos policiais não estão de férias.'],'Se é falso que exista ao menos um, então não existe nenhum.'],
+['A negação de "Viajo se e somente se recebo" é',['Ou viajo, ou recebo.','Não viajo se e somente se não recebo.','Não viajo e não recebo.','Se viajo, então recebo.','Viajo e recebo.'],'A bicondicional pede valores iguais; a sua negação pede valores diferentes, que é o "ou... ou".'],
+['A negação de "A nota de Rui é maior que 60" é: a nota de Rui é',['menor ou igual a 60.','menor que 60.','igual a 60.','diferente de 60.','maior ou igual a 60.'],'Quem não é maior pode ser menor **ou igual**. Esquecer o "igual" é o erro mais comum.']]},
+{t:'Equivalências lógicas',r:`
+Duas proposições são **equivalentes** quando têm a mesma tabela-verdade: dizem a mesma coisa de outro jeito.
+
+**As duas da condicional p → q:**
+
+1. **Contrapositiva:** ~q → ~p. Inverte **e** nega as duas.
+2. **Nega ou mantém:** ~p ∨ q. Nega a primeira, põe "ou", mantém a segunda.
+
+| Original | Equivalente |
+|---|---|
+| p ∨ q | ~p → q |
+| ~(p ∧ q) | ~p ∨ ~q |
+| ~(p ∨ q) | ~p ∧ ~q |
+| p ↔ q | (p → q) ∧ (q → p) |
+
+> Só inverter (q → p) ou só negar (~p → ~q) **não** dá equivalência.`,
+c:[['Contrapositiva de p → q','~q → ~p'],['p → q com "ou"','~p ∨ q'],['p ∨ q com "se, então"','~p → q'],['q → p equivale a p → q?','Não. É a recíproca']],
+q:[
+['Equivale a "Se chove, então a pista fecha":',['Se a pista não fecha, então não chove.','Se não chove, então a pista não fecha.','Se a pista fecha, então chove.','Chove e a pista não fecha.','Chove ou a pista fecha.'],'Contrapositiva: inverte a ordem e nega as duas partes. "Chove e a pista não fecha" é a **negação**, e não a equivalência.'],
+['Equivale a "Se treino, então melhoro":',['Não treino ou melhoro.','Treino ou não melhoro.','Treino e melhoro.','Não treino e não melhoro.','Se não treino, então não melhoro.'],'Regra do "nega ou mantém": nega a primeira, usa "ou" e mantém a segunda.'],
+['Equivale a "Estudo ou trabalho":',['Se não estudo, então trabalho.','Se estudo, então trabalho.','Se trabalho, então estudo.','Não estudo e não trabalho.','Se estudo, então não trabalho.'],'De "ou" para "se, então": nega a primeira e mantém a segunda.'],
+['"Não é verdade que João é alto ou forte" equivale a',['João não é alto e não é forte.','João não é alto ou não é forte.','João é alto, mas não é forte.','Se João não é alto, então é forte.','João é baixo ou é fraco.'],'De Morgan: a negação do "ou" vira "e" com as duas partes negadas.'],
+['A proposição p ↔ q é equivalente a',['(p → q) ∧ (q → p)','(p → q) ∨ (q → p)','(p ∧ q) → (p ∨ q)','~p ↔ q','(p ∨ q) ∧ ~p'],'Bicondicional é a condicional nos dois sentidos ao mesmo tempo.'],
+['Assinale a frase que **não** tem o mesmo sentido de p → q.',['Se q, então p.','Se não q, então não p.','Não p ou q.','p é suficiente para q.','q é necessária para p.'],'q → p é a **recíproca**: tem outra tabela-verdade.']]},
+{t:'Argumentos e diagramas lógicos',r:`
+**Argumento válido:** aquele em que, aceitas as premissas, a conclusão é obrigatória. Vale a **forma**, não o assunto.
+
+| Forma | Conclusão |
+|---|---|
+| p → q; ocorreu p | q (válido) |
+| p → q; não ocorreu q | não p (válido) |
+| p ∨ q; não ocorreu p | q (válido) |
+| p → q; q → r | p → r (válido) |
+| p → q; ocorreu q | **nada** sobre p |
+| p → q; não ocorreu p | **nada** sobre q |
+
+**Diagramas:** "Todo A é B" é um círculo dentro do outro; "Nenhum A é B", círculos separados; "Algum A é B", círculos que se cruzam.
+
+> Se dá para desenhar **um** caso em que a conclusão falha, o argumento é inválido.`,
+c:[['p → q e não q. Conclusão?','Não p'],['p → q e q. Conclusão?','Nenhuma sobre p'],['Desenho de "Todo A é B"','Círculo A dentro do círculo B'],['"Todo A é B" permite dizer "Todo B é A"?','Não']],
+q:[
+['Todo soldado é disciplinado. João é soldado. Logo,',['João é disciplinado.','todo disciplinado é soldado.','só João é disciplinado.','João pode não ser disciplinado.','quem não é soldado não é disciplinado.'],'O círculo dos soldados está dentro do círculo dos disciplinados.'],
+['Se a sirene toca, a tropa se reúne. A tropa não se reuniu. Conclui-se que',['a sirene não tocou.','a sirene tocou com atraso.','a tropa estava de folga.','a sirene pode ter tocado.','nada se pode concluir.'],'Negada a consequência, nega-se a condição.'],
+['Se estudo, passo. Passei. É correto afirmar que',['nada garante que eu tenha estudado.','estudei, com certeza.','não estudei, com certeza.','só passa quem estuda.','estudar é necessário para passar.'],'Afirmar a consequência não prova a causa: pode haver outro caminho até o resultado.'],
+['Se Ana vai, Bia vai. Se Bia vai, Caio não vai. Caio foi. Portanto,',['Ana não foi e Bia não foi.','Ana foi e Bia não foi.','Ana não foi e Bia foi.','Ana foi e Bia foi.','não se sabe se Bia foi.'],'Comece pelo fato certo: Caio foi, logo Bia não foi. Se Bia não foi, Ana não foi.'],
+['Nenhum atleta é fumante. Alguns policiais são atletas. Logo,',['alguns policiais não são fumantes.','nenhum policial é fumante.','todos os policiais são atletas.','alguns fumantes são atletas.','todo fumante é policial.'],'Os policiais que são atletas estão fora do grupo dos fumantes. Sobre os demais policiais, nada se sabe.'],
+['Todo recruta é jovem. Alguns jovens são músicos. É correto afirmar que',['pode não haver nenhum recruta músico.','algum recruta é músico.','nenhum recruta é músico.','todo músico é jovem.','todo jovem é recruta.'],'Os músicos podem estar na parte dos jovens que não são recrutas. A conclusão "algum recruta é músico" não é obrigatória.'],
+['Pedro é cabo ou é sargento. Pedro não é cabo. Logo, Pedro',['é sargento.','não é sargento.','é cabo e sargento.','pode ser soldado.','é oficial.'],'Eliminada uma parte do "ou", a outra tem de ser verdadeira.']]},
+{t:'Problemas de raciocínio: sequências, contagem e verdades',r:`
+**Roteiro:** anote o que é certo, elimine o impossível e só depois teste hipóteses.
+
+- **Sequência:** veja a diferença entre os termos; depois a multiplicação; depois a mistura das duas.
+- **Dias da semana:** divida por 7 e use o **resto**.
+- **Contagem:** se a ordem importa, multiplique as opções de cada posição.
+- **Probabilidade:** casos favoráveis sobre casos possíveis. "E" multiplica; "ou" soma.
+- **Verdade e mentira:** suponha cada caso e veja qual não gera contradição.
+- **Pior caso:** em "quantos retirar para **garantir**", imagine o maior azar possível e some 1.
+
+| Dias | Resto por 7 | Se hoje é segunda |
+|---|---|---|
+| 30 | 2 | quarta |
+| 60 | 4 | sexta |
+| 100 | 2 | quarta |
+
+> Fração "do que sobrou" muda a base da conta. Releia antes de calcular.`,
+c:[['Hoje é domingo. Que dia será daqui a 45 dias?','45 = 6 × 7 + 3: quarta-feira'],['Senha de 3 algarismos diferentes: quantas?','10 × 9 × 8 = 720'],['O que fazer em "para garantir"?','Imaginar o pior caso e somar 1'],['"E" na probabilidade','Multiplica']],
+q:[
+['Qual é o próximo termo da sequência 2, 5, 11, 23, 47, ...?',['95','94','71','96','59'],'Cada termo é o dobro do anterior mais 1: 2 × 47 + 1 = 95. As diferenças 3, 6, 12, 24 também dobram.'],
+['Hoje é segunda-feira. Daqui a 100 dias será',['quarta-feira.','terça-feira.','segunda-feira.','quinta-feira.','domingo.'],'100 = 14 × 7 + 2. Conte 2 dias a partir de segunda.'],
+['Só um entre A, B e C quebrou o vidro, e só um deles diz a verdade. A diz: "Foi B". B diz: "Não fui eu". C diz: "Não fui eu". Quem quebrou?',['C','A','B','A ou B, sem definição','Não é possível que tenha sido um deles'],'Se fosse A, B e C diriam a verdade (dois). Se fosse B, A e C diriam a verdade (dois). Sendo **C**, só B diz a verdade.'],
+['Uma gaveta tem 10 meias pretas e 10 brancas. No escuro, quantas meias devo tirar, no mínimo, para **garantir** duas da mesma cor?',['3','2','11','10','12'],'No pior caso, as duas primeiras são de cores diferentes. A terceira repete uma delas.'],
+['Quantas senhas de 3 algarismos **diferentes** podem ser formadas com os algarismos de 0 a 9?',['720','1.000','120','504','900'],'10 × 9 × 8 = 720. Em senha, o zero pode ficar na primeira posição.'],
+['Entre 6 homens e 4 mulheres, dois são sorteados, sem repetição. A probabilidade de serem duas mulheres é',['2/15','4/25','1/3','2/5','1/6'],'4/10 × 3/9 = 12/90 = **2/15**. Sem repetição, o segundo sorteio tem uma pessoa a menos.'],
+['Em uma tropa de 120 policiais, 1/3 está em patrulha e metade **dos restantes** está no quartel. Os demais estão de folga. Quantos estão de folga?',['40','20','60','30','80'],'Patrulha: 40. Restam 80. Quartel: 40. Folga: **40**. Usar metade de 120 é o erro típico.'],
+['Ana, Bia e Carla são, em alguma ordem, soldado, cabo e sargento. Ana não é cabo nem sargento. Bia não é cabo. A sargento é',['Bia.','Ana.','Carla.','Ana ou Carla.','impossível de determinar.'],'Ana só pode ser soldado. Bia não é cabo, então é sargento. Sobra cabo para Carla.']]}
+]);
+
+;
+aula('log-0',String.raw`
+## O que cai e por que estudar
+O IBFC cobrou raciocínio lógico nas provas de Soldado de **2017** e de **2020**. A FCC, em 2023, não cobrou, porque o edital de 2022 não trazia a matéria. A banca do próximo concurso ainda não foi definida. Por isso esta área é extra: comece por ela só depois de adiantar as 12 matérias do edital.
+
+## O que é proposição
+É a frase **declarativa** que aceita um, e só um, valor: verdadeiro ou falso. Não precisa ser verdadeira; precisa poder ser julgada.
+
+| Frase | É proposição? | Motivo |
+|---|---|---|
+| A Bahia fica no Nordeste. | Sim | Declaração verdadeira |
+| 2 + 2 = 5 | Sim | Declaração falsa |
+| Volte cedo! | Não | Ordem |
+| Você estudou? | Não | Pergunta |
+| Que calor! | Não | Exclamação |
+| x + 3 = 10 | Não | Depende de x (sentença aberta) |
+| Ele é soldado. | Não | Não se sabe quem é "ele" |
+
+## Simples e composta
+**Simples:** uma única afirmação. "Rui é cabo."
+**Composta:** duas ou mais, ligadas por conectivo. "Rui é cabo **e** mora em Ilhéus."
+
+"Rui e Ana são irmãos" é **simples**: o "e" liga pessoas, e não duas afirmações.
+
+## Conectivos disfarçados
+| No texto | Vira |
+|---|---|
+| mas, porém, embora | e |
+| nem | e não |
+| quando, caso, sempre que | se..., então |
+| p somente se q | p → q |
+| p é suficiente para q | p → q |
+| p é necessária para q | q → p |
+
+**Cuidado com "somente se".** "Ana é engenheira **somente se** Bianca é arquiteta" é p → q, com Ana na frente. Caiu em 2020.
+
+## Passar da frase para o símbolo
+**Exemplo.** "Se o soldado não descansa, então erra e se atrasa."
+1. Separe: p = descansa; q = erra; r = se atrasa.
+2. Ache o conectivo principal: "se, então".
+3. Monte: **~p → (q ∧ r)**.
+
+O parêntese importa: (~p → q) ∧ r diria que ele se atrasa em qualquer caso.
+
+## Quantas linhas
+Com n proposições simples **diferentes**, a tabela tem 2 elevado a n linhas: 2 → 4, 3 → 8, 4 → 16. Em (p ∧ q) → p há só duas proposições, logo 4 linhas.
+
+> Primeiro ache o conectivo principal. Ele decide o valor da frase inteira.
+`);
+aula('log-1',String.raw`
+## Montar a tabela sem se perder
+Com p e q, escreva sempre na mesma ordem: VV, VF, FV, FF. Com três, p recebe VVVVFFFF, q recebe VVFFVVFF e r recebe VFVFVFVF.
+
+Resolva **de dentro para fora**: negações, depois parênteses, por último o conectivo principal.
+
+## Exemplo completo
+Valor de (p ∨ q) → ~p:
+
+| p | q | p ∨ q | ~p | (p ∨ q) → ~p |
+|---|---|---|---|---|
+| V | V | V | F | F |
+| V | F | V | F | F |
+| F | V | V | V | V |
+| F | F | F | V | V |
+
+O resultado mistura V e F: é uma **contingência**.
+
+## A condicional com calma
+"Se chover, eu levo guarda-chuva." Quando eu menti? Só se **choveu e eu não levei**. Se não choveu, eu não descumpri nada, levando ou não. Por isso F → V e F → F são verdadeiras.
+
+**Consequência prática:** se a primeira parte é falsa, a condicional já é verdadeira. Se a segunda parte é verdadeira, também.
+
+## Suficiente e necessária
+Em p → q:
+- **p é suficiente:** basta p para garantir q.
+- **q é necessária:** sem q, não existe p.
+
+"Se nasceu em Feira de Santana, então é baiano." Nascer em Feira **basta** para ser baiano. Ser baiano é **necessário** para ter nascido em Feira, mas não basta.
+
+Macete: **S**e = **S**uficiente; e**N**tão = **N**ecessária.
+
+## Conta de matemática com conectivo
+Caiu em 2020: a banca troca as frases por contas. Julgue cada conta e depois aplique o conectivo.
+**Exemplo.** (3 + 2 = 6) ∨ (4 > 1): F ∨ V = **V**. Já (3 + 2 = 5) ∧ (4 > 7): V ∧ F = **F**.
+
+## Descobrir valores a partir do resultado
+"(p ∧ ~q) é verdadeira." Então p é V **e** ~q é V, logo q é F.
+"(p → q) é falsa." Então p é V e q é F, sem dúvida.
+Esses dois casos dão os valores de graça. Comece por eles.
+
+## Três classificações
+- **Tautologia:** só V. Exemplo: p → p.
+- **Contradição:** só F. Exemplo: p ∧ ~p.
+- **Contingência:** tem V e F.
+
+> Para testar tautologia depressa, tente tornar a frase falsa. Se for impossível, é tautologia.
+`);
+aula('log-2',String.raw`
+## Negar é desmentir
+A negação tem **sempre** o valor contrário da frase original. Se as duas puderem ser falsas ao mesmo tempo, não é negação.
+
+**Teste.** "Todos passaram" e "Ninguém passou" podem ser falsas juntas (metade passou). Logo, uma não nega a outra. A negação certa é "**Alguém não passou**".
+
+## Negação do "e" e do "ou"
+Regra de De Morgan, em dois passos: **negue cada parte** e **troque o conectivo**.
+
+- "Lia corre **e** nada" → "Lia **não** corre **ou não** nada".
+- "Marcelo não gosta de futebol **ou** Bruno não gosta de natação" → "Marcelo **gosta** de futebol **e** Bruno **gosta** de natação". Foi o tipo cobrado em 2020: ao negar um "não", ele some.
+
+## Negação da condicional
+**Mantém** a primeira, troca por **e**, **nega** a segunda. Macete: **MANÉ** (mantém e nega).
+
+"Se treino, então passo" → "Treino **e não** passo".
+
+Duas armadilhas:
+- Alternativa que começa com "se": descarte. A negação da condicional é um "e".
+- "Se não treino, então não passo" não é negação nem equivalência.
+
+## Negação da bicondicional
+p ↔ q pede valores iguais. A negação pede valores diferentes. Serve qualquer uma destas formas:
+- Ou p, ou q (exclusivo).
+- p e não q, **ou** q e não p.
+- p se e somente se **não** q.
+
+Na prova de 2020 uma questão assim foi **anulada**, porque duas alternativas diziam a mesma coisa.
+
+## Todo, algum e nenhum
+| Original | Negação | Formas iguais |
+|---|---|---|
+| Todo A é B | Algum A não é B | Pelo menos um A não é B; Existe A que não é B; Nem todo A é B |
+| Nenhum A é B | Algum A é B | Existe A que é B; Pelo menos um A é B |
+| Algum A é B | Nenhum A é B | Todo A não é B |
+
+Pense em como desmentir alguém. Para derrubar "todo político é rico", você só precisa mostrar **um** que não é.
+
+## Comparações
+| Original | Negação |
+|---|---|
+| maior que | menor ou igual a |
+| menor que | maior ou igual a |
+| igual a | diferente de |
+
+## Exemplo combinado
+Negue "Todo soldado corre e algum cabo descansa".
+1. Conectivo principal: "e" → vira "ou".
+2. "Todo soldado corre" → "algum soldado não corre".
+3. "Algum cabo descansa" → "nenhum cabo descansa".
+
+Resposta: "Algum soldado não corre **ou** nenhum cabo descansa".
+
+> Em prova, elimine primeiro as alternativas com o conectivo errado. Costumam sobrar duas.
+`);
+aula('log-3',String.raw`
+## Equivalência não é negação
+| Pedido | O que significa |
+|---|---|
+| "é equivalente a" | mesma tabela-verdade |
+| "a negação de" | tabela-verdade contrária |
+
+Sublinhe o pedido antes de olhar as alternativas. A banca sempre põe a negação entre as opções de uma questão de equivalência, e o contrário.
+
+## As duas equivalências que mais caem
+Partindo de "Se o soldado chegou atrasado, então não fez atividade física", o modelo de 2017:
+
+**1. Nega ou mantém** (~p ∨ q): "O soldado **não chegou** atrasado **ou não fez** atividade física". Era o gabarito.
+
+**2. Contrapositiva** (~q → ~p): "Se o soldado **fez** atividade física, então **não chegou** atrasado".
+
+Se nenhuma das duas estiver nas alternativas, refaça: provavelmente você errou uma negação.
+
+## Prova pela tabela
+| p | q | p → q | ~p ∨ q | ~q → ~p |
+|---|---|---|---|---|
+| V | V | V | V | V |
+| V | F | F | F | F |
+| F | V | V | V | V |
+| F | F | V | V | V |
+
+As três últimas colunas são iguais, e isso é ser equivalente.
+
+## As falsas equivalências
+Partindo de "Se é baiano, então é brasileiro" (verdadeira):
+- Recíproca: "Se é brasileiro, então é baiano". **Falsa.**
+- Inversa: "Se não é baiano, então não é brasileiro". **Falsa.**
+- Contrapositiva: "Se não é brasileiro, então não é baiano". **Verdadeira.**
+
+Use essa frase como régua sempre que bater a dúvida.
+
+## Do "ou" para o "se, então"
+Nega a primeira e mantém a segunda: "Pago à vista **ou** parcelo" ≡ "Se **não** pago à vista, então parcelo".
+
+Também dá para começar pela outra: "Se não parcelo, então pago à vista".
+
+## "Todo" também é condicional
+"Todo soldado é militar" ≡ "Se é soldado, então é militar" ≡ "Quem não é militar não é soldado".
+
+## Outras úteis
+- p ∧ q ≡ q ∧ p, e p ∨ q ≡ q ∨ p. A condicional **não** pode trocar de lado.
+- Negar duas vezes devolve a frase original.
+- p ↔ q ≡ (p → q) ∧ (q → p).
+
+> Se a original é "se, então" e a alternativa também é, só vale a que inverte **e** nega. Se a alternativa tem "ou", só vale nega-ou-mantém.
+`);
+aula('log-4',String.raw`
+## Argumento
+É um conjunto de **premissas** que leva a uma **conclusão**. Na lógica, aceite as premissas como verdadeiras, mesmo que pareçam absurdas. A pergunta é: a conclusão é **obrigatória**?
+
+"Todo gato voa. Mimi é gato. Logo, Mimi voa." Argumento **válido**, embora a primeira frase seja falsa no mundo real.
+
+## Os quatro casos da condicional
+Regra: "Se há blitz, então a rua engarrafa."
+
+| Fato novo | Conclusão |
+|---|---|
+| Há blitz | A rua engarrafa ✔ |
+| A rua não engarrafou | Não há blitz ✔ |
+| A rua engarrafou | Nada (pode ter sido um acidente) |
+| Não há blitz | Nada (pode engarrafar por outro motivo) |
+
+Os dois últimos são as **falácias** favoritas das bancas.
+
+## Encadear premissas
+**Exemplo.** 1) Se Leo é cabo, Mara é soldado. 2) Se Mara é soldado, Nina é sargento. 3) Nina não é sargento.
+1. Comece pela frase **sem conectivo**: Nina não é sargento.
+2. Pela 2, Mara não é soldado.
+3. Pela 1, Leo não é cabo.
+
+Sempre procure a premissa simples. Se não houver, procure uma com "e": ela entrega duas informações.
+
+## Quando não há fato certo
+Suponha um valor e siga. Se aparecer contradição, o certo é o contrário.
+**Exemplo.** "Rui é culpado ou Sá é culpado" e "Se Rui é culpado, então Sá é culpado". Se Rui é culpado, Sá também é. Se Rui não é, pelo "ou" Sá é. Nos dois casos, **Sá é culpado**.
+
+## Diagramas passo a passo
+**Todo A é B:** desenhe A dentro de B. Pode concluir "algum B é A" (se existir algum A), mas não "todo B é A".
+**Nenhum A é B:** círculos separados. Vale nos dois sentidos.
+**Algum A é B:** círculos que se cruzam. Vale nos dois sentidos, mas não permite dizer "algum A não é B".
+
+**Exemplo.** Todo cabo é militar. Nenhum militar é sindicalizado. Logo, **nenhum cabo é sindicalizado**: o círculo dos cabos está dentro do dos militares, que está separado.
+
+**Exemplo que engana.** Todo A é B. Algum B é C. Conclusão "algum A é C"? **Não.** Desenhe C cruzando B longe de A.
+
+## Combinações que funcionam
+| Premissas | Conclusão |
+|---|---|
+| Todo A é B + Todo B é C | Todo A é C |
+| Todo A é B + Nenhum B é C | Nenhum A é C |
+| Algum A é B + Todo B é C | Algum A é C |
+| Algum A é B + Nenhum B é C | Algum A não é C |
+| Algum A é B + Algum B é C | Nada |
+
+> Procure o contraexemplo. Um único desenho possível em que a conclusão falha já derruba a alternativa.
+`);
+aula('log-5',String.raw`
+## Conjuntos, o tipo mais repetido
+Some os grupos, tire quem foi contado duas vezes e subtraia do total. **Exemplo.** Em 90 candidatos, 50 fazem corrida, 40 fazem barra e 15 fazem os dois. Alguma atividade: 50 + 40 − 15 = 75. Nenhuma: **15**. Apenas corrida: 50 − 15 = **35**.
+
+## Frações "do resto"
+**Exemplo.** Gastei 1/4 do salário com aluguel e 2/3 **do que sobrou** com contas. Restaram R$ 600.
+- Sobrou depois do aluguel: 3/4.
+- Contas: 2/3 de 3/4 = 1/2. Resta 3/4 − 1/2 = 1/4.
+- 1/4 vale 600, então o salário era **R$ 2.400**.
+
+## Sequências
+1. Subtraia vizinhos: 3, 7, 11, 15 (soma 4).
+2. Se não for constante, veja se a **diferença** tem padrão: 1, 2, 4, 7, 11 (soma 1, 2, 3, 4).
+3. Teste multiplicação: 3, −6, 12, −24 (vezes −2). Caiu em 2017.
+4. Teste duas sequências alternadas: 1, 10, 2, 20, 3, 30.
+
+**Sequência que se repete.** Na palavra SOLDADO repetida sem parar (7 letras), qual é a 100ª letra? 100 = 14 × 7 + **2**: a 2ª letra, **O**. Se o resto for zero, é a última do bloco.
+
+## Dias da semana
+Divida por 7 e ande o resto. Hoje é sexta; daqui a 40 dias: 40 = 5 × 7 + 5, então **quarta**. Para o passado, ande para trás.
+
+## Contagem
+- **Ordem importa** (senha, pódio, cargos, livros na prateleira): multiplique as opções.
+- **Ordem não importa** (comissão, dupla, grupo): multiplique e divida pelas repetições.
+
+**Exemplo.** Entre 8 soldados, escolher comandante e auxiliar: 8 × 7 = **56**. Escolher apenas uma dupla: 56 ÷ 2 = **28**.
+
+**4 livros em 10 lugares:** 10 × 9 × 8 × 7 = **5.040**. Caiu em 2020.
+
+## Probabilidade
+**Um homem e uma mulher, em dois sorteios sem repetição**, com 6 homens e 4 mulheres: são duas ordens possíveis.
+- Homem e depois mulher: 6/10 × 4/9 = 24/90.
+- Mulher e depois homem: 4/10 × 6/9 = 24/90.
+- Total: 48/90 = **8/15**.
+
+Esquecer uma das ordens é o erro clássico.
+
+## Verdades e mentiras
+1. Procure duas falas que se **contradizem**: uma é verdadeira e a outra é falsa.
+2. Se só uma pessoa diz a verdade, ela está nesse par. As demais mentem.
+3. Confirme testando no enunciado.
+
+**Exemplo.** Só um mente. Ana: "Bia mente". Bia: "Eu não menti". Caio: "Ana diz a verdade". Se Bia mente, Ana e Caio dizem a verdade: **serve**. Se Ana mente, Caio também mentiria: não serve.
+
+## Associação de dados
+Monte uma tabela com pessoas nas linhas e opções nas colunas. Marque **X** no que é impossível e **OK** no que é certo. Cada OK elimina o resto da linha e da coluna.
+
+## Pior caso
+Uma caixa tem 5 canetas azuis, 4 pretas e 3 vermelhas. Quantas tirar para garantir **uma azul**? No azar, saem antes as 7 que não são azuis. Resposta: **8**.
+
+> Leia a última frase primeiro. Saber o que é pedido evita conta inútil e a alternativa "do meio do caminho".
+`);
 
 ;
 // Aulas completas. A(tema, texto, questões extras). Questões novas entram sempre no fim, para não mexer no progresso salvo.
@@ -5424,7 +5880,7 @@ Depois de ingressar, o policial presta **compromisso de honra**, com aceitação
 > **Agregado** sai da vaga. **Excedente** não achou vaga.
 `,[
 ['Segundo a Lei Estadual nº 7.990/2001, a organização em carreira da autoridade em níveis diferentes, dentro da estrutura da Polícia Militar, corresponde ao conceito de',['hierarquia.','disciplina.','antiguidade.','agregação.','subordinação funcional civil.'],'Art. 3º, § 1º. Disciplina é o acatamento das leis e regulamentos.'],
-['É requisito de ingresso na PMBA, conforme o Estatuto,',['ser brasileiro nato ou naturalizado.','ser brasileiro nato.','ter no mínimo 21 anos.','possuir habilitação na categoria D.','ter estatura mínima de 1,65 m para ambos os sexos.'],'Art. 5º, I. A idade vai de 18 a 30 anos e a habilitação exigida é a categoria B.'],
+['É requisito de ingresso na PMBA, conforme o Estatuto,',['ser brasileiro nato ou naturalizado.','ser brasileiro nato.','ter no mínimo 21 anos.','possuir habilitação na categoria D.','ter estatura mínima de 1,65 m para ambos os sexos.'],'Art. 5º, I. No texto do Estatuto, a idade vai de 18 a 30 anos (a Lei federal 15.598/2026 fixou o máximo em 35), e a habilitação exigida é a categoria B.'],
 ['O policial militar da ativa que deixa de ocupar vaga na escala hierárquica do seu Quadro, nela permanecendo sem número, está na situação de',['agregado.','excedente.','desertor.','reformado.','desaparecido.'],'Art. 21 do Estatuto.']]);
 
 aula('adm-4',String.raw`
@@ -6409,6 +6865,10 @@ Diferença do Código Penal: na ativa do CPM, também se pune quem **dá**.
 // Questões adaptadas das três últimas provas de Soldado da PMBA, reescritas com palavras próprias.
 // [enunciado, alternativas (a correta é a primeira), comentário, número da questão no caderno original]
 provas('IBFC',2017,{
+'log-1':[
+['Se a proposição p é verdadeira e a proposição q é falsa, então é falsa a',['conjunção entre p e q.','disjunção entre p e q.','disjunção exclusiva entre p e q.','condicional de q para p.','negação de q.'],'O "e" exige as duas verdadeiras. O "ou" fica V com uma só, e q → p é F → V, que é V.',14]],
+'log-3':[
+['"Se o soldado chegou atrasado, então não fez atividade física" é equivalente a',['O soldado não chegou atrasado ou não fez atividade física.','O soldado chegou atrasado e não fez atividade física.','O soldado chegou atrasado e fez atividade física.','O soldado chegou atrasado ou fez atividade física.','O soldado não chegou atrasado e fez atividade física.'],'Nega a primeira, põe "ou" e mantém a segunda. "Chegou atrasado **e** fez atividade física" é a **negação** da frase.',15]],
 'port-0':[
 ['Leia: "O rapaz fechou a porta sem se despedir. (Teria aprendido isso com o pai?) A avó voltou para a cozinha." O trecho entre parênteses',['traz um comentário do narrador que convida o leitor a refletir.','reproduz uma fala do rapaz dirigida à avó.','apresenta a causa comprovada da atitude do rapaz com a avó.','corrige uma informação errada dada antes.','indica a resposta da avó ao rapaz.'],'A pergunta não é dita por nenhum personagem. É uma observação acessória do narrador, que sugere uma ligação e deixa a conclusão para o leitor.',5]],
 'port-9':[
@@ -6476,7 +6936,7 @@ provas('IBFC',2017,{
 ['Quando a Administração pratica atos em igualdade com o particular, para conservar seu patrimônio e gerir seus serviços, esses atos são chamados de atos de',['gestão.','império.','polícia.','jurisdição.','governo.'],'Quanto às prerrogativas, os atos são de **império** (com supremacia, como a interdição) ou de **gestão** (em igualdade, como um aluguel).',49]],
 'adm-3':[
 ['Pelo Estatuto dos Policiais Militares da Bahia, os integrantes da PM formam',['categoria especial de servidores públicos militares estaduais.','categoria geral de servidores públicos civis do Estado.','categoria de empregados públicos celetistas.','quadro de agentes políticos do Estado.','categoria especial de militares federais.'],'Lei 7.990/2001. A carreira tem cargos técnicos estruturados hierarquicamente, e a base institucional é a **hierarquia e a disciplina**.',50],
-['São requisitos de nacionalidade e idade para ingressar na PMBA, pelo Estatuto,',['ser brasileiro nato ou naturalizado e ter de 18 a 30 anos.','ser brasileiro nato e ter de 18 a 35 anos.','ser brasileiro ou estrangeiro residente e ter de 18 a 30 anos.','ser brasileiro nato ou naturalizado e ter de 21 a 30 anos.','ser brasileiro nato e ter de 20 a 45 anos.'],'Art. 5º da Lei 7.990/2001. O naturalizado pode ingressar; o estrangeiro, não. Confira a idade no edital novo quando ele sair.',51],
+['São requisitos de nacionalidade e idade para ingressar na PMBA, pelo Estatuto,',['ser brasileiro nato ou naturalizado e ter de 18 a 30 anos.','ser brasileiro nato e ter de 18 a 35 anos.','ser brasileiro ou estrangeiro residente e ter de 18 a 30 anos.','ser brasileiro nato ou naturalizado e ter de 21 a 30 anos.','ser brasileiro nato e ter de 20 a 45 anos.'],'Art. 5º da Lei 7.990/2001. Em dezembro de 2026, a Lei federal 15.598 fixou o máximo em 35 anos na data do edital; o texto do Estatuto ainda diz 30. O naturalizado pode ingressar; o estrangeiro, não. Confira a idade no edital novo quando ele sair.',51],
 ['Quanto à escala hierárquica da PMBA, é correto afirmar que',['posto é o grau do Oficial e graduação é o grau da Praça.','posto é o grau da Praça e graduação é o grau do Oficial.','posto e graduação são graus do Oficial.','a graduação é conferida pelo Governador em Carta Patente.','o posto é conferido pelo Comandante-Geral.'],'O **posto** é conferido pelo Governador e registrado em Carta Patente. A **graduação** é conferida pelo Comandante-Geral.',52]],
 'pen-0':[
 ['Em razão do princípio da anterioridade penal, uma conduta só é crime se',['houver lei anterior que a defina como tal.','a lei for criada antes do julgamento.','a lei for criada antes da prisão do agente.','a sociedade a considerar reprovável.','o juiz a equiparar a outro crime.'],'Não há crime sem lei **anterior** que o defina (art. 1º do Código Penal e art. 5º, XXXIX, da Constituição). O marco é o momento da conduta.',55],
@@ -6516,6 +6976,14 @@ provas('IBFC',2017,{
 });
 
 provas('IBFC',2020,{
+'log-2':[
+['A negação de "Marcos não gosta de vôlei ou Breno não gosta de judô" é',['Marcos gosta de vôlei e Breno gosta de judô.','Marcos gosta de vôlei ou Breno gosta de judô.','Marcos não gosta de vôlei e Breno não gosta de judô.','Marcos gosta de vôlei e Breno não gosta de judô.','Ou Marcos gosta de vôlei, ou Breno gosta de judô.'],'De Morgan: "ou" vira "e", e cada "não" some ao ser negado.',11],
+['Assinale a frase que **não** é negação de "Todo pesquisador é estudioso".',['Nenhum pesquisador é estudioso.','Algum pesquisador não é estudioso.','Pelo menos um pesquisador não é estudioso.','Existe pesquisador que não é estudioso.','Nem todo pesquisador é estudioso.'],'"Todo" e "nenhum" podem ser falsos ao mesmo tempo, então um não nega o outro. As demais dizem todas a mesma coisa.',14]],
+'log-0':[
+['"Ana é engenheira somente se Bianca é arquiteta." Segundo essa frase, Ana ser engenheira é',['condição suficiente para Bianca ser arquiteta.','condição necessária para Bianca ser arquiteta.','condição necessária e suficiente para Bianca ser arquiteta.','incompatível com Bianca ser arquiteta.','independente de Bianca ser arquiteta.'],'"p somente se q" é p → q. A primeira parte é a **suficiente**, e Bianca ser arquiteta é a necessária.',16]],
+'log-1':[
+['Sobre a conjunção "P e Q", é correto afirmar que ela é',['falsa quando P é verdadeira e Q é falsa.','falsa quando P e Q são verdadeiras.','verdadeira quando P e Q são falsas.','verdadeira quando só Q é verdadeira.','verdadeira apenas quando P e Q são falsas.'],'A conjunção só é verdadeira com as duas partes verdadeiras. Basta uma falsa para derrubá-la.',17],
+['Julgue: I. (7 − 2 − 2 = 5) ou (3 > 2). II. (3 + 2 = 4) se e somente se (1 > 3). III. (4 × 4 + 3 = 19) e (9 − 2 = 7). São verdadeiras',['I, II e III.','I e III, apenas.','III, apenas.','I e II, apenas.','II e III, apenas.'],'I: F ou V = V. II: F ↔ F = V, pois os valores são iguais. III: V e V = V. O item II é o que mais engana.',18]],
 'port-0':[
 ['Uma crônica chamada "Sossego" conta a mudança de uma família para uma rua que, a cada página, fica mais barulhenta. Entre o título e a história há uma relação de',['ironia, porque os fatos desmentem o que o título promete.','resumo, porque o título antecipa o desfecho.','causa, porque o título explica o barulho.','definição, porque o título é um conceito técnico.','neutralidade, porque o título não tem ligação com os fatos.'],'Na prova, um título que sugeria proteção era contrariado pelo próprio texto. Comparar título e desenvolvimento é um caminho rápido para achar a ironia.',7]],
 'port-1':[
@@ -6782,6 +7250,7 @@ const TEMAS_REDACAO=[
 ['Envelhecimento da população brasileira','O país está preparado para ter mais idosos do que crianças?'],
 ['Patrimônio cultural baiano e identidade','Por que preservar festas, ofícios e lugares de memória é também investir no futuro?']];
 const MUDANCAS=[
+['23 dez 2026','Lei 15.598: idade para entrar na PM','Fixa em todo o país o máximo de 35 anos, contados na data de publicação do edital. O Estatuto da PMBA ainda traz 30 anos no texto. Espere o próximo edital para ver como a Bahia vai escrever a regra.','adm-3'],
 ['3 dez 2026','EC 142: novo art. 144','Polícia ferroviária federal sai do rol; polícias municipais entram. A PRF passa a atuar também em ferrovias e hidrovias federais. A função da PM não muda.','con-4'],
 ['2026','EC 141: jornada de trabalho','O art. 7º passa a prever até 40 horas semanais e dois dias de repouso, com regras de transição.','con-1'],
 ['22 set 2026','Lei 15.517: furto e roubo de combustível','Furto de petróleo, gás e combustíveis: 4 a 10 anos. No roubo, vira causa de aumento.','pen-4'],
@@ -7151,7 +7620,27 @@ const VIDEOS={
  ["DXLKF3FCFXM", "Dormir e embriaguez em serviço", "Monster Concursos", 43, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."]],
 "mil-4":[
  ["a2BEbgUw-zo", "Crimes contra a Administração Militar: os mais cobrados", "Monster Concursos", 53, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."],
- ["gduYkfjaHBE", "Crimes contra a Administração Militar", "Monster Concursos", 51, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."]]};
+ ["gduYkfjaHBE", "Crimes contra a Administração Militar", "Monster Concursos", 51, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."]],
+"log-0":[
+ ["yE_SanwTxNs", "Conjuntos e proposições lógicas", "Monster Concursos", 39, 2021],
+ ["z-gOGft94kw", "Proposições simples e compostas", "Lac Concursos - Principal", 55, 2019]],
+"log-1":[
+ ["R4AdM7442H4", "Bizu da tabela-verdade", "VALE CONCURSOS", 26, 2021],
+ ["hAtC4ngg3Jg", "Tabela-verdade na prova de 2017", "Professor João Thiago", 7, 2017],
+ ["66becInFi68", "Conectivo se, então", "Lac Concursos - Principal", 100, 2019]],
+"log-2":[
+ ["eX06m-oWSeQ", "Negação", "Monster Concursos", 74, 2022],
+ ["Djpb4hZ2d78", "Negação lógica", "VALE CONCURSOS", 23, 2021]],
+"log-3":[
+ ["tXEf-RzCMmA", "Equivalência lógica", "VALE CONCURSOS", 27, 2021],
+ ["lKJ3Z2JLLrc", "Equivalência na prova de 2017", "Professor João Thiago", 4, 2017]],
+"log-4":[
+ ["w1AlSdDE3Wk", "Lógica de argumentação, parte 1", "Lac Concursos - Principal", 29, 2019],
+ ["A6CldyNgKFI", "Lógica de argumentação, parte 2", "Lac Concursos - Principal", 33, 2019]],
+"log-5":[
+ ["-DzPVCr2bvM", "Questões de raciocínio lógico", "Monster Concursos", 42, 2021],
+ ["69G_03D-emo", "Correção da prova de 2020", "Prof Yuri Lins", 17, 2020],
+ ["kD6REr6NJ7Y", "Quatro questões escolhidas", "Exatas pra Gabaritar", 19, 2026]]};
 if(typeof module!=="undefined")module.exports=VIDEOS;
 
 ;
@@ -7186,6 +7675,7 @@ const cartoes=()=>temas().filter(t=>st.temas[t.k]?.lido).flatMap(t=>t.c.map((c,i
 const plano=()=>planejar({hoje:dia(),horas:st.perfil.horas,dias:st.perfil.dias,prova:st.perfil.prova,lidos:lidos()});
 function ultimas(){const u={};st.resp.forEach(r=>{if(questao(r.k))u[r.k]=r.ok});return u}
 const erradas=()=>Object.entries(ultimas()).filter(([,ok])=>!ok).map(([k])=>k);
+const temasEd=()=>noEdital().flatMap(m=>m.temas);
 function desempenho(){return MATERIAS.map(m=>{const r=st.resp.filter(x=>x.k.startsWith(m.id+'-'));const ac=r.filter(x=>x.ok).length;return{m,n:r.length,ac,p:r.length?ac/r.length*100:null}})}
 function projecao(){const d=desempenho().filter(x=>x.n>=5),peso=d.reduce((s,x)=>s+x.m.peso,0);return{peso,nota:peso?d.reduce((s,x)=>s+x.p*x.m.peso,0)/peso:null}}
 function sequencia(){let n=0,d=dia();if(!st.ativ[d])d=mais(d,-1);while(st.ativ[d]){n++;d=mais(d,-1)}return n}
@@ -7221,7 +7711,7 @@ function formPerfil(p={}){p={nome:'',horas:3.5,dias:[1,2,3,4,5,6],prova:'',...p}
 
 T['']=()=>{
  if(!st.perfil)return capa('viatura',`<h1>Sua preparação para Soldado da PM da Bahia</h1><p>Um plano diário com as 12 matérias do último edital, resumos, ${questoes().length} questões comentadas e simulados no formato da prova.</p><div class="linha"><button class="bt p" data-a="montar">Montar meu plano</button></div>`,'g')+`<h2 id="montar" style="margin:8px 0 14px">Seu plano em um minuto</h2><div class="duas">${formPerfil()}<section class="bloco"><h2>Como vai funcionar</h2>${[['cronograma','Todo dia, uma lista pronta','Temas novos, revisão e questões na medida do seu tempo.'],['rev','Revisão na hora certa','Cada tema volta depois de 1, 7 e 30 dias.'],['simulado','Simulado toda semana','80 questões, com cronômetro e corte de 60 pontos.'],['desempenho','Você vê onde perde pontos','Gráficos por matéria mostram o que estudar primeiro.']].map(([i,a,b])=>`<div class="marco ok">${ic(i)}<div><b>${a}</b><small>${b}</small></div></div>`).join('')}</section></div>`;
- const p=plano(),hj=p.dias[0]?.d===dia()?p.dias[0]:null,v=vencidos(),c=cartoes().length,err=erradas().length,L=lidos(),nl=Object.keys(L).filter(tema).length,tt=temas().length,pr=projecao();
+ const p=plano(),hj=p.dias[0]?.d===dia()?p.dias[0]:null,v=vencidos(),c=cartoes().length,err=erradas().length,L=lidos(),nl=temasEd().filter(t=>L[t.k]).length,tt=temasEd().length,pr=projecao();
  const feitas=st.resp.filter(r=>r.d===dia()).length;
  let tar='';
  if(hj?.tipo==='simulado'){const s=st.sims.some(x=>x.d===dia()),r=st.red.some(x=>x.d===dia());tar+=linhaTar(s,'#/simulado','Fazer o simulado da semana','80 questões, como na prova')+linhaTar(r,'#/redacao','Escrever uma redação','20 a 30 linhas, à mão se puder')}
@@ -7259,9 +7749,9 @@ const irPerfil=()=>topo('Primeiro, monte seu plano','Preencha seus dados para li
 
 T.materias=(id,k)=>{
  if(k&&tema(k))return telaTema(tema(k));const m=id&&mat(id);
- if(m)return topo(h(m.nome),`${pl(m.peso,'questão','questões')} na última prova, ${num(m.peso*1.25,2)} pontos.`,`<a class="bt p" href="#/questoes/treino/${m.id}">Treinar esta matéria</a>`)+`<section class="bloco">${m.temas.map(t=>tarTema(t.k)).join('')}</section>`;
- const g=b=>`<div class="mats">${MATERIAS.filter(m=>m.bloco===b).map(m=>{const n=m.temas.filter(t=>st.temas[t.k]?.lido).length;return `<a href="#/materias/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${num(n/m.temas.length*100)}%</span></div><small>${m.peso} questões na prova, ${n} de ${m.temas.length} temas</small><div class="prog" role="img" aria-label="${n} de ${m.temas.length} temas estudados"><i style="width:${n/m.temas.length*100}%"></i></div></a>`}).join('')}</div>`;
- return topo('Matérias e aulas','Cada tema tem resumo rápido, aula completa, videoaulas, cartões e questões. Legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}`};
+ if(m)return topo(h(m.nome),m.peso?`${pl(m.peso,'questão','questões')} na última prova, ${num(m.peso*1.25,2)} pontos.`:'Área extra. Caiu em 2017 e 2020, mas não estava no último edital. Por isso não entra no seu plano diário nem nos simulados.',`<a class="bt p" href="#/questoes/treino/${m.id}">Treinar esta matéria</a>`)+`<section class="bloco">${m.temas.map(t=>tarTema(t.k)).join('')}</section>`;
+ const g=b=>`<div class="mats">${MATERIAS.filter(m=>m.bloco===b).map(m=>{const n=m.temas.filter(t=>st.temas[t.k]?.lido).length;return `<a href="#/materias/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${num(n/m.temas.length*100)}%</span></div><small>${m.peso?`${m.peso} questões na prova, `:''}${n} de ${m.temas.length} temas</small><div class="prog" role="img" aria-label="${n} de ${m.temas.length} temas estudados"><i style="width:${n/m.temas.length*100}%"></i></div></a>`}).join('')}</div>`;
+ return topo('Matérias e aulas','Cada tema tem resumo rápido, aula completa, videoaulas, cartões e questões. Legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}<h2 style="margin-bottom:6px">Extra, fora do último edital</h2><p style="margin-bottom:12px">O IBFC cobrou em 2017 e 2020. A banca do próximo concurso não foi definida, então pode voltar.</p>${g('extra')}`};
 function telaTema(t){const m=mat(t.mat),i=m.temas.indexOf(t),pr=m.temas[i+1],f=!!st.temas[t.k]?.lido,mu=MUDANCAS.filter(x=>x[3]===t.k),ca=CAIU.filter(x=>x[1]===t.k);
  return `<p><a href="#/materias/${m.id}">${h(m.nome)}</a></p>`+topo(h(t.t),'','<button class="bt" data-a="irvideos">Ver as videoaulas</button>')+(mu.length?`<div class="bloco"><h3>Mudou depois do edital de 2022</h3><ul>${mu.map(x=>`<li><strong>${h(x[1])}</strong> (${h(x[0])}). ${h(x[2])}</li>`).join('')}</ul></div>`:'')
  +(ca.length?`<p class="caiu"><strong>Caiu em 2023:</strong> ${ca.map(x=>`${h(x[2])} (questão ${x[0]})`).join('; ')}. <a href="#/caiu">Ver a prova inteira</a></p>`:'')
@@ -7283,8 +7773,8 @@ T.videos=id=>{const m=id&&mat(id),dem=m=>m.temas.flatMap(t=>VIDEOS[t.k]);
 
 T.caiu=()=>topo('O que já caiu',`A prova de 2023, da FCC, assunto por assunto. Toque no tema para abrir a aula que cobre cada questão.`,'<a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_prova/91481/fcc-2023-pm-ba-soldado-prova.pdf" target="_blank" rel="noopener">Abrir a prova</a><a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_gabarito/91481/fcc-2023-pm-ba-soldado-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a>')
  +`<section class="bloco"><h2>Como usar</h2><ol class="passos"><li>Estude o tema aqui no site.</li><li>Resolva a questão no caderno original, sem olhar o gabarito.</li><li>Errou? Volte à aula e anote o motivo.</li></ol><p><a href="#/questoes">Treinar as questões adaptadas das provas de 2017, 2020 e 2023</a></p><p>Guarde a prova inteira para um simulado de verdade, depois da primeira volta no edital.</p></section>`
- +MATERIAS.map(m=>`<section class="bloco"><h2>${h(m.nome)}</h2><div class="rol"><table class="tcaiu"><thead><tr><th class="n">Questão</th><th>O que foi cobrado</th><th>Onde estudar</th></tr></thead><tbody>${CAIU.filter(x=>tema(x[1]).mat===m.id).map(x=>`<tr><td class="n">${x[0]}</td><td>${h(x[2])}</td><td><a href="#/materias/${m.id}/${x[1]}">${h(tema(x[1]).t)}</a></td></tr>`).join('')}</tbody></table></div></section>`).join('')
- +`<section class="bloco"><h2>O que se repete desde 2017</h2><p>Nas provas de 2017 e 2020 (esta do edital de 2019), feitas pelo IBFC, estes assuntos também apareceram. São os mais seguros para priorizar.</p><ul>${REPETE.map(([t,k])=>`<li><a href="#/materias/${tema(k).mat}/${k}">${h(t)}</a></li>`).join('')}</ul><p>Aquelas provas tinham raciocínio lógico, que não entrou no edital de 2022. Se a banca mudar, o próximo edital pode trazê-lo de volta.</p></section>`;
+ +noEdital().map(m=>`<section class="bloco"><h2>${h(m.nome)}</h2><div class="rol"><table class="tcaiu"><thead><tr><th class="n">Questão</th><th>O que foi cobrado</th><th>Onde estudar</th></tr></thead><tbody>${CAIU.filter(x=>tema(x[1]).mat===m.id).map(x=>`<tr><td class="n">${x[0]}</td><td>${h(x[2])}</td><td><a href="#/materias/${m.id}/${x[1]}">${h(tema(x[1]).t)}</a></td></tr>`).join('')}</tbody></table></div></section>`).join('')
+ +`<section class="bloco"><h2>O que se repete desde 2017</h2><p>Nas provas de 2017 e 2020 (esta do edital de 2019), feitas pelo IBFC, estes assuntos também apareceram. São os mais seguros para priorizar.</p><ul>${REPETE.map(([t,k])=>`<li><a href="#/materias/${tema(k).mat}/${k}">${h(t)}</a></li>`).join('')}</ul><p>Aquelas provas tinham raciocínio lógico, que não entrou no edital de 2022. Se a banca mudar, o próximo edital pode trazê-lo de volta. <a href="#/materias/log">Estudar raciocínio lógico</a></p></section>`;
 
 /* Questões */
 let tr=null;
@@ -7298,7 +7788,7 @@ T.questoes=(sub,filtro)=>{
  +`<div class="mats"><a href="#/questoes/treino/mistas"><h3>20 misturadas</h3><small>Todas as matérias, na proporção da prova</small></a><a href="#/questoes/treino/novas"><h3>Só as inéditas</h3><small>${nv?pl(nv,'questão que você não viu','questões que você não viu'):'Você já viu todas'}</small></a><a href="#/questoes/treino/erros"><h3>Caderno de erros</h3><small>${e?pl(e,'questão para refazer','questões para refazer'):'Nenhum erro pendente'}</small></a></div>
  <section class="bloco"><h2>Por matéria</h2>${desempenho().map(({m,n,p})=>`<div class="tarefa"><div><a class="t" href="#/questoes/treino/${m.id}">${h(m.nome)}</a><small>${pl(m.temas.flatMap(t=>t.q).length,'questão','questões')}${n?`, ${num(p)}% de acerto`:''}</small></div></div>`).join('')}</section>
  <p><a href="https://www.concursosfcc.com.br" target="_blank" rel="noopener">Baixar provas anteriores no site da FCC</a></p>`};
-function novoTreino(f){let q;const r=Math.random;if(f==='erros')q=embaralhar(erradas(),r).slice(0,30);else if(f==='mistas')q=embaralhar(montarSimulado('rapido',String(r())),r);else if(f==='novas'){const u=ultimas();q=embaralhar(questoes().filter(x=>!(x.k in u)).map(x=>x.k),r).slice(0,20)}else if(f==='provas')q=embaralhar(deProva(f).map(x=>x.k),r).slice(0,20);else if(PROVAS.some(x=>x[0]===f))q=deProva(f).sort((a,b)=>a.o.n-b.o.n).map(x=>x.k);else if(mat(f))q=embaralhar(mat(f).temas.flatMap(t=>t.q.map(x=>x.k)),r);else q=tema(f)?.q.map(x=>x.k)||[];return{f,ks:q,i:0,esc:null,conf:false,ac:0}}
+function novoTreino(f){let q;const r=Math.random;if(f==='erros')q=embaralhar(erradas(),r).slice(0,30);else if(f==='mistas')q=embaralhar(montarSimulado('rapido',String(r())),r);else if(f==='novas'){const u=ultimas();q=embaralhar(questoes().filter(x=>!(x.k in u)&&x.mat!=='log').map(x=>x.k),r).slice(0,20)}else if(f==='provas')q=embaralhar(deProva(f).map(x=>x.k),r).slice(0,20);else if(PROVAS.some(x=>x[0]===f))q=deProva(f).sort((a,b)=>a.o.n-b.o.n).map(x=>x.k);else if(mat(f))q=embaralhar(mat(f).temas.flatMap(t=>t.q.map(x=>x.k)),r);else q=tema(f)?.q.map(x=>x.k)||[];return{f,ks:q,i:0,esc:null,conf:false,ac:0}}
 function alts(q,esc,conf,acao){return ordemAlts(q).map((o,i)=>{const c=conf?(o===0?' certa':o===esc?' errada':''):o===esc?' sel':'';return `<button class="alt${c}" data-a="${acao}" data-o="${o}"${conf?' disabled':''} aria-pressed="${o===esc}"><b>${'ABCDE'[i]}</b><span>${frase(q.alts[o],false)}</span>${conf&&o===0?'<em>Correta</em>':conf&&o===esc?'<em>Sua resposta</em>':''}</button>`}).join('')}
 function telaTreino(){if(!tr.ks.length)return topo('Nada por aqui','Não há questões nesse filtro agora.','<a class="bt p" href="#/questoes">Voltar</a>');
  if(tr.i>=tr.ks.length)return topo('Treino concluído')+`<section class="bloco"><div class="nota">${tr.ac} de ${tr.ks.length}</div><p>${tr.ac/tr.ks.length>=.6?'Acima do corte de 60%. Continue nesse ritmo.':'Abaixo de 60%. Releia a aula e refaça os erros amanhã.'}</p><div class="linha"><button class="bt p" data-a="denovo">Treinar de novo</button><a class="bt" href="#/questoes/treino/erros">Ver caderno de erros</a><a class="bt" href="#/questoes">Escolher outra</a></div></section>`;
@@ -7338,7 +7828,7 @@ function entregar(auto){const s=st.sim;if(!s)return;const f=s.resp.filter(x=>x==
 const codigo=s=>'PMBA'+btoa(unescape(encodeURIComponent(JSON.stringify({n:st.perfil?.nome||'Amigo',t:s.tipo,s:s.sem,p:s.nota}))));
 function telaResultado(s){const ks=s.ks||montarSimulado(s.tipo,s.sem,true),ap=s.nota>=60;const bl=b=>MATERIAS.filter(m=>m.bloco===b).reduce((a,m)=>{const x=s.mats[m.id]||{ac:0,n:0};return[a[0]+x.ac,a[1]+x.n]},[0,0]),g=bl('geral'),e=bl('especifico');
  return topo('Resultado do simulado',`${br(s.d)}, código ${h(s.sem)}, ${pl(s.min,'minuto','minutos')}.`)+`<section class="bloco"><div class="nota">${num(s.nota,2)}</div><p><span class="selo ${ap?'g':'v'}">${ap?'Acima do corte de 60':'Abaixo do corte de 60'}</span></p><p>${s.ac} acertos em ${s.n}. Gerais: ${g[0]} de ${g[1]}. Específicas: ${e[0]} de ${e[1]}.${ap?'':` Faltaram ${pl(Math.ceil(s.n*.6)-s.ac,'acerto','acertos')}.`}</p><div class="linha"><button class="bt p" data-a="copiar" data-id="${s.id}">Copiar código para o grupo</button><a class="bt" href="#/questoes/treino/erros">Refazer os erros</a></div></section>
- <section class="bloco"><h2>Por matéria</h2>${barras(MATERIAS.map(m=>({m,n:s.mats[m.id]?.n||0,ac:s.mats[m.id]?.ac||0,p:s.mats[m.id]?.n?s.mats[m.id].ac/s.mats[m.id].n*100:null})))}</section>
+ <section class="bloco"><h2>Por matéria</h2>${barras(noEdital().map(m=>({m,n:s.mats[m.id]?.n||0,ac:s.mats[m.id]?.ac||0,p:s.mats[m.id]?.n?s.mats[m.id].ac/s.mats[m.id].n*100:null})))}</section>
  <section class="bloco"><h2>Correção</h2>${ks.map((k,i)=>{const q=questao(k),o=ordemAlts(q),r=s.resp[i];return `<details><summary>${i+1}. ${r===0?'Acertou':r==null?'Em branco':'Errou'} <small>${h(mat(q.mat).nome)}</small></summary>${origem(q)}<p>${frase(q.enun,false)}</p><p>${r!=null&&r!==0?`Você marcou ${'ABCDE'[o.indexOf(r)]}: ${frase(q.alts[r],false)}<br>`:''}<strong>Correta, ${'ABCDE'[o.indexOf(0)]}:</strong> ${frase(q.alts[0],false)}</p><p>${frase(q.exp,false)} <a href="#/materias/${q.mat}/${q.tema}">Ver resumo</a></p></details>`}).join('')}</section>`}
 
 /* Revisão */
@@ -7361,7 +7851,7 @@ function linhaSim(s){const W=estreito()?360:720,H=270,x0=44,w=W-x0-24,y=v=>230-v
 function calor(){const c=22,sem=16,ini=mais(dia(),-(sem-1)*7-((data(dia()).getDay()+6)%7));let o='';for(let s=0;s<sem;s++)for(let d=0;d<7;d++){const x=mais(ini,s*7+d);if(x>dia())continue;const n=st.ativ[x]||0;o+=`<rect class="c${n?n<5?1:n<15?2:n<30?3:4:0}" x="${44+s*c}" y="${d*c+4}" width="${c-3}" height="${c-3}" rx="3" data-d="${br(x)}: ${pl(n,'atividade','atividades')}"/>`}
  return `<svg class="graf" viewBox="0 0 ${50+sem*c} ${7*c+8}" style="max-width:560px" role="img" aria-label="Dias de estudo nas últimas 16 semanas">${['Seg','','Qua','','Sex','','Dom'].map((n,i)=>`<text x="0" y="${i*c+19}">${n}</text>`).join('')}${o}</svg><p style="margin:10px 0 0"><small>Quanto mais forte a cor, mais questões, temas e revisões no dia.</small></p>`}
 T.desempenho=()=>{const d=desempenho(),pr=projecao(),s=st.sims.filter(x=>x.tipo==='completo'),tot=st.resp.length,ac=st.resp.filter(r=>r.ok).length;
- const fr=d.filter(x=>x.n>=5).map(x=>({...x,perda:(100-x.p)/100*x.m.peso*1.25})).sort((a,b)=>b.perda-a.perda).slice(0,3);
+ const fr=d.filter(x=>x.n>=5&&x.m.peso).map(x=>({...x,perda:(100-x.p)/100*x.m.peso*1.25})).sort((a,b)=>b.perda-a.perda).slice(0,3);
  const pt=temas().map(t=>{const r=st.resp.filter(x=>x.k.startsWith(t.k+'-'));return{t,n:r.length,p:r.length?r.filter(x=>x.ok).length/r.length*100:0}}).filter(x=>x.n>=2&&x.p<60).sort((a,b)=>a.p-b.p).slice(0,8);
  return topo('Desempenho','Onde você está e onde cada hora de estudo rende mais pontos.')
  +`<div class="faixa"><div><b>${pr.nota==null?'Sem dados':num(pr.nota,1)}</b><span>${pr.nota==null?'responda 5 questões por matéria':`nota estimada, sobre ${pr.peso} das 80 questões`}</span></div><div><b>${tot?num(ac/tot*100)+'%':'–'}</b><span>acerto geral</span></div><div><b>${num(tot)}</b><span>respostas</span></div><div><b>${num(Object.values(st.foco).reduce((a,b)=>a+b,0)/60,1)} h</b><span>de foco cronometrado</span></div></div>
@@ -7393,11 +7883,11 @@ T.taf=()=>topo('Teste físico','Comece junto com os livros: condicionamento leva
  <section class="bloco"><h2>Histórico</h2>${st.taf.length?`<table><tbody>${[...st.taf].reverse().slice(0,30).map(x=>`<tr><td>${br(x.d)}</td><td>${h(x.p)}</td><td class="n">${num(x.v,2)}</td></tr>`).join('')}</tbody></table>`:'<p class="vazio">Nenhum resultado registrado.</p>'}</section>`;
 
 /* Edital */
-T.edital=()=>{const nl=temas().filter(t=>st.temas[t.k]?.lido).length;return topo('Edital','Base: SAEB/05/2022, Fundação Carlos Chagas, prova em 22/01/2023. É o último edital de Soldado.','','aereo')
+T.edital=()=>{const nl=temasEd().filter(t=>st.temas[t.k]?.lido).length;return topo('Edital','Base: SAEB/05/2022, Fundação Carlos Chagas, prova em 22/01/2023. É o último edital de Soldado.','','aereo')
  +`<section class="bloco"><h2>Próximo concurso</h2><p>Estão autorizadas <strong>2.700 vagas</strong>, sendo 2.500 de Soldado e 200 de Oficial. As notícias falam em edital <strong>até fevereiro de 2027</strong>. A banca ainda não foi definida e pode não ser a FCC.</p><p><small>Situação em 27/12/2026, segundo Gran e Estratégia Concursos. Confirme no Diário Oficial da Bahia.</small></p></section>
- <div class="iguais"><section class="bloco"><h2>Como foi a prova</h2><ul><li>80 questões, cinco alternativas, 1,25 ponto cada.</li><li>Corte: 60 pontos, ou 48 acertos, somando tudo.</li><li>Redação no mesmo dia: 20 a 30 linhas, mínimo de 60.</li><li>4h30 para tudo.</li></ul></section><section class="bloco"><h2>Requisitos de ingresso</h2><ul><li>18 a 30 anos.</li><li>Ensino médio completo.</li><li>Altura mínima: 1,60 m para homens e 1,55 m para mulheres.</li><li>CNH categoria B válida.</li><li>Quitação eleitoral e militar, idoneidade e aptidão física e mental.</li></ul></section></div>
+ <div class="iguais"><section class="bloco"><h2>Como foi a prova</h2><ul><li>80 questões, cinco alternativas, 1,25 ponto cada.</li><li>Corte: 60 pontos, ou 48 acertos, somando tudo.</li><li>Redação no mesmo dia: 20 a 30 linhas, mínimo de 60.</li><li>4h30 para tudo.</li></ul></section><section class="bloco"><h2>Requisitos de ingresso</h2><ul><li>Idade: 18 a 30 anos no edital de 2022. Desde 23/12/2026, lei federal fixa o máximo em <strong>35 anos</strong> na data do edital.</li><li>Ensino médio completo.</li><li>Altura mínima: 1,60 m para homens e 1,55 m para mulheres.</li><li>CNH categoria B válida.</li><li>Quitação eleitoral e militar, idoneidade e aptidão física e mental.</li></ul></section></div>
  <section class="bloco"><h2>O que mudou na lei desde o último edital</h2><p>Apostilas antigas costumam errar aqui.</p><div class="rol"><table><thead><tr><th>Data</th><th>Norma</th><th>O que muda</th></tr></thead><tbody>${MUDANCAS.map(m=>`<tr><td style="white-space:nowrap">${h(m[0])}</td><td><a href="#/materias/${m[3].split('-')[0]}/${m[3]}">${h(m[1])}</a></td><td>${h(m[2])}</td></tr>`).join('')}</tbody></table></div></section>
- <section class="bloco"><h2>Conteúdo programático <small>${nl} de ${temas().length} estudados</small></h2>${MATERIAS.map(m=>`<details><summary>${h(m.nome)} <small>${m.peso} questões, ${m.temas.filter(t=>st.temas[t.k]?.lido).length} de ${m.temas.length}</small></summary>${m.temas.map(t=>tarTema(t.k)).join('')}</details>`).join('')}</section>
+ <section class="bloco"><h2>Conteúdo programático <small>${nl} de ${temasEd().length} estudados</small></h2>${noEdital().map(m=>`<details><summary>${h(m.nome)} <small>${m.peso} questões, ${m.temas.filter(t=>st.temas[t.k]?.lido).length} de ${m.temas.length}</small></summary>${m.temas.map(t=>tarTema(t.k)).join('')}</details>`).join('')}</section>
  <section class="bloco"><h2>Fontes oficiais e links</h2><ul>${FONTES.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${h(f[0])}</a></li>`).join('')}</ul></section>`};
 
 T.ajustes=()=>topo('Ajustes','Tudo fica salvo só neste aparelho e neste navegador.')+formPerfil(st.perfil||{})
