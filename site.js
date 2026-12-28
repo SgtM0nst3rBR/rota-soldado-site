@@ -6500,263 +6500,263 @@ const REPETE=[["Declaração Universal dos Direitos Humanos", "dh-0"], ["Pacto d
 
 ;
 // Videoaulas públicas do YouTube, conferidas em 27/12/2026: [id, assunto, canal, minutos, ano, aviso?]
+// Regra do dono do site: sempre aulas para a PMBA. Exceção só quando não existe, com aviso começando por "Aula geral".
 const VIDEOS={
 "port-0":[
- ["22iA3PPjr7c", "Interpretação de textos para concurso", "Prof. Álvaro Ferreira", 46, 2023],
- ["XsN0e_xPyNI", "Compreensão e interpretação: revisão", "Professor Noslen", 33, 2020]],
+ ["1ZslZXgOGkA", "Interpretação e compreensão de texto", "Sérgio Lima", 27, 2020],
+ ["Dp0sIzZi86M", "Maratona de questões da FCC", "Gramatique com PEDRO LIMA!", 31, 2025]],
 "port-1":[
- ["h0CKy8IFxh4", "Tipos de textos em concurso", "Prof. Álvaro Ferreira", 69, 2024],
- ["51Vj6uzsdaA", "Tipos e gêneros textuais", "Professor Noslen", 35, 2020]],
+ ["PKo-FIk74IE", "Tipologia textual", "Monster Concursos", 42, 2024]],
 "port-2":[
- ["yMzzVuPIt0Q", "Ortografia oficial", "Professor Noslen", 13, 2024],
- ["JP3kSoWPn3E", "Uso dos porquês", "Prof. Álvaro Ferreira", 23, 2023]],
+ ["4y1MvxJskbA", "Ortografia", "Monster Concursos", 38, 2022]],
 "port-3":[
- ["nWQVPQmxWTk", "Acentuação: oxítonas, paroxítonas e proparoxítonas", "Prof. Álvaro Ferreira", 40, 2023],
- ["Ytw1SjnqEJ8", "Acentuação em 12 minutos", "Português sem Enrolação - Professora Lis", 12, 2023]],
+ ["2ZORKHLr_80", "Acentuação gráfica, parte 1", "Lac Concursos - Principal", 63, 2019],
+ ["Z9bW481k1xk", "Maratona Bahia: acentuação", "VALE CONCURSOS", 29, 2022]],
 "port-4":[
- ["ltrzPijgKi4", "As classes de palavras", "Prof. Álvaro Ferreira", 63, 2023],
- ["6NmZ2B9F5ZA", "Voz ativa, passiva e reflexiva", "Português com Letícia", 14, 2018]],
+ ["9Zeo19bDg8I", "Classes de palavras", "ROTA POLICIAL CONCURSOS", 27, 2025],
+ ["gzjU-082hys", "Colocação pronominal", "Monster Concursos", 56, 2021],
+ ["GtSVtoqY-O8", "Vozes verbais", "Lac Concursos - Principal", 63, 2019]],
 "port-5":[
- ["5uMooAjtVis", "Crase: as seis regras mais cobradas", "Prof. Álvaro Ferreira", 36, 2023],
- ["bOwq8PFHuKU", "Crase: aula completa", "Português com Letícia", 26, 2018]],
+ ["bfOyWHNgs9w", "Crase: introdução e conceito", "Monster Concursos", 43, 2022],
+ ["hTYXywYOyyI", "Crase com o Prof. Robson", "Monster Concursos", 30, 2021]],
 "port-6":[
- ["WZwRBcuf4hQ", "Sintaxe desde o começo", "Prof. Álvaro Ferreira", 129, 2024],
- ["zRYeauBptu4", "Orações coordenadas e subordinadas", "Prof. Álvaro Ferreira", 80, 2024]],
+ ["P7bFRfTAwnc", "Sintaxe", "Monster Concursos", 37, 2025],
+ ["2XD5MGguW3Y", "Período simples e composto", "Monster Concursos", 37, 2025],
+ ["BPORXpVoBdI", "Orações coordenadas e subordinadas", "Professor Nascimento | Concurso Público", 32, 2026]],
 "port-7":[
- ["-uUtlvKifiY", "Uso da vírgula", "Professor Noslen", 24, 2020],
- ["G8Stjzy-87k", "Pontuação completa", "Prof. Álvaro Ferreira", 119, 2025]],
+ ["4pPD1JSKzzQ", "Pontuação, parte 1", "Lac Concursos - Principal", 47, 2019],
+ ["8hQmvpmAEJk", "Uso da vírgula", "PCN - Português com o Novinho", 12, 2022]],
 "port-8":[
- ["IjVd1jviQrA", "Concordância verbal e nominal", "Professora Pamba", 61, 2024],
- ["jdqhnVUvqOc", "Concordância verbal com questões", "Prof. Álvaro Ferreira", 50, 2023]],
+ ["n7EBbiAXLfo", "Concordância verbal", "Lac Concursos - Principal", 66, 2019],
+ ["S8QI1wPiF-c", "Concordância nominal", "Lac Concursos - Principal", 61, 2019]],
 "port-9":[
- ["1IRO-p95oo0", "Regência com exemplos e questões", "Prof. Álvaro Ferreira", 44, 2023],
- ["hA4ip53JcK8", "Regência verbal e nominal: resumo", "Professora Pamba", 15, 2019]],
+ ["uCP9yVx_vyI", "Sintaxe de regência", "Manual do Mike", 63, 2026]],
 "port-10":[
- ["ioV6UHngoBU", "Homônimos e parônimos", "Português com Letícia", 18, 2020],
- ["3RjnMSS40LU", "Sinônimos, antônimos, homônimos e parônimos", "Toda Matéria", 5, 2025]],
+ ["SeyMggmnEGY", "Significação contextual de palavras", "Lac Concursos - Principal", 24, 2019],
+ ["wdeq-wgcoyY", "Conotação e denotação", "Lac Concursos - Principal", 27, 2019]],
 "mat-0":[
- ["s5Xv1SIQnQE", "Conjuntos numéricos", "Dicasdemat Sandro Curió", 12, 2023],
- ["AAXPJpfRwxw", "Números complexos", "Dicasdemat Sandro Curió", 15, 2020]],
+ ["E31POiYc22M", "Teoria dos conjuntos", "Matemática Pra Passar", 25, 2019],
+ ["PD8pBrteWOo", "Conjuntos numéricos", "Exatas Policiais", 12, 2025],
+ ["gTmH-c4jCR4", "Números complexos", "Kumu", 19, 2026]],
 "mat-1":[
- ["BWwQa8c22Pw", "Progressão aritmética", "Dicasdemat Sandro Curió", 16, 2025],
- ["haKrC4quHj8", "Progressão geométrica", "Dicasdemat Sandro Curió", 21, 2024]],
+ ["VREQzpG7gnA", "Progressão aritmética", "Monster Concursos", 41, 2023],
+ ["hR_kHw0i03w", "PA e PG, aula 1", "Professor Jussilvio Pena", 22, 2020],
+ ["hw58hrFfO3U", "Sequências", "Lac Concursos - Principal", 99, 2019]],
 "mat-2":[
- ["IxFblgd8Atc", "Equação do 1º grau para concurso", "Felippe Loureiro", 31, 2023],
- ["DINAMFileSE", "Problemas com equação do 1º grau", "Gis com Giz", 28, 2021],
- ["m7NkgUPh-_E", "Polinômios", "Professor Heraldo - Matemática", 60, 2022]],
+ ["Q6O_To2j3Rs", "Equação do 1º grau", "RUMO | Concursos Públicos", 30, 2026],
+ ["hhMKzmsaj5E", "Sistema de equações", "Exatas Policiais", 20, 2025],
+ ["PrKv1GXS07s", "Polinômios", "Kumu", 19, 2026]],
 "mat-3":[
- ["4q2N2HzSivA", "Função do 1º grau", "Dicasdemat Sandro Curió", 9, 2024],
- ["gMGz-dB9few", "Função exponencial", "Dicasdemat Sandro Curió", 22, 2020],
- ["oza6zrCMOPM", "Função logarítmica", "Dicasdemat Sandro Curió", 10, 2024]],
+ ["M-QGn0BVajg", "Questão de função do 1º grau", "Exatas pra Gabaritar", 6, 2022],
+ ["0xOYS5KRafc", "Exponencial e logaritmo", "Kumu", 19, 2026]],
 "mat-4":[
- ["HNpSOOhtqkA", "Matrizes", "Dicasdemat Sandro Curió", 11, 2022],
- ["iXUGadXsBd0", "Determinantes", "Dicasdemat Sandro Curió", 17, 2019],
- ["hP59QyuhTbc", "Sistemas 3 x 3 por escalonamento", "Dicasdemat Sandro Curió", 8, 2019]],
+ ["pxUwY9O7y30", "Determinantes", "Monster Concursos", 31, 2022],
+ ["CdZbxFv20iw", "Matrizes e determinantes", "Professor Jussilvio Pena", 18, 2022],
+ ["KVRsdW-bXDA", "Sistemas lineares", "Tribo Concursos", 57, 2022]],
 "mat-5":[
- ["_8mZOSXCRp8", "Permutação, arranjo e combinação", "Dicasdemat Sandro Curió", 28, 2024],
- ["KvViLWW5_sg", "Binômio de Newton", "Dicasdemat Sandro Curió", 14, 2020]],
+ ["viMwytaYBZw", "Arranjos, permutações e combinações", "Monster Concursos", 51, 2022],
+ ["uj6nxJgstNo", "Análise combinatória, aula 1 de 12", "Professor Jussilvio Pena", 8, 2022]],
 "mat-6":[
- ["AZH67sWDW5w", "Probabilidade desde o começo", "Gis com Giz", 23, 2020],
- ["iNCkGogNtKI", "Probabilidade em 13 minutos", "Dicasdemat Sandro Curió", 13, 2020]],
+ ["AhrNIJNV24I", "Probabilidade", "Monster Concursos", 40, 2023],
+ ["SblaSnMYjfs", "Probabilidade, aula 1 de 6", "Professor Jussilvio Pena", 15, 2022]],
 "mat-7":[
- ["th5k6bzSDTA", "Áreas das figuras planas", "Dicasdemat Sandro Curió", 21, 2020],
- ["RGlCdaZJrI4", "Volumes: prisma, cubo, pirâmide e cilindro", "Gis com Giz", 23, 2025]],
+ ["6uoQ5e61HHs", "Geometria plana", "Monster Concursos", 34, 2023],
+ ["fmu1T19-N9Q", "Questão de geometria espacial", "ROTA POLICIAL CONCURSOS", 10, 2025]],
 "mat-8":[
- ["lHqTFWNBtmQ", "Geometria analítica", "Dicasdemat Sandro Curió", 19, 2024],
- ["ItWiSvXxsww", "Equação da circunferência", "Dicasdemat Sandro Curió", 10, 2019]],
+ ["ShnFgSPIm0s", "Geometria analítica", "Tribo Concursos", 45, 2022],
+ ["pmYEhWHQ-n4", "Distância, reta e circunferência", "Kumu", 19, 2026]],
 "mat-9":[
- ["D-E_A04ReTE", "Seno, cosseno e tangente", "Gis com Giz", 29, 2021],
- ["C7NrVLmEYcs", "Triângulo retângulo em 13 minutos", "Dicasdemat Sandro Curió", 13, 2024]],
+ ["rSgMvfI4bY4", "Razões trigonométricas", "Monster Concursos", 52, 2024],
+ ["Tk_wj72CMN0", "Questão 16 da prova de 2023", "Experiência Filomata", 12, 2025]],
 "his-0":[
- ["SAQE_vTJXmU", "Período pré-colonial", "Me Explica Essa História", 15, 2020],
- ["amV13tcqti8", "A chegada dos portugueses", "Débora Aladim", 36, 2019]],
+ ["IClNTyStNj4", "O \"Descobrimento\" do Brasil", "Prof Luiz Fernando", 25, 2022],
+ ["oJU-C2RPcqQ", "Brasil pré-colonial", "Historiografando", 18, 2019]],
 "his-1":[
- ["vOQf4k5-T98", "Capitanias e Governo-Geral", "Parabólica", 30, 2017],
- ["xZoQM6fpW80", "Capitanias e Governo-Geral: resumo", "Curso Enem Gratuito", 11, 2020]],
+ ["RqAEQST5APU", "Brasil Colônia", "Monster Concursos", 46, 2022],
+ ["uBeb6UIWpzs", "Capitanias hereditárias e questões", "Prof Luiz Fernando", 21, 2024],
+ ["OnxhouD8ERk", "Organização político-administrativa", "Prof Luiz Fernando", 46, 2022]],
 "his-2":[
- ["tHFfCDiV6Zg", "Açúcar, escambo e economia colonial", "Débora Aladim", 34, 2019],
- ["RSZyPBpyPe4", "Economia colonial", "SOS História l SOS TV - Prof. Pedro Riccioppo", 23, 2020]],
+ ["vVwNrfpaXL8", "Extrativismo, mineração e pecuária", "Prof Luiz Fernando", 40, 2022],
+ ["Cespdqww_-k", "Economia e sociedade mineradora", "Monster Concursos", 58, 2021]],
 "his-3":[
- ["JY2De5SLvIk", "A escravidão no Brasil", "Vogalizando a História", 15, 2020],
- ["nIPOTa9m2qQ", "Expansão territorial", "Brasil Escola Oficial", 9, 2019]],
+ ["AO0s_NmKgHc", "Escravidão", "Prof Luiz Fernando", 46, 2022],
+ ["EqTrZMvi5EY", "Expansão territorial", "Prof Luiz Fernando", 36, 2022]],
 "his-4":[
- ["3zj6BDybg1I", "Da vinda da Corte à Independência", "Débora Aladim", 44, 2026],
- ["-dDwqbjeQjI", "Independência do Brasil para a PMBA", "Prof Luiz Fernando", 56, 2022]],
+ ["-dDwqbjeQjI", "Independência do Brasil", "Prof Luiz Fernando", 56, 2022],
+ ["NNg9LGo-2Uk", "Período Joanino", "Monster Concursos", 55, 2024]],
 "his-5":[
- ["TzwFrYCd-6M", "Primeiro Reinado", "Débora Aladim", 28, 2019],
- ["duIKGxBfB4U", "Período Regencial", "Débora Aladim", 21, 2019],
- ["2skEPARnorI", "Segundo Reinado", "Débora Aladim", 46, 2019]],
+ ["8X9QUidtYQo", "Primeiro Reinado", "Monster Concursos", 54, 2021],
+ ["OBUS6KmNFM0", "Período Regencial e Malês", "Prof Luiz Fernando", 52, 2022],
+ ["hQdsVo9L-Ig", "Segundo Reinado", "Isaquel Silva / Plataforma EP", 28, 2019]],
 "his-6":[
- ["8PAMZzDvN1A", "República Velha", "Parabólica", 40, 2017],
- ["Vw4HGHDWMjs", "República Velha: resumo desenhado", "Descomplica", 13, 2018]],
+ ["l0yjEY1IiFg", "Primeira República", "Monster Concursos", 56, 2022],
+ ["T98cLD8a7gw", "Primeira República, outra aula", "Monster Concursos", 58, 2022]],
 "his-7":[
- ["Cs4gmAGm9c0", "Revolução de 1930 e Era Vargas para a PMBA", "Prof Luiz Fernando", 63, 2022],
- ["jQU6Ojetq8M", "Era Vargas completa", "Débora Aladim", 58, 2020]],
+ ["Cs4gmAGm9c0", "Revolução de 1930 e Era Vargas", "Prof Luiz Fernando", 63, 2022],
+ ["gJ2G77rDtGo", "1930 e Era Vargas, aula do Lac", "Lac Concursos - Principal", 57, 2019]],
 "his-8":[
- ["iSn1tCsno-k", "Ditadura militar", "Me Explica Essa História", 27, 2021],
- ["ksyBneLcPe8", "Nova República", "Parabólica", 58, 2017, "Vídeo antigo: complete com a tabela de presidentes da aula."]],
+ ["3wKcLHu8Dtg", "Presidentes de 1964 à atualidade", "Prof Luiz Fernando", 43, 2022, "Complete com a tabela de presidentes da aula escrita."],
+ ["vQHsU1nSTq8", "Presidentes de 1964 à atualidade, aula longa", "Isaquel Silva / Plataforma EP", 86, 2020, "Complete com a tabela de presidentes da aula escrita."]],
 "his-9":[
- ["FTa4oI24WyE", "2 de Julho: como foi a guerra", "Minuto Épico", 12, 2021],
- ["mTdE4vziBA4", "Independência da Bahia para a PMBA", "Lac Concursos - Principal", 46, 2019],
- ["tcVEHQSEN3E", "História da Bahia para a PMBA", "Geografia 2.0 I Prof. Thiago Araújo", 37, 2025]],
+ ["mTdE4vziBA4", "Independência da Bahia", "Lac Concursos - Principal", 46, 2019],
+ ["tcVEHQSEN3E", "História da Bahia", "Geografia 2.0 I Prof. Thiago Araújo", 37, 2025],
+ ["HxONSkoVoms", "A Independência da Bahia em 10 minutos", "SOS História l SOS TV - Prof. Pedro Riccioppo", 10, 2026]],
 "his-10":[
- ["ppa2STsRcuc", "Conjuração Baiana para a PMBA", "Lac Concursos - Principal", 40, 2019],
- ["YoW2zbN-Vww", "Revoltas na Bahia para a PMBA", "Super História | Prof. Luiz Gabriel", 23, 2026],
- ["FWx4FWoUSyU", "Guerra de Canudos", "Vogalizando a História", 9, 2020]],
+ ["ppa2STsRcuc", "Conjuração Baiana", "Lac Concursos - Principal", 40, 2019],
+ ["Y-wbrb1TeIk", "Revolta dos Malês", "Lac Concursos - Principal", 36, 2019],
+ ["kwQvT1J_DIo", "Sabinada", "Lac Concursos - Principal", 36, 2019],
+ ["x6r9FyQ-vWQ", "Canudos", "Lac Concursos - Principal", 48, 2019]],
 "geo-0":[
- ["E3lOxx6e_D8", "Relevo do Brasil", "Professor Ricardo Marcílio", 42, 2020],
- ["LsUU077lg-Y", "Relevo brasileiro para a PMBA", "GIGANTES | Concursos & Vestibulares", 20, 2023]],
+ ["achgFeFpSFs", "Relevo brasileiro", "Monster Concursos", 38, 2023],
+ ["LsUU077lg-Y", "Relevo brasileiro, aula 1", "GIGANTES | Concursos & Vestibulares", 20, 2023]],
 "geo-1":[
- ["g-DEwpP2xuM", "Urbanização brasileira", "Geobrasil", 16, 2019],
- ["0K3t7Kfo7RY", "População e demografia", "Professor Ricardo Marcílio", 48, 2020, "Os números são anteriores ao Censo 2022. Use os da aula."]],
+ ["onhVHsIAkAc", "Urbanização", "Monster Concursos", 23, 2023],
+ ["MwiJKBZscuQ", "Urbanização brasileira, parte 1", "Geografia 2.0 I Prof. Thiago Araújo", 56, 2025]],
 "geo-2":[
- ["6FFjh9O0KXc", "Matriz energética do Brasil", "Professor Ricardo Marcílio", 72, 2020, "Percentuais antigos. A ordem das fontes está atualizada na aula."],
- ["Y8SEgIzVxKY", "Fontes de energia para a PMBA", "Geografia 2.0 I Prof. Thiago Araújo", 12, 2019, "Percentuais antigos. A ordem das fontes está atualizada na aula."]],
+ ["Y8SEgIzVxKY", "Fontes de energia da matriz brasileira", "Geografia 2.0 I Prof. Thiago Araújo", 12, 2019, "Percentuais antigos. Os atuais estão na aula escrita."],
+ ["uwgCzMaL0NA", "Matriz energética brasileira", "Loja do Concurseiro", 33, 2019, "Percentuais antigos. Os atuais estão na aula escrita."]],
 "geo-3":[
- ["eEPabXAVzNA", "Biomas brasileiros", "Toda Matéria", 12, 2020],
- ["csXmO7cRG7k", "Ilha de calor, chuva ácida e inversão térmica", "Quadro Livre", 12, 2020]],
+ ["VPUuM0KI5h0", "Problemas ambientais", "Monster Concursos", 54, 2019],
+ ["8YbC0vfpp6A", "Problemas ambientais e consequências", "Geografia 2.0 I Prof. Thiago Araújo", 20, 2019]],
 "geo-4":[
- ["bEQz0HijQpA", "Clima do Brasil", "Professor Ricardo Marcílio", 54, 2020],
- ["a_0hedXHRB4", "Massas de ar no Brasil", "Geobrasil", 14, 2021],
- ["vd_t6JUnLgs", "Efeito estufa e aquecimento global", "Café com química - Prof Michel", 17, 2018]],
+ ["vhpauQlsaM4", "Clima", "Monster Concursos", 50, 2024],
+ ["JmarDUZwMME", "Clima, aula do Lac", "Lac Concursos - Principal", 51, 2019]],
 "geo-5":[
- ["Bq4--aIrTQ8", "Geografia da Bahia para a PMBA", "Lac Concursos - Principal", 56, 2019, "Aula de 2019: confira os números na aula escrita."]],
+ ["ggfJo3hXTdA", "Geografia humana da Bahia", "Monster Concursos", 51, 2024],
+ ["RiTCPcEyud0", "Aspectos físicos da Bahia", "Loja do Concurseiro", 20, 2019],
+ ["Bq4--aIrTQ8", "Geografia da Bahia", "Lac Concursos - Principal", 56, 2019, "Aula de 2019: confira os números na aula escrita."]],
 "atu-0":[
- ["QGvwWyP1S4o", "Globalização", "Professor Ricardo Marcílio", 25, 2020],
- ["S78dOjqA9zQ", "Blocos econômicos", "Professor Ferretto | ENEM e Vestibulares", 17, 2026]],
+ ["yWDnbeA_AVU", "Globalização no estilo da FCC", "Geografia 2.0 I Prof. Thiago Araújo", 32, 2022],
+ ["mkMmEMCrk-Q", "Dica: globalização", "Loja do Concurseiro", 25, 2019]],
 "atu-1":[
- ["4vji3JUEg84", "Multiculturalismo", "Brasil Escola Oficial", 13, 2020],
- ["XLwt_gYnPXQ", "Diversidade cultural brasileira", "Prof. JeanGrafia | GabaritaGeo |", 14, 2021]],
+ ["yY04hpr8aW4", "Multiculturalismo", "Geografia 2.0 I Prof. Thiago Araújo", 37, 2022],
+ ["oryf7ar1lhc", "Diversidade e pluralidade", "Geografia 2.0 I Prof. Thiago Araújo", 48, 2022]],
 "atu-2":[
- ["sno1APgwBls", "O impacto das tecnologias digitais na sociedade", "Português com Letícia", 23, 2026]],
+ ["057eBUyCoJU", "Tecnologias de informação e comunicação", "Loja do Concurseiro", 20, 2019]],
 "atu-3":[
- ["7XV-KVsY2V4", "Giro da semana: 13 a 19 de dezembro de 2026", "Prof. Márcio Gomes | Atualidades e Geografia", 29, 2026],
- ["00xxrdF9ZuM", "Atualidades de novembro de 2026", "Gran Cursos Online", 93, 2026],
- ["53x0wLQipUE", "Retrospectiva 2026", "Aprova Total", 69, 2026]],
+ ["7XV-KVsY2V4", "Giro da semana: 13 a 19 de dezembro de 2026", "Prof. Márcio Gomes | Atualidades e Geografia", 29, 2026, "Aula geral: notícias recentes valem para qualquer concurso."],
+ ["00xxrdF9ZuM", "Atualidades de novembro de 2026", "Gran Cursos Online", 93, 2026, "Aula geral: notícias recentes valem para qualquer concurso."]],
 "inf-0":[
- ["hB73XLR24dQ", "Word 365 para concursos", "Prof. Alan Souza", 29, 2026],
- ["W3ChDnlRioM", "LibreOffice Writer", "Focus Concursos", 30, 2020]],
+ ["0yaQxFcQnDI", "Microsoft Office", "Monster Concursos", 64, 2021],
+ ["sXmWYC45FF4", "Word, parte 1", "Lac Concursos - Principal", 53, 2019],
+ ["VJ5DUwy6Rg4", "LibreOffice Writer, parte 1", "Lac Concursos - Principal", 36, 2019]],
 "inf-1":[
- ["xX0GgDxsnb0", "Excel para concursos", "Professor Danilo Vilanova | Informática Concursos", 75, 2023],
- ["afVwa_4uIzA", "LibreOffice Calc", "Ideal Cursos Online", 22, 2021]],
+ ["J-6fe2kWFY8", "Excel 2016, parte 1", "Lac Concursos - Principal", 38, 2019],
+ ["p3I5meLZNzo", "LibreOffice Calc, parte 1", "Lac Concursos - Principal", 58, 2019]],
 "inf-2":[
- ["xZEErf8uvCc", "PowerPoint para concursos", "Prof. Marcelo Narciso", 17, 2026],
- ["rh8nfTk3oDI", "PowerPoint: aula e questões", "Professor Danilo Vilanova | Informática Concursos", 79, 2026]],
+ ["9Bz2wN5tWzc", "Segredos do PowerPoint", "Tribo Concursos", 66, 2022],
+ ["egEDx7BYNOs", "LibreOffice Impress", "Lac Concursos - Principal", 27, 2019]],
 "inf-3":[
- ["SdgTMUWRuO0", "Windows", "Prof. Marcelo Narciso", 47, 2024],
- ["fplzqoPmSGM", "Linux", "Estude Info", 32, 2023]],
+ ["vTGLEzHqfyc", "Windows", "Vai Estudar Jorge - Prof. Informática e Mentor", 70, 2025],
+ ["qcAUnosurr4", "Windows 10, parte 1", "Lac Concursos - Principal", 44, 2019],
+ ["8mph5LYRC5Y", "Linux", "Lac Concursos - Principal", 23, 2019]],
 "inf-4":[
- ["yZiuIccGXP0", "Organização de arquivos e pastas", "Prof. Alan Souza", 23, 2026],
- ["pMIKDqqAHS8", "Explorador: atalhos e questões", "Prof. Marcel Rios | Informática", 18, 2024]],
+ ["raN-NnfOh0Y", "Gerenciamento de informação, parte 1", "Lac Concursos - Principal", 47, 2019],
+ ["w5aECFTrBfs", "Windows, aula do curso para a PMBA", "Tribo Concursos", 76, 2022]],
 "inf-5":[
- ["X2wgk02Bqt0", "Segurança da informação", "Professor Danilo Vilanova | Informática Concursos", 29, 2023],
- ["2hRyJ7mM5Ps", "Vírus, worms e outros malwares", "Professor Danilo Vilanova | Informática Concursos", 35, 2023],
- ["A9P2WusFQU0", "Internet, intranet e extranet", "Dicionário de Informática", 12, 2020]],
+ ["w7iue5xnVg0", "Internet e intranet", "Lac Concursos - Principal", 51, 2019],
+ ["X2wgk02Bqt0", "Segurança da informação", "Professor Danilo Vilanova | Informática Concursos", 29, 2023, "Aula geral: ainda não há aqui uma feita para a PMBA sobre este assunto."]],
 "inf-6":[
- ["3Kr3GLDpYwY", "Correio eletrônico", "Professor Danilo Vilanova | Informática Concursos", 55, 2025],
- ["kqJVAI-hq5s", "Computação em nuvem", "Prof. Marcel Rios | Informática", 18, 2023]],
+ ["7TZKH0L2tQY", "Correio eletrônico", "Monster Concursos", 62, 2021],
+ ["_uKqxey69xg", "Computação em nuvem", "Monster Concursos", 35, 2022]],
 "con-0":[
- ["dHTXl5s239M", "Princípios fundamentais, arts. 1º a 4º", "Me Julga - Cíntia Brunelli", 27, 2026],
- ["Vvs6d22g4eM", "Arts. 1º ao 4º comentados", "Evaldo Rodrigues", 35, 2025]],
+ ["3CQD2pqUQIY", "Princípios fundamentais", "RUMO | Concursos Públicos", 67, 2026]],
 "con-1":[
- ["gSEVWON3QdY", "O art. 5º mapeado", "Focus Concursos", 115, 2023],
- ["IXnYHAicgf0", "Nacionalidade", "Me Julga - Cíntia Brunelli", 17, 2023],
- ["f164jXrkT7o", "Direitos políticos", "Me Julga - Cíntia Brunelli", 16, 2023]],
+ ["KBAZY54CTQM", "Direitos individuais e coletivos", "Monster Concursos", 37, 2020],
+ ["2fD3XF0RTX0", "Direitos políticos e nacionalidade", "Monster Concursos", 128, 2017],
+ ["DpyjOJPJO8Q", "Garantias constitucionais", "VALE CONCURSOS", 32, 2022]],
 "con-2":[
- ["pg9SorCGwGI", "Organização do Estado", "Adriane Fauth", 26, 2025],
- ["23KmTd_jMsk", "Competências constitucionais", "Adriane Fauth", 31, 2025]],
+ ["uq7JwPRxApk", "Organização político-administrativa", "Monster Concursos", 57, 2021],
+ ["olsrrX0I0BQ", "Organização do Estado", "AlfaCon", 52, 2025]],
 "con-3":[
- ["FaZEZV4qYXU", "Administração Pública, arts. 37 a 41", "Evaldo Rodrigues", 45, 2025],
- ["b2g3hb8cs_U", "Militares dos Estados", "TecConcursos", 15, 2020]],
+ ["f6kgxq7nkJs", "Administração Pública", "VALE CONCURSOS", 31, 2022],
+ ["xLFCcQtErMY", "Militares dos Estados, art. 42", "Lac Concursos - Principal", 23, 2022]],
 "con-4":[
- ["z9b4hQUK6IU", "Art. 144 com a EC 142/2026", "Constitucional Sem Complicação", 59, 2026],
- ["8VMIcmuhr3g", "Questões sobre o novo art. 144", "Constitucional Sem Complicação", 30, 2026]],
+ ["rLBAmS30W_M", "Segurança Pública", "VALE CONCURSOS", 31, 2022, "Gravado antes da EC 142/2026, que mudou o art. 144. Confira o que mudou na aula escrita."],
+ ["O6Jc_RNqv0Y", "Segurança Pública, aula do Lac", "Lac Concursos - Principal", 22, 2022, "Gravado antes da EC 142/2026, que mudou o art. 144. Confira o que mudou na aula escrita."]],
 "con-5":[
- ["0rbFNRMgqw0", "Constituição da Bahia: tópicos para a PMBA", "Monster Concursos", 55, 2022],
- ["vNlqloHaRXY", "Constituição da Bahia", "VALE CONCURSOS", 33, 2022]],
+ ["0rbFNRMgqw0", "Constituição da Bahia: tópicos fundamentais", "Monster Concursos", 55, 2022],
+ ["vNlqloHaRXY", "Constituição da Bahia", "VALE CONCURSOS", 33, 2022],
+ ["1p1zhMNd4Fo", "Servidores públicos militares, arts. 46 a 49", "Lac Concursos - Principal", 29, 2019]],
 "dh-0":[
- ["6GSRf9AIqig", "A Declaração Universal em 30 minutos", "Ricardo Torques", 28, 2025],
- ["lr2efkfVG2Q", "Declaração Universal para a PMBA", "VALE CONCURSOS", 33, 2022]],
+ ["_Ow2shmCMQ4", "Declaração Universal, aula 1", "IES Concursos", 36, 2026],
+ ["lr2efkfVG2Q", "Declaração Universal com a Profª Naiama", "VALE CONCURSOS", 33, 2022]],
 "dh-1":[
- ["DzMZ-_hOddw", "Pacto de São José: resumo", "Ricardo Torques", 27, 2025],
- ["XIsvxklwnAo", "Pacto de São José para concurso de PM", "Monster Concursos", 29, 2019]],
+ ["8YjHoPfM3T0", "Convenção Americana", "Lac Concursos - Principal", 13, 2017],
+ ["J4RFBM7cqBw", "Pacto de São José", "Lac Concursos - Principal", 33, 2019]],
 "dh-2":[
- ["kVn0Ka_eS9w", "O Pacto para a PMBA", "Lac Concursos - Principal", 20, 2019],
- ["Sq8FaTtHHFY", "Direitos econômicos, sociais e culturais", "Acaz Priviat", 28, 2021]],
+ ["kVn0Ka_eS9w", "O Pacto em 20 minutos", "Lac Concursos - Principal", 20, 2019],
+ ["8f1KlHYvBR4", "Direitos sociais no Pacto, parte 1", "VALE CONCURSOS", 32, 2022]],
 "dh-3":[
- ["Tl9W8JfJFXk", "Declaração de Pequim para a PMBA", "Lac Concursos - Principal", 21, 2019],
- ["FutK2h_GlfE", "Declaração de Pequim", "Gran Cursos Online", 45, 2024]],
+ ["Tl9W8JfJFXk", "Declaração de Pequim", "Lac Concursos - Principal", 22, 2019],
+ ["v-RPeICZwGI", "Questão 60 da prova de 2023", "Experiência Filomata", 9, 2025]],
 "adm-0":[
- ["FIghHQZw9MQ", "Princípios da Administração", "Focus Concursos", 33, 2024],
- ["L2lXiq54qno", "Atos administrativos: resumo", "Me Julga - Cíntia Brunelli", 12, 2023]],
+ ["g_gW2zuWhvc", "Princípios da Administração Pública", "Monster Concursos", 63, 2021],
+ ["AaOogAPNIuM", "Atos administrativos", "Monster Concursos", 30, 2021]],
 "adm-1":[
- ["bg_c71GTESE", "Poderes da Administração", "Monster Concursos", 45, 2025],
- ["DwEVDNltS_g", "Hierárquico, disciplinar, regulamentar e de polícia", "Me Julga - Cíntia Brunelli", 23, 2026]],
+ ["g4m7RgJagFg", "Poderes administrativos", "Monster Concursos", 54, 2022],
+ ["LXVNfDVEzag", "Poderes da Administração, aula de 2026", "IES Concursos", 41, 2026]],
 "adm-2":[
- ["TprXbKOQBoo", "Agentes públicos", "Me Julga - Cíntia Brunelli", 22, 2026],
- ["HfIRm73l8YE", "Cargo, emprego e função", "Prof. Eduardo Tanaka", 18, 2020]],
+ ["uIW54LhxgPk", "Formas de provimento", "Prof. Minho Show", 16, 2026],
+ ["TprXbKOQBoo", "Agentes públicos: cargo e função", "Me Julga - Cíntia Brunelli", 22, 2026, "Aula geral: ainda não há aqui uma feita para a PMBA sobre este assunto."]],
 "adm-3":[
  ["RQ3JMOSovxM", "Estatuto da PMBA atualizado, parte 1", "Manual do Mike", 79, 2026],
- ["nfhVticRkJQ", "Estatuto da PMBA, parte 1", "Quero ser PMBA. Capitão Cordeiro", 24, 2019]],
+ ["9Ump4WwXWac", "Estatuto dos Policiais Militares da Bahia", "Monster Concursos", 43, 2022],
+ ["HoZ-3ZrlkH0", "Precedência e antiguidade", "Quero ser PMBA. Capitão Cordeiro", 19, 2019]],
 "adm-4":[
- ["fkNUmWPJGoA", "Estatuto dos Policiais Militares da Bahia", "AlfaCon", 31, 2022],
- ["mANi5MXeYiM", "Estatuto da PMBA descomplicado", "Manual do Mike", 52, 2025]],
+ ["S-GUnhEi3II", "Estabilidade, deontologia e ética", "Quero ser PMBA. Capitão Cordeiro", 26, 2019],
+ ["vN64YZ0istA", "Transgressão disciplinar e penalidades", "Quero ser PMBA. Capitão Cordeiro", 26, 2019],
+ ["H1IV3GcQEgM", "Novo Código de Ética: o projeto de 2026", "RUMO | Concursos Públicos", 33, 2026, "Trata de um projeto de lei. Só estude como regra se ele virar lei e entrar no edital."]],
 "pen-0":[
- ["df9r9K40h5E", "Fases do crime, consumação e tentativa", "Me Julga - Cíntia Brunelli", 14, 2023],
- ["J3vpLRVaX14", "Desistência e arrependimento", "Método ECC | OAB 2ª fase Penal", 18, 2024],
- ["UFiw10ByKEg", "Concurso de pessoas", "Simplificando Direito Penal - Professor Rafael", 24, 2022]],
+ ["D0uN7PMi6qc", "Teoria do crime", "Monster Concursos", 48, 2022],
+ ["XRzN9hgoSG0", "Concurso de pessoas", "VALE CONCURSOS", 35, 2022]],
 "pen-1":[
- ["b02PXsRnB7g", "Excludentes de ilicitude para a PMBA", "Monster Concursos", 40, 2024],
- ["FYLRFw-HT9M", "Legítima defesa", "Simplificando Direito Penal - Professor Rafael", 27, 2021],
- ["iNI7SfO15_U", "Culpabilidade", "Me Julga - Cíntia Brunelli", 17, 2025]],
+ ["b02PXsRnB7g", "Excludentes de ilicitude", "Monster Concursos", 40, 2024],
+ ["tkqg65H-7Tk", "Imputabilidade penal, art. 26", "Lac Concursos - Principal", 19, 2019]],
 "pen-2":[
- ["2XfcAmOK6rY", "Homicídio", "Prof. Diego Pureza", 65, 2025, "Gravado antes do crime de vicaricídio (abril de 2026), que está na aula."],
- ["CXahF3lJFaQ", "Feminicídio, art. 121-A", "Monster Concursos", 15, 2025],
- ["aMB5zJ4jieY", "Lesão corporal", "Prof. Diego Pureza", 64, 2026]],
+ ["lb_M8KrQ22c", "Crimes contra a vida", "Monster Concursos", 36, 2024, "Gravado antes das mudanças em feminicídio e vicaricídio. Use as penas da aula escrita."],
+ ["tmp_66qKt8w", "Lesão corporal", "Monster Concursos", 23, 2019, "Aula antiga: a lei mudou depois. Use as penas da aula escrita."]],
 "pen-3":[
- ["9_BSwqSj9BU", "Crimes contra a liberdade individual", "Supremo", 27, 2025],
- ["8S3f9kD1V4g", "Perseguição, art. 147-A", "Prof. Diego Pureza", 11, 2021]],
+ ["xkUTxqPuxPw", "Bullying e cyberbullying, art. 146-A", "RUMO | Concursos Públicos", 7, 2026],
+ ["CjX1TdZfdQg", "Crimes contra a liberdade individual", "Fórmula da Aprovação - Prof. Gabriela Xavier", 14, 2025, "Aula geral: ainda não há aqui uma feita para a PMBA sobre este assunto."]],
 "pen-4":[
- ["6T7oGDxNF1E", "O que mudou com a Lei 15.397/2026", "Estratégia Carreira Jurídica", 20, 2026],
- ["1iWc9dajQCw", "Furto", "FZ Concursos", 48, 2026],
- ["lPV7JYl9L_4", "Roubo", "Prof. Diego Pureza", 41, 2025, "Gravado antes da Lei 15.397/2026. Use as penas da aula."]],
+ ["o7N32L4en8s", "Crimes contra o patrimônio", "Monster Concursos", 24, 2022, "Gravado antes da Lei 15.397/2026. Use as penas da aula escrita."],
+ ["qsX9WNGNCks", "Diferença entre furto, roubo e extorsão", "Monster Concursos", 27, 2022, "Gravado antes da Lei 15.397/2026. Use as penas da aula escrita."]],
 "pen-5":[
- ["c21fTaIMXCQ", "Crimes contra a dignidade sexual", "Me Julga - Cíntia Brunelli", 15, 2025, "Gravado antes da Lei 15.280/2025, que aumentou penas. Use as da aula."],
- ["veoRK9HfTFc", "Crimes contra a Administração Pública", "Me Julga - Cíntia Brunelli", 9, 2023],
- ["T8CgIF03-eY", "Lei de Tortura", "Prof. Diego Pureza", 89, 2026]],
+ ["3fMcXof-O-I", "Crimes contra a liberdade sexual", "Monster Concursos", 44, 2026],
+ ["608h1YD-A6k", "Lei de Tortura", "Prof. Kim Nunes", 19, 2026, "A lei mudou em maio de 2026. Confira a mudança na aula escrita."],
+ ["57ZWAwBE8LI", "Corrupção ativa e passiva", "Monster Concursos", 44, 2022]],
 "igu-0":[
- ["sTABFQV1_Rs", "Igualdade racial e de gênero", "Loja do Concurseiro", 26, 2026],
- ["vFHqVEhNo5M", "Igualdade racial para a PMBA", "AlfaCon", 26, 2022, "Aula de 2022, anterior à mudança da injúria racial."]],
+ ["vFHqVEhNo5M", "Igualdade racial", "AlfaCon", 26, 2022, "Gravado antes de 2023, quando a injúria racial passou para a Lei do Racismo."],
+ ["y6YvyRC7QNA", "Igualdade racial e de gênero", "Loja do Concurseiro", 39, 2022, "Gravado antes de 2023, quando a injúria racial passou para a Lei do Racismo."]],
 "igu-1":[
- ["a2t5uJ76iuM", "Estatuto da Igualdade Racial", "Ricardo Torques", 21, 2025],
- ["B6AWyFYmWVs", "O que cai do Estatuto", "Fabiana Firmino", 26, 2026]],
+ ["f0lQm7_9Css", "Estatuto da Igualdade Racial", "Tribo Concursos", 52, 2022],
+ ["LCTLss0YWus", "Estatuto da Igualdade Racial, resumo", "Isaquel Silva / Plataforma EP", 27, 2022]],
 "igu-2":[
- ["zOX-vefl7wE", "Lei 7.716: racismo", "VALE CONCURSOS", 49, 2025],
- ["phfeHzL06dk", "Injúria racial, art. 2º-A", "Prof. Diego Pureza", 9, 2023]],
+ ["fPNCUlbLBw8", "Estatuto, racismo e injúria racial", "Kumu", 21, 2026],
+ ["JMwocenqAeI", "Lei Caó", "Canal dos Concurseiros", 18, 2022],
+ ["Y2waaVRy6ZA", "Lei de Crime Racial", "Monster Concursos", 21, 2019, "Gravado antes de 2023, quando a injúria racial passou para a Lei do Racismo."]],
 "igu-3":[
- ["rucJGwqYHhs", "Lei Maria da Penha, atualizada em 2026", "FZ Concursos", 30, 2026],
- ["pzyDhflO8pE", "Lei Maria da Penha: aula longa", "Mentoria Direito Policial | Rodrigo Pinha", 123, 2026]],
+ ["jNVuZkwuphk", "Lei Maria da Penha, atualizada em 2026", "IES Concursos", 32, 2026],
+ ["joOr1CSCcaY", "Lei Maria da Penha: resumo", "Prof. Kim Nunes", 20, 2026],
+ ["uwChtX97ASM", "Lei Maria da Penha em 16 minutos", "Monster Concursos", 17, 2022, "Aula de 2022: a lei mudou depois. Comece pelas duas de 2026."]],
 "igu-4":[
- ["fiZ--5eTLEQ", "Convenção sobre a mulher para a PMBA", "Monster Concursos", 28, 2022],
- ["7Ua545N7N0I", "Convenção contra a discriminação racial para a PMBA", "Monster Concursos", 22, 2022]],
+ ["fiZ--5eTLEQ", "Convenção sobre a discriminação da mulher", "Monster Concursos", 28, 2022],
+ ["7Ua545N7N0I", "Convenção sobre a discriminação racial", "Monster Concursos", 22, 2022]],
 "mil-0":[
- ["3Tq024t1K9s", "O art. 9º do Código Penal Militar", "Direito no Mel! - Prof. J. Pinheiro", 18, 2023, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
- ["Fj70ejqD5Y4", "Crime militar: conceito e classificação", "João Felipe Goffi", 40, 2025]],
+ ["q7poHqr9KMM", "Aplicação da lei penal militar, art. 9º", "RUMO | Concursos Públicos", 24, 2026],
+ ["QHu5g6mSCQs", "Disposições gerais", "Prof. Minho Show", 19, 2026]],
 "mil-1":[
- ["-f547dODGaY", "Motim e revolta para a PMBA", "Monster Concursos", 40, 2024],
- ["OfOBuvslSmY", "Motim e revolta", "TecConcursos", 31, 2024],
- ["rJDmb6AV2mE", "Conspiração", "Quero ser PMBA. Capitão Cordeiro", 11, 2019, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]],
+ ["-f547dODGaY", "Motim e revolta", "Monster Concursos", 40, 2024]],
 "mil-2":[
- ["_IDtRrutcck", "Violência contra superior ou militar de serviço", "TecConcursos", 15, 2024],
- ["_RVnDiTda7E", "Insubordinação", "TecConcursos", 16, 2024],
- ["pq7MARhXqj0", "Desrespeito a superior", "Direito no Mel! - Prof. J. Pinheiro", 9, 2024]],
+ ["FqUWd0uuknU", "Crimes contra a autoridade e a disciplina", "Monster Concursos", 42, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."],
+ ["hXe-NDIytME", "Desrespeito a superior", "AlfaCon", 47, 2025]],
 "mil-3":[
- ["9CjmriAUeSQ", "Deserção, abandono de posto e descumprimento de missão", "Monster Concursos", 32, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
- ["DXLKF3FCFXM", "Dormir e embriaguez em serviço", "Monster Concursos", 43, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]],
+ ["9CjmriAUeSQ", "Deserção, abandono de posto e descumprimento de missão", "Monster Concursos", 32, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."],
+ ["DXLKF3FCFXM", "Dormir e embriaguez em serviço", "Monster Concursos", 43, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."]],
 "mil-4":[
- ["mTGzl70jkLE", "Desacato e desobediência", "TecConcursos", 17, 2024],
- ["CI_iDDiKe5Q", "Peculato, art. 303", "Quero ser PMBA. Capitão Cordeiro", 18, 2019, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
- ["_2CUenB3Hlo", "Crimes contra a Administração Militar para a PMBA", "Monster Concursos", 64, 2021, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]]};
+ ["a2BEbgUw-zo", "Crimes contra a Administração Militar: os mais cobrados", "Monster Concursos", 53, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."],
+ ["gduYkfjaHBE", "Crimes contra a Administração Militar", "Monster Concursos", 51, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula escrita."]]};
 if(typeof module!=="undefined")module.exports=VIDEOS;
 
 ;
@@ -6880,7 +6880,8 @@ const listaVideos=k=>`<div class="videos">${VIDEOS[k].map(([id,t,c,m,a,av])=>{co
 T.videos=id=>{const m=id&&mat(id),dem=m=>m.temas.flatMap(t=>VIDEOS[t.k]);
  if(m)return `<p><a href="#/videos">Videoaulas</a></p>`+topo(h(m.nome),`${pl(dem(m).length,'vídeo','vídeos')} em ${pl(m.temas.length,'tema','temas')}.`)+m.temas.map(t=>`<section class="bloco"><div class="linha entre cabv"><h2>${h(t.t)}</h2><a href="#/materias/${m.id}/${t.k}">Ler a aula</a></div>${listaVideos(t.k)}</section>`).join('');
  const tot=MATERIAS.flatMap(dem);
- return topo('Videoaulas',`${tot.length} aulas gratuitas do YouTube, separadas por assunto do edital.`)
+ const ge=tot.filter(v=>v[5]?.startsWith('Aula geral')).length;
+ return topo('Videoaulas',`${tot.length-ge} aulas gratuitas feitas para o concurso da PMBA, separadas por assunto do edital${ge?`, e ${ge} gerais, com aviso, onde ainda não há uma específica`:''}.`)
  +`<section class="bloco"><h2>Como usar</h2><ol class="passos"><li>Leia o resumo rápido do tema.</li><li>Assista a um vídeo, de preferência em velocidade 1,25.</li><li>Volte à aula escrita e resolva as questões.</li></ol><p>Não precisa ver todos. Se o vídeo e a aula escrita disserem coisas diferentes, siga a aula: leis mudaram entre 2023 e 2026.</p></section>`
  +`<div class="mats">${MATERIAS.map(m=>{const v=dem(m),n=vis(v);return `<a href="#/videos/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${v.length}</span></div><small>${tempo(v.reduce((s,x)=>s+x[3],0))} de aula, ${pl(n,'assistido','assistidos')}</small><div class="prog" role="img" aria-label="${n} de ${v.length} vídeos assistidos"><i style="width:${n/v.length*100}%"></i></div></a>`}).join('')}</div>`
  +`<p><small>Os vídeos pertencem aos canais indicados e são exibidos pelo player do YouTube, que pode mostrar anúncios. Os canais não têm vínculo com este site. Se um vídeo sair do ar, use o outro do mesmo tema.</small></p>`};
