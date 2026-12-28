@@ -6499,8 +6499,269 @@ const CAIU=[
 const REPETE=[["Declaração Universal dos Direitos Humanos", "dh-0"], ["Pacto dos direitos econômicos, sociais e culturais", "dh-2"], ["Remédios constitucionais, nacionalidade e idades mínimas", "con-1"], ["Atos administrativos: anulação e revogação", "adm-0"], ["Ingresso e hierarquia no Estatuto da PM", "adm-3"], ["Tentativa, desistência e crime impossível", "pen-0"], ["Imputabilidade", "pen-1"], ["Tortura", "pen-5"], ["Racismo, Lei Caó e genocídio", "igu-2"], ["Tipos de violência na Lei Maria da Penha", "igu-3"], ["Publicidade e o negro na Constituição da Bahia", "igu-0"], ["Sinapir", "igu-1"], ["Motim, revolta, conspiração e aliciação", "mil-1"], ["Recusa de obediência e resistência", "mil-2"], ["Deserção e abandono de posto", "mil-3"], ["Desacato e peculato militares", "mil-4"], ["Escravidão e economia colonial", "his-3"], ["Era Vargas", "his-7"], ["Canudos e revoltas baianas", "his-10"], ["Relevo brasileiro", "geo-0"]];
 
 ;
+// Videoaulas públicas do YouTube, conferidas em 27/12/2026: [id, assunto, canal, minutos, ano, aviso?]
+const VIDEOS={
+"port-0":[
+ ["22iA3PPjr7c", "Interpretação de textos para concurso", "Prof. Álvaro Ferreira", 46, 2023],
+ ["XsN0e_xPyNI", "Compreensão e interpretação: revisão", "Professor Noslen", 33, 2020]],
+"port-1":[
+ ["h0CKy8IFxh4", "Tipos de textos em concurso", "Prof. Álvaro Ferreira", 69, 2024],
+ ["51Vj6uzsdaA", "Tipos e gêneros textuais", "Professor Noslen", 35, 2020]],
+"port-2":[
+ ["yMzzVuPIt0Q", "Ortografia oficial", "Professor Noslen", 13, 2024],
+ ["JP3kSoWPn3E", "Uso dos porquês", "Prof. Álvaro Ferreira", 23, 2023]],
+"port-3":[
+ ["nWQVPQmxWTk", "Acentuação: oxítonas, paroxítonas e proparoxítonas", "Prof. Álvaro Ferreira", 40, 2023],
+ ["Ytw1SjnqEJ8", "Acentuação em 12 minutos", "Português sem Enrolação - Professora Lis", 12, 2023]],
+"port-4":[
+ ["ltrzPijgKi4", "As classes de palavras", "Prof. Álvaro Ferreira", 63, 2023],
+ ["6NmZ2B9F5ZA", "Voz ativa, passiva e reflexiva", "Português com Letícia", 14, 2018]],
+"port-5":[
+ ["5uMooAjtVis", "Crase: as seis regras mais cobradas", "Prof. Álvaro Ferreira", 36, 2023],
+ ["bOwq8PFHuKU", "Crase: aula completa", "Português com Letícia", 26, 2018]],
+"port-6":[
+ ["WZwRBcuf4hQ", "Sintaxe desde o começo", "Prof. Álvaro Ferreira", 129, 2024],
+ ["zRYeauBptu4", "Orações coordenadas e subordinadas", "Prof. Álvaro Ferreira", 80, 2024]],
+"port-7":[
+ ["-uUtlvKifiY", "Uso da vírgula", "Professor Noslen", 24, 2020],
+ ["G8Stjzy-87k", "Pontuação completa", "Prof. Álvaro Ferreira", 119, 2025]],
+"port-8":[
+ ["IjVd1jviQrA", "Concordância verbal e nominal", "Professora Pamba", 61, 2024],
+ ["jdqhnVUvqOc", "Concordância verbal com questões", "Prof. Álvaro Ferreira", 50, 2023]],
+"port-9":[
+ ["1IRO-p95oo0", "Regência com exemplos e questões", "Prof. Álvaro Ferreira", 44, 2023],
+ ["hA4ip53JcK8", "Regência verbal e nominal: resumo", "Professora Pamba", 15, 2019]],
+"port-10":[
+ ["ioV6UHngoBU", "Homônimos e parônimos", "Português com Letícia", 18, 2020],
+ ["3RjnMSS40LU", "Sinônimos, antônimos, homônimos e parônimos", "Toda Matéria", 5, 2025]],
+"mat-0":[
+ ["s5Xv1SIQnQE", "Conjuntos numéricos", "Dicasdemat Sandro Curió", 12, 2023],
+ ["AAXPJpfRwxw", "Números complexos", "Dicasdemat Sandro Curió", 15, 2020]],
+"mat-1":[
+ ["BWwQa8c22Pw", "Progressão aritmética", "Dicasdemat Sandro Curió", 16, 2025],
+ ["haKrC4quHj8", "Progressão geométrica", "Dicasdemat Sandro Curió", 21, 2024]],
+"mat-2":[
+ ["IxFblgd8Atc", "Equação do 1º grau para concurso", "Felippe Loureiro", 31, 2023],
+ ["DINAMFileSE", "Problemas com equação do 1º grau", "Gis com Giz", 28, 2021],
+ ["m7NkgUPh-_E", "Polinômios", "Professor Heraldo - Matemática", 60, 2022]],
+"mat-3":[
+ ["4q2N2HzSivA", "Função do 1º grau", "Dicasdemat Sandro Curió", 9, 2024],
+ ["gMGz-dB9few", "Função exponencial", "Dicasdemat Sandro Curió", 22, 2020],
+ ["oza6zrCMOPM", "Função logarítmica", "Dicasdemat Sandro Curió", 10, 2024]],
+"mat-4":[
+ ["HNpSOOhtqkA", "Matrizes", "Dicasdemat Sandro Curió", 11, 2022],
+ ["iXUGadXsBd0", "Determinantes", "Dicasdemat Sandro Curió", 17, 2019],
+ ["hP59QyuhTbc", "Sistemas 3 x 3 por escalonamento", "Dicasdemat Sandro Curió", 8, 2019]],
+"mat-5":[
+ ["_8mZOSXCRp8", "Permutação, arranjo e combinação", "Dicasdemat Sandro Curió", 28, 2024],
+ ["KvViLWW5_sg", "Binômio de Newton", "Dicasdemat Sandro Curió", 14, 2020]],
+"mat-6":[
+ ["AZH67sWDW5w", "Probabilidade desde o começo", "Gis com Giz", 23, 2020],
+ ["iNCkGogNtKI", "Probabilidade em 13 minutos", "Dicasdemat Sandro Curió", 13, 2020]],
+"mat-7":[
+ ["th5k6bzSDTA", "Áreas das figuras planas", "Dicasdemat Sandro Curió", 21, 2020],
+ ["RGlCdaZJrI4", "Volumes: prisma, cubo, pirâmide e cilindro", "Gis com Giz", 23, 2025]],
+"mat-8":[
+ ["lHqTFWNBtmQ", "Geometria analítica", "Dicasdemat Sandro Curió", 19, 2024],
+ ["ItWiSvXxsww", "Equação da circunferência", "Dicasdemat Sandro Curió", 10, 2019]],
+"mat-9":[
+ ["D-E_A04ReTE", "Seno, cosseno e tangente", "Gis com Giz", 29, 2021],
+ ["C7NrVLmEYcs", "Triângulo retângulo em 13 minutos", "Dicasdemat Sandro Curió", 13, 2024]],
+"his-0":[
+ ["SAQE_vTJXmU", "Período pré-colonial", "Me Explica Essa História", 15, 2020],
+ ["amV13tcqti8", "A chegada dos portugueses", "Débora Aladim", 36, 2019]],
+"his-1":[
+ ["vOQf4k5-T98", "Capitanias e Governo-Geral", "Parabólica", 30, 2017],
+ ["xZoQM6fpW80", "Capitanias e Governo-Geral: resumo", "Curso Enem Gratuito", 11, 2020]],
+"his-2":[
+ ["tHFfCDiV6Zg", "Açúcar, escambo e economia colonial", "Débora Aladim", 34, 2019],
+ ["RSZyPBpyPe4", "Economia colonial", "SOS História l SOS TV - Prof. Pedro Riccioppo", 23, 2020]],
+"his-3":[
+ ["JY2De5SLvIk", "A escravidão no Brasil", "Vogalizando a História", 15, 2020],
+ ["nIPOTa9m2qQ", "Expansão territorial", "Brasil Escola Oficial", 9, 2019]],
+"his-4":[
+ ["3zj6BDybg1I", "Da vinda da Corte à Independência", "Débora Aladim", 44, 2026],
+ ["-dDwqbjeQjI", "Independência do Brasil para a PMBA", "Prof Luiz Fernando", 56, 2022]],
+"his-5":[
+ ["TzwFrYCd-6M", "Primeiro Reinado", "Débora Aladim", 28, 2019],
+ ["duIKGxBfB4U", "Período Regencial", "Débora Aladim", 21, 2019],
+ ["2skEPARnorI", "Segundo Reinado", "Débora Aladim", 46, 2019]],
+"his-6":[
+ ["8PAMZzDvN1A", "República Velha", "Parabólica", 40, 2017],
+ ["Vw4HGHDWMjs", "República Velha: resumo desenhado", "Descomplica", 13, 2018]],
+"his-7":[
+ ["Cs4gmAGm9c0", "Revolução de 1930 e Era Vargas para a PMBA", "Prof Luiz Fernando", 63, 2022],
+ ["jQU6Ojetq8M", "Era Vargas completa", "Débora Aladim", 58, 2020]],
+"his-8":[
+ ["iSn1tCsno-k", "Ditadura militar", "Me Explica Essa História", 27, 2021],
+ ["ksyBneLcPe8", "Nova República", "Parabólica", 58, 2017, "Vídeo antigo: complete com a tabela de presidentes da aula."]],
+"his-9":[
+ ["FTa4oI24WyE", "2 de Julho: como foi a guerra", "Minuto Épico", 12, 2021],
+ ["mTdE4vziBA4", "Independência da Bahia para a PMBA", "Lac Concursos - Principal", 46, 2019],
+ ["tcVEHQSEN3E", "História da Bahia para a PMBA", "Geografia 2.0 I Prof. Thiago Araújo", 37, 2025]],
+"his-10":[
+ ["ppa2STsRcuc", "Conjuração Baiana para a PMBA", "Lac Concursos - Principal", 40, 2019],
+ ["YoW2zbN-Vww", "Revoltas na Bahia para a PMBA", "Super História | Prof. Luiz Gabriel", 23, 2026],
+ ["FWx4FWoUSyU", "Guerra de Canudos", "Vogalizando a História", 9, 2020]],
+"geo-0":[
+ ["E3lOxx6e_D8", "Relevo do Brasil", "Professor Ricardo Marcílio", 42, 2020],
+ ["LsUU077lg-Y", "Relevo brasileiro para a PMBA", "GIGANTES | Concursos & Vestibulares", 20, 2023]],
+"geo-1":[
+ ["g-DEwpP2xuM", "Urbanização brasileira", "Geobrasil", 16, 2019],
+ ["0K3t7Kfo7RY", "População e demografia", "Professor Ricardo Marcílio", 48, 2020, "Os números são anteriores ao Censo 2022. Use os da aula."]],
+"geo-2":[
+ ["6FFjh9O0KXc", "Matriz energética do Brasil", "Professor Ricardo Marcílio", 72, 2020, "Percentuais antigos. A ordem das fontes está atualizada na aula."],
+ ["Y8SEgIzVxKY", "Fontes de energia para a PMBA", "Geografia 2.0 I Prof. Thiago Araújo", 12, 2019, "Percentuais antigos. A ordem das fontes está atualizada na aula."]],
+"geo-3":[
+ ["eEPabXAVzNA", "Biomas brasileiros", "Toda Matéria", 12, 2020],
+ ["csXmO7cRG7k", "Ilha de calor, chuva ácida e inversão térmica", "Quadro Livre", 12, 2020]],
+"geo-4":[
+ ["bEQz0HijQpA", "Clima do Brasil", "Professor Ricardo Marcílio", 54, 2020],
+ ["a_0hedXHRB4", "Massas de ar no Brasil", "Geobrasil", 14, 2021],
+ ["vd_t6JUnLgs", "Efeito estufa e aquecimento global", "Café com química - Prof Michel", 17, 2018]],
+"geo-5":[
+ ["Bq4--aIrTQ8", "Geografia da Bahia para a PMBA", "Lac Concursos - Principal", 56, 2019, "Aula de 2019: confira os números na aula escrita."]],
+"atu-0":[
+ ["QGvwWyP1S4o", "Globalização", "Professor Ricardo Marcílio", 25, 2020],
+ ["S78dOjqA9zQ", "Blocos econômicos", "Professor Ferretto | ENEM e Vestibulares", 17, 2026]],
+"atu-1":[
+ ["4vji3JUEg84", "Multiculturalismo", "Brasil Escola Oficial", 13, 2020],
+ ["XLwt_gYnPXQ", "Diversidade cultural brasileira", "Prof. JeanGrafia | GabaritaGeo |", 14, 2021]],
+"atu-2":[
+ ["sno1APgwBls", "O impacto das tecnologias digitais na sociedade", "Português com Letícia", 23, 2026]],
+"atu-3":[
+ ["7XV-KVsY2V4", "Giro da semana: 13 a 19 de dezembro de 2026", "Prof. Márcio Gomes | Atualidades e Geografia", 29, 2026],
+ ["00xxrdF9ZuM", "Atualidades de novembro de 2026", "Gran Cursos Online", 93, 2026],
+ ["53x0wLQipUE", "Retrospectiva 2026", "Aprova Total", 69, 2026]],
+"inf-0":[
+ ["hB73XLR24dQ", "Word 365 para concursos", "Prof. Alan Souza", 29, 2026],
+ ["W3ChDnlRioM", "LibreOffice Writer", "Focus Concursos", 30, 2020]],
+"inf-1":[
+ ["xX0GgDxsnb0", "Excel para concursos", "Professor Danilo Vilanova | Informática Concursos", 75, 2023],
+ ["afVwa_4uIzA", "LibreOffice Calc", "Ideal Cursos Online", 22, 2021]],
+"inf-2":[
+ ["xZEErf8uvCc", "PowerPoint para concursos", "Prof. Marcelo Narciso", 17, 2026],
+ ["rh8nfTk3oDI", "PowerPoint: aula e questões", "Professor Danilo Vilanova | Informática Concursos", 79, 2026]],
+"inf-3":[
+ ["SdgTMUWRuO0", "Windows", "Prof. Marcelo Narciso", 47, 2024],
+ ["fplzqoPmSGM", "Linux", "Estude Info", 32, 2023]],
+"inf-4":[
+ ["yZiuIccGXP0", "Organização de arquivos e pastas", "Prof. Alan Souza", 23, 2026],
+ ["pMIKDqqAHS8", "Explorador: atalhos e questões", "Prof. Marcel Rios | Informática", 18, 2024]],
+"inf-5":[
+ ["X2wgk02Bqt0", "Segurança da informação", "Professor Danilo Vilanova | Informática Concursos", 29, 2023],
+ ["2hRyJ7mM5Ps", "Vírus, worms e outros malwares", "Professor Danilo Vilanova | Informática Concursos", 35, 2023],
+ ["A9P2WusFQU0", "Internet, intranet e extranet", "Dicionário de Informática", 12, 2020]],
+"inf-6":[
+ ["3Kr3GLDpYwY", "Correio eletrônico", "Professor Danilo Vilanova | Informática Concursos", 55, 2025],
+ ["kqJVAI-hq5s", "Computação em nuvem", "Prof. Marcel Rios | Informática", 18, 2023]],
+"con-0":[
+ ["dHTXl5s239M", "Princípios fundamentais, arts. 1º a 4º", "Me Julga - Cíntia Brunelli", 27, 2026],
+ ["Vvs6d22g4eM", "Arts. 1º ao 4º comentados", "Evaldo Rodrigues", 35, 2025]],
+"con-1":[
+ ["gSEVWON3QdY", "O art. 5º mapeado", "Focus Concursos", 115, 2023],
+ ["IXnYHAicgf0", "Nacionalidade", "Me Julga - Cíntia Brunelli", 17, 2023],
+ ["f164jXrkT7o", "Direitos políticos", "Me Julga - Cíntia Brunelli", 16, 2023]],
+"con-2":[
+ ["pg9SorCGwGI", "Organização do Estado", "Adriane Fauth", 26, 2025],
+ ["23KmTd_jMsk", "Competências constitucionais", "Adriane Fauth", 31, 2025]],
+"con-3":[
+ ["FaZEZV4qYXU", "Administração Pública, arts. 37 a 41", "Evaldo Rodrigues", 45, 2025],
+ ["b2g3hb8cs_U", "Militares dos Estados", "TecConcursos", 15, 2020]],
+"con-4":[
+ ["z9b4hQUK6IU", "Art. 144 com a EC 142/2026", "Constitucional Sem Complicação", 59, 2026],
+ ["8VMIcmuhr3g", "Questões sobre o novo art. 144", "Constitucional Sem Complicação", 30, 2026]],
+"con-5":[
+ ["0rbFNRMgqw0", "Constituição da Bahia: tópicos para a PMBA", "Monster Concursos", 55, 2022],
+ ["vNlqloHaRXY", "Constituição da Bahia", "VALE CONCURSOS", 33, 2022]],
+"dh-0":[
+ ["6GSRf9AIqig", "A Declaração Universal em 30 minutos", "Ricardo Torques", 28, 2025],
+ ["lr2efkfVG2Q", "Declaração Universal para a PMBA", "VALE CONCURSOS", 33, 2022]],
+"dh-1":[
+ ["DzMZ-_hOddw", "Pacto de São José: resumo", "Ricardo Torques", 27, 2025],
+ ["XIsvxklwnAo", "Pacto de São José para concurso de PM", "Monster Concursos", 29, 2019]],
+"dh-2":[
+ ["kVn0Ka_eS9w", "O Pacto para a PMBA", "Lac Concursos - Principal", 20, 2019],
+ ["Sq8FaTtHHFY", "Direitos econômicos, sociais e culturais", "Acaz Priviat", 28, 2021]],
+"dh-3":[
+ ["Tl9W8JfJFXk", "Declaração de Pequim para a PMBA", "Lac Concursos - Principal", 21, 2019],
+ ["FutK2h_GlfE", "Declaração de Pequim", "Gran Cursos Online", 45, 2024]],
+"adm-0":[
+ ["FIghHQZw9MQ", "Princípios da Administração", "Focus Concursos", 33, 2024],
+ ["L2lXiq54qno", "Atos administrativos: resumo", "Me Julga - Cíntia Brunelli", 12, 2023]],
+"adm-1":[
+ ["bg_c71GTESE", "Poderes da Administração", "Monster Concursos", 45, 2025],
+ ["DwEVDNltS_g", "Hierárquico, disciplinar, regulamentar e de polícia", "Me Julga - Cíntia Brunelli", 23, 2026]],
+"adm-2":[
+ ["TprXbKOQBoo", "Agentes públicos", "Me Julga - Cíntia Brunelli", 22, 2026],
+ ["HfIRm73l8YE", "Cargo, emprego e função", "Prof. Eduardo Tanaka", 18, 2020]],
+"adm-3":[
+ ["RQ3JMOSovxM", "Estatuto da PMBA atualizado, parte 1", "Manual do Mike", 79, 2026],
+ ["nfhVticRkJQ", "Estatuto da PMBA, parte 1", "Quero ser PMBA. Capitão Cordeiro", 24, 2019]],
+"adm-4":[
+ ["fkNUmWPJGoA", "Estatuto dos Policiais Militares da Bahia", "AlfaCon", 31, 2022],
+ ["mANi5MXeYiM", "Estatuto da PMBA descomplicado", "Manual do Mike", 52, 2025]],
+"pen-0":[
+ ["df9r9K40h5E", "Fases do crime, consumação e tentativa", "Me Julga - Cíntia Brunelli", 14, 2023],
+ ["J3vpLRVaX14", "Desistência e arrependimento", "Método ECC | OAB 2ª fase Penal", 18, 2024],
+ ["UFiw10ByKEg", "Concurso de pessoas", "Simplificando Direito Penal - Professor Rafael", 24, 2022]],
+"pen-1":[
+ ["b02PXsRnB7g", "Excludentes de ilicitude para a PMBA", "Monster Concursos", 40, 2024],
+ ["FYLRFw-HT9M", "Legítima defesa", "Simplificando Direito Penal - Professor Rafael", 27, 2021],
+ ["iNI7SfO15_U", "Culpabilidade", "Me Julga - Cíntia Brunelli", 17, 2025]],
+"pen-2":[
+ ["2XfcAmOK6rY", "Homicídio", "Prof. Diego Pureza", 65, 2025, "Gravado antes do crime de vicaricídio (abril de 2026), que está na aula."],
+ ["CXahF3lJFaQ", "Feminicídio, art. 121-A", "Monster Concursos", 15, 2025],
+ ["aMB5zJ4jieY", "Lesão corporal", "Prof. Diego Pureza", 64, 2026]],
+"pen-3":[
+ ["9_BSwqSj9BU", "Crimes contra a liberdade individual", "Supremo", 27, 2025],
+ ["8S3f9kD1V4g", "Perseguição, art. 147-A", "Prof. Diego Pureza", 11, 2021]],
+"pen-4":[
+ ["6T7oGDxNF1E", "O que mudou com a Lei 15.397/2026", "Estratégia Carreira Jurídica", 20, 2026],
+ ["1iWc9dajQCw", "Furto", "FZ Concursos", 48, 2026],
+ ["lPV7JYl9L_4", "Roubo", "Prof. Diego Pureza", 41, 2025, "Gravado antes da Lei 15.397/2026. Use as penas da aula."]],
+"pen-5":[
+ ["c21fTaIMXCQ", "Crimes contra a dignidade sexual", "Me Julga - Cíntia Brunelli", 15, 2025, "Gravado antes da Lei 15.280/2025, que aumentou penas. Use as da aula."],
+ ["veoRK9HfTFc", "Crimes contra a Administração Pública", "Me Julga - Cíntia Brunelli", 9, 2023],
+ ["T8CgIF03-eY", "Lei de Tortura", "Prof. Diego Pureza", 89, 2026]],
+"igu-0":[
+ ["sTABFQV1_Rs", "Igualdade racial e de gênero", "Loja do Concurseiro", 26, 2026],
+ ["vFHqVEhNo5M", "Igualdade racial para a PMBA", "AlfaCon", 26, 2022, "Aula de 2022, anterior à mudança da injúria racial."]],
+"igu-1":[
+ ["a2t5uJ76iuM", "Estatuto da Igualdade Racial", "Ricardo Torques", 21, 2025],
+ ["B6AWyFYmWVs", "O que cai do Estatuto", "Fabiana Firmino", 26, 2026]],
+"igu-2":[
+ ["zOX-vefl7wE", "Lei 7.716: racismo", "VALE CONCURSOS", 49, 2025],
+ ["phfeHzL06dk", "Injúria racial, art. 2º-A", "Prof. Diego Pureza", 9, 2023]],
+"igu-3":[
+ ["rucJGwqYHhs", "Lei Maria da Penha, atualizada em 2026", "FZ Concursos", 30, 2026],
+ ["pzyDhflO8pE", "Lei Maria da Penha: aula longa", "Mentoria Direito Policial | Rodrigo Pinha", 123, 2026]],
+"igu-4":[
+ ["fiZ--5eTLEQ", "Convenção sobre a mulher para a PMBA", "Monster Concursos", 28, 2022],
+ ["7Ua545N7N0I", "Convenção contra a discriminação racial para a PMBA", "Monster Concursos", 22, 2022]],
+"mil-0":[
+ ["3Tq024t1K9s", "O art. 9º do Código Penal Militar", "Direito no Mel! - Prof. J. Pinheiro", 18, 2023, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
+ ["Fj70ejqD5Y4", "Crime militar: conceito e classificação", "João Felipe Goffi", 40, 2025]],
+"mil-1":[
+ ["-f547dODGaY", "Motim e revolta para a PMBA", "Monster Concursos", 40, 2024],
+ ["OfOBuvslSmY", "Motim e revolta", "TecConcursos", 31, 2024],
+ ["rJDmb6AV2mE", "Conspiração", "Quero ser PMBA. Capitão Cordeiro", 11, 2019, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]],
+"mil-2":[
+ ["_IDtRrutcck", "Violência contra superior ou militar de serviço", "TecConcursos", 15, 2024],
+ ["_RVnDiTda7E", "Insubordinação", "TecConcursos", 16, 2024],
+ ["pq7MARhXqj0", "Desrespeito a superior", "Direito no Mel! - Prof. J. Pinheiro", 9, 2024]],
+"mil-3":[
+ ["9CjmriAUeSQ", "Deserção, abandono de posto e descumprimento de missão", "Monster Concursos", 32, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
+ ["DXLKF3FCFXM", "Dormir e embriaguez em serviço", "Monster Concursos", 43, 2022, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]],
+"mil-4":[
+ ["mTGzl70jkLE", "Desacato e desobediência", "TecConcursos", 17, 2024],
+ ["CI_iDDiKe5Q", "Peculato, art. 303", "Quero ser PMBA. Capitão Cordeiro", 18, 2019, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."],
+ ["_2CUenB3Hlo", "Crimes contra a Administração Militar para a PMBA", "Monster Concursos", 64, 2021, "Gravado antes da reforma do Código Penal Militar (Lei 14.688/2023). Vale a redação da aula."]]};
+if(typeof module!=="undefined")module.exports=VIDEOS;
+
+;
 const CHAVE='pmba1',$=s=>document.querySelector(s),tela=$('#tela');
-const PADRAO={perfil:null,temas:{},resp:[],sims:[],cards:{},red:[],taf:[],ativ:{},foco:{},grupo:[],sim:null,feitos:{},tema:''};
+const PADRAO={perfil:null,temas:{},resp:[],sims:[],cards:{},red:[],taf:[],ativ:{},foco:{},grupo:[],sim:null,feitos:{},vistos:{},tema:''};
 let st=ler();
 function ler(){try{return{...structuredClone(PADRAO),...JSON.parse(localStorage.getItem(CHAVE)||'{}')}}catch(e){return structuredClone(PADRAO)}}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(st))}catch(e){avisar('Não consegui salvar neste aparelho. Confira o espaço livre ou saia da aba anônima.')}}
@@ -6536,16 +6797,16 @@ function sequencia(){let n=0,d=dia();if(!st.ativ[d])d=mais(d,-1);while(st.ativ[d
 function lerTema(k,on){if(on){st.temas[k]={lido:dia(),rev:0,prox:mais(dia(),1)};atividade()}else delete st.temas[k];salvar()}
 
 /* Navegação */
-const ICO={hoje:'<path d="M3 11 12 4l9 7v9H3z"/>',cronograma:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/>',mat:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',tre:'<path d="M3 6l2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/>',simulado:'<path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l3 2M9 2h6"/>',rev:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',desempenho:'<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>',redacao:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',taf:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',edital:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/>',mais:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const ICO={hoje:'<path d="M3 11 12 4l9 7v9H3z"/>',cronograma:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/>',mat:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',tre:'<path d="M3 6l2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/>',simulado:'<path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l3 2M9 2h6"/>',rev:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/>',desempenho:'<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>',redacao:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',taf:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',edital:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/>',video:'<path d="M3 5h18v14H3zM10 9l5 3-5 3z"/>',mais:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
-const ICM={'':'hoje',caiu:'edital',materias:'mat',questoes:'tre',revisao:'rev'};
+const ICM={'':'hoje',caiu:'edital',videos:'video',materias:'mat',questoes:'tre',revisao:'rev'};
 const CC={by:['CC BY 2.0','https://creativecommons.org/licenses/by/2.0/deed.pt-br'],sa:['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br']},CM='https://commons.wikimedia.org/wiki/File:';
 const FOTOS={viatura:['Viatura da PM da Bahia ao entardecer','Ixocactus','sa','Cambur%C3%A3o_da_PM_da_Bahia,_2023_05.jpg','55% 60%'],
  aereo:['Helicóptero do Grupamento Aéreo da PM da Bahia','Secom Bahia','by','Helic%C3%B3ptero_da_Pol%C3%ADcia_Militar_da_Bahia.jpg','45% 72%'],
  tropa:['Soldados da PM da Bahia em formação','Fotos GOVBA','by','Comemora%C3%A7%C3%A3o_pelos_185_Anos_de_Cria%C3%A7%C3%A3o_da_PM_-_4389966358.jpg','50% 12%'],
  patrulha:['Patrulha noturna da PM em Feira de Santana','Jaques Wagner Governador','by','Opera%C3%A7%C3%A3o_de_Prote%C3%A7%C3%A3o_ao_Cidad%C3%A3o_da_Pol%C3%ADcia_Militar_em_Feira_de_Santana_(4786613132).jpg','50% 12%']};
 const capa=(f,corpo,g='')=>`<header class="capa ${g}"><div>${corpo}</div><figure><img src="foto-${f}.webp" alt="${FOTOS[f][0]}" style="object-position:${FOTOS[f][4]}"><figcaption><a href="#/creditos">Foto: ${FOTOS[f][1]}</a></figcaption></figure></header>`;
-const MENU=[['','Hoje'],['cronograma','Cronograma'],['materias','Matérias e aulas'],['caiu','O que já caiu'],['questoes','Questões'],['simulado','Simulados'],['revisao','Revisão'],['desempenho','Desempenho'],['redacao','Redação'],['taf','Teste físico'],['edital','Edital'],['ajustes','Ajustes']];
+const MENU=[['','Hoje'],['cronograma','Cronograma'],['materias','Matérias e aulas'],['videos','Videoaulas'],['caiu','O que já caiu'],['questoes','Questões'],['simulado','Simulados'],['revisao','Revisão'],['desempenho','Desempenho'],['redacao','Redação'],['taf','Teste físico'],['edital','Edital'],['ajustes','Ajustes']];
 const BARRA=[['','Hoje','hoje'],['materias','Matérias','mat'],['questoes','Questões','tre'],['revisao','Revisão','rev'],['mais','Mais','mais']];
 const rota=()=>location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
 function menu(r){$('#menu').innerHTML=MENU.map(([u,n])=>`<a href="#/${u}"${r===u?' aria-current="page"':''}>${ic(ICM[u]||u)}${n}</a>`).join('');
@@ -6605,12 +6866,24 @@ T.materias=(id,k)=>{
  if(k&&tema(k))return telaTema(tema(k));const m=id&&mat(id);
  if(m)return topo(h(m.nome),`${pl(m.peso,'questão','questões')} na última prova, ${num(m.peso*1.25,2)} pontos.`,`<a class="bt p" href="#/questoes/treino/${m.id}">Treinar esta matéria</a>`)+`<section class="bloco">${m.temas.map(t=>tarTema(t.k)).join('')}</section>`;
  const g=b=>`<div class="mats">${MATERIAS.filter(m=>m.bloco===b).map(m=>{const n=m.temas.filter(t=>st.temas[t.k]?.lido).length;return `<a href="#/materias/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${num(n/m.temas.length*100)}%</span></div><small>${m.peso} questões na prova, ${n} de ${m.temas.length} temas</small><div class="prog" role="img" aria-label="${n} de ${m.temas.length} temas estudados"><i style="width:${n/m.temas.length*100}%"></i></div></a>`}).join('')}</div>`;
- return topo('Matérias e aulas','Cada tema tem resumo rápido, aula completa, cartões e questões. Legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}`};
+ return topo('Matérias e aulas','Cada tema tem resumo rápido, aula completa, videoaulas, cartões e questões. Legislação conferida em dezembro de 2026.','','tropa')+`<h2 style="margin-bottom:12px">Conhecimentos gerais, 50 questões</h2>${g('geral')}<h2 style="margin-bottom:12px">Conhecimentos específicos, 30 questões</h2>${g('especifico')}`};
 function telaTema(t){const m=mat(t.mat),i=m.temas.indexOf(t),pr=m.temas[i+1],f=!!st.temas[t.k]?.lido,mu=MUDANCAS.filter(x=>x[3]===t.k),ca=CAIU.filter(x=>x[1]===t.k);
- return `<p><a href="#/materias/${m.id}">${h(m.nome)}</a></p>`+topo(h(t.t))+(mu.length?`<div class="bloco"><h3>Mudou depois do edital de 2022</h3><ul>${mu.map(x=>`<li><strong>${h(x[1])}</strong> (${h(x[0])}). ${h(x[2])}</li>`).join('')}</ul></div>`:'')
+ return `<p><a href="#/materias/${m.id}">${h(m.nome)}</a></p>`+topo(h(t.t),'','<button class="bt" data-a="irvideos">Ver as videoaulas</button>')+(mu.length?`<div class="bloco"><h3>Mudou depois do edital de 2022</h3><ul>${mu.map(x=>`<li><strong>${h(x[1])}</strong> (${h(x[0])}). ${h(x[2])}</li>`).join('')}</ul></div>`:'')
  +(ca.length?`<p class="caiu"><strong>Caiu em 2023:</strong> ${ca.map(x=>`${h(x[2])} (questão ${x[0]})`).join('; ')}. <a href="#/caiu">Ver a prova inteira</a></p>`:'')
- +`<article class="bloco resumo"><h2>Resumo rápido</h2>${md(t.r)}</article><article class="bloco resumo aula"><h2>Aula completa</h2>${md(t.a)}</article><section class="bloco"><h2>Teste sua memória</h2>${t.c.map(c=>`<details><summary>${h(c[0])}</summary><p>${h(c[1])}</p></details>`).join('')}</section>
+ +`<article class="bloco resumo"><h2>Resumo rápido</h2>${md(t.r)}</article><article class="bloco resumo aula"><h2>Aula completa</h2>${md(t.a)}</article><section class="bloco" id="videos" tabindex="-1"><h2>Videoaulas</h2>${listaVideos(t.k)}</section><section class="bloco"><h2>Teste sua memória</h2>${t.c.map(c=>`<details><summary>${h(c[0])}</summary><p>${h(c[1])}</p></details>`).join('')}</section>
  <div class="linha"><button class="bt${f?'':' p'}" data-a="lido" data-k="${t.k}" aria-pressed="${f}">${f?'Estudado. Desfazer':'Marcar como estudado'}</button><a class="bt${f?' p':''}" href="#/questoes/treino/${t.k}">Resolver ${t.q.length} questões</a>${pr?`<a class="bt" href="#/materias/${m.id}/${pr.k}">Próximo tema</a>`:''}</div>`}
+
+/* Videoaulas */
+const tempo=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const vis=(vs)=>vs.filter(v=>st.vistos[v[0]]).length;
+const listaVideos=k=>`<div class="videos">${VIDEOS[k].map(([id,t,c,m,a,av])=>{const on=!!st.vistos[id];return `<article class="video"><div class="tela"><button data-a="tocar" data-v="${id}" aria-label="Assistir: ${h(t)}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><b>${tempo(m)}</b></button></div><h3>${h(t)}</h3><small>${h(c)}, ${a}</small>${av?`<p class="av">${h(av)}</p>`:''}<div class="linha"><button class="bt" data-a="visto" data-v="${id}" aria-pressed="${on}">${on?'Assistido':'Já assisti'}</button><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir no YouTube</a></div></article>`}).join('')}</div>`;
+T.videos=id=>{const m=id&&mat(id),dem=m=>m.temas.flatMap(t=>VIDEOS[t.k]);
+ if(m)return `<p><a href="#/videos">Videoaulas</a></p>`+topo(h(m.nome),`${pl(dem(m).length,'vídeo','vídeos')} em ${pl(m.temas.length,'tema','temas')}.`)+m.temas.map(t=>`<section class="bloco"><div class="linha entre cabv"><h2>${h(t.t)}</h2><a href="#/materias/${m.id}/${t.k}">Ler a aula</a></div>${listaVideos(t.k)}</section>`).join('');
+ const tot=MATERIAS.flatMap(dem);
+ return topo('Videoaulas',`${tot.length} aulas gratuitas do YouTube, separadas por assunto do edital.`)
+ +`<section class="bloco"><h2>Como usar</h2><ol class="passos"><li>Leia o resumo rápido do tema.</li><li>Assista a um vídeo, de preferência em velocidade 1,25.</li><li>Volte à aula escrita e resolva as questões.</li></ol><p>Não precisa ver todos. Se o vídeo e a aula escrita disserem coisas diferentes, siga a aula: leis mudaram entre 2023 e 2026.</p></section>`
+ +`<div class="mats">${MATERIAS.map(m=>{const v=dem(m),n=vis(v);return `<a href="#/videos/${m.id}"><div class="cab"><h3>${h(m.nome)}</h3><span class="peso">${v.length}</span></div><small>${tempo(v.reduce((s,x)=>s+x[3],0))} de aula, ${pl(n,'assistido','assistidos')}</small><div class="prog" role="img" aria-label="${n} de ${v.length} vídeos assistidos"><i style="width:${n/v.length*100}%"></i></div></a>`}).join('')}</div>`
+ +`<p><small>Os vídeos pertencem aos canais indicados e são exibidos pelo player do YouTube, que pode mostrar anúncios. Os canais não têm vínculo com este site. Se um vídeo sair do ar, use o outro do mesmo tema.</small></p>`};
 
 T.caiu=()=>topo('O que já caiu',`A prova de 2023, da FCC, assunto por assunto. Toque no tema para abrir a aula que cobre cada questão.`,'<a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_prova/91481/fcc-2023-pm-ba-soldado-prova.pdf" target="_blank" rel="noopener">Abrir a prova</a><a class="bt" href="https://arquivos.qconcursos.com/prova/arquivo_gabarito/91481/fcc-2023-pm-ba-soldado-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a>')
  +`<section class="bloco"><h2>Como usar</h2><ol class="passos"><li>Estude o tema aqui no site.</li><li>Resolva a questão no caderno original, sem olhar o gabarito.</li><li>Errou? Volte à aula e anote o motivo.</li></ol><p>Guarde a prova inteira para um simulado de verdade, depois da primeira volta no edital.</p></section>`
@@ -6767,6 +7040,9 @@ const A={
  duvida:()=>{const s=st.sim;s.marc[s.i]=!s.marc[s.i];salvar();desenhar(true)},
  entregar:()=>entregar(false),
  copiar:b=>copiar(codigo(st.sims.find(s=>s.id==b.dataset.id)),'Código copiado. Cole no grupo de vocês.'),
+ irvideos:()=>{const v=$('#videos');v.focus({preventScroll:true});v.scrollIntoView({behavior:'instant'})},
+ tocar:b=>{const d=b.parentNode,t=b.getAttribute('aria-label').slice(10);d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&hl=pt-BR" title="${h(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;d.firstChild.focus()},
+ visto:b=>{const v=b.dataset.v,on=!st.vistos[v];if(on){st.vistos[v]=dia();atividade()}else delete st.vistos[v];salvar();b.setAttribute('aria-pressed',on);b.textContent=on?'Assistido':'Já assisti'},
  virar:()=>{vira=!vira;desenhar(true)},
  card:b=>{const c=st.cards[b.dataset.k]||{cx:0};c.cx=b.dataset.r==='1'?Math.min(5,c.cx+1):0;c.v=mais(dia(),[0,1,3,7,15,30][c.cx]);if(!c.cx)c.v=mais(dia(),1);st.cards[b.dataset.k]=c;vira=false;atividade();salvar();desenhar()},
  foco:()=>{if(foco){const m=pararFoco();avisar(m?`${pl(m,'minuto registrado','minutos registrados')}.`:'Parado antes de 1 minuto.');desenhar(true)}else{foco=Date.now();mostrarFoco()}},
